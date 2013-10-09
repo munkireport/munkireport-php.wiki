@@ -1,4 +1,6 @@
-Welcome to the munkireport-php wiki!
+## Screenshots
+
+![Dashboard view](assets/pics/dashboard.png)
 
 ## How does it all work?
 
