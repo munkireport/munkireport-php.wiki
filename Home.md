@@ -1,0 +1,1 @@
+Welcome to the munkireport-php wiki!
