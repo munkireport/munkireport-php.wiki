@@ -1,6 +1,6 @@
 ## Screenshots
 
-![Dashboard view](https://raw.github.com/wiki/munkireport/munkireport-php/assets/pics/dashboard.png)
+[[Features]]
 
 ## How does it all work?
 
