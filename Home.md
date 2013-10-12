@@ -1,11 +1,12 @@
-## Screenshots
+## Features
 
 [[Features]]
 
-## How does it all work?
+## Screenshots
 
-Preflight script
+Dashboard view
+![Dashboard view](https://raw.github.com/wiki/munkireport/munkireport-php/assets/pics/dashboard.png)
 
-Postflight script
+Reports view
+![Reports view](https://raw.github.com/wiki/munkireport/munkireport-php/assets/pics/reports.png)
 
-## Modularity
