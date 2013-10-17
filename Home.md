@@ -1,3 +1,7 @@
+Although Munkireport-php has a version number that starts with 2, this is at the moment mostly beta level software. The main reason it starts with 2 is to signify the break with the previous version which is still hosted at googlecode. 
+
+[[roadmap]]
+
 ## Features
 
 [[Features]]
