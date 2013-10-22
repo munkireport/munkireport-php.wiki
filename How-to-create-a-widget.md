@@ -1,6 +1,6 @@
 To create a widget, you'll need to have some knowledge of how to compose a database query and how to render the results in html using the php scripting language.
 
-## The query
+### The query
 So, to get all the machines that have pending installs in a widget, we use the following sql query:
 
 ```sql
@@ -12,7 +12,7 @@ ORDER BY pendinginstalls DESC;
 ```
 You can test this query against your munkireport database to see if it gives you the desired results. We want the computer_name, the pending installs and the serial_number (which we'll use for a link to the detail page).
 
-## The view
+### The view
 
 Layout is done with [bootstrap](http://getbootstrap.com), which is a web framework.
 Widgets are made with a couple of nested divs:
@@ -34,7 +34,7 @@ Widgets are made with a couple of nested divs:
 * The next div creates a panel (see http://getbootstrap.com/components/#panels)
 * Inside the panel there's a heading and a list-group (the scroll-box is a munkireport addition)
 
-## The php script
+### The php script
 
 Munkireport runs on a php framework called kissmvc. Although you could write your own database query routines, it is much easier to use the built-in routines.
 
@@ -61,7 +61,7 @@ We also put the sql query in a string.
 
 Now were running a loop that retrieves the data from the database and puts it in our list. There's some magic in here: `$machine->query($sql)` returns a list of objects. These objects have the selected columns as properties. The next thing is the `url()` function call, this function converts a relative path into a proper url.
 
-## Bringing it together
+### Bringing it together
 
 ```php
 <? 
