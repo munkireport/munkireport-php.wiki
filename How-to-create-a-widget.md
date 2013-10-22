@@ -91,3 +91,5 @@ $sql = "SELECT computer_name, pendinginstalls, machine.serial_number
 
 That's our widget.
 As you can see, we added a nice icon to the title, munkireport comes with the great icon font [Font Awesome](http://fortawesome.github.io/Font-Awesome/icons/)
+
+<img width=419 src="https://raw.github.com/wiki/munkireport/munkireport-php/assets/pics/pending_widget.png">
