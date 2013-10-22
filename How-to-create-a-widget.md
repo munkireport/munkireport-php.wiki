@@ -1,4 +1,4 @@
-To create a widget, you'll need to have some knowledge of how to compose a database query and how to render the results in html.
+To create a widget, you'll need to have some knowledge of how to compose a database query and how to render the results in html using the php scripting language.
 
 ## The query
 So, to get all the machines that have pending installs in a widget, we use the following sql query:
@@ -59,11 +59,11 @@ We also put the sql query in a string.
 <?endforeach?>
 ```
 
-Now were running a loop that retrieves the data from the database and puts it in our list.
+Now were running a loop that retrieves the data from the database and puts it in our list. There's some magic in here: `$machine->query($sql)` returns a list of objects. These objects have the selected columns as properties. The next thing is the `url()` function call, this function converts a relative path into a proper url.
 
 ## Bringing it together
 
-```html
+```php
 <? 
 $machine = new Machine(); new Munkireport;
 $sql = "SELECT computer_name, pendinginstalls, machine.serial_number
@@ -75,7 +75,7 @@ $sql = "SELECT computer_name, pendinginstalls, machine.serial_number
 <div class="col-lg-4 col-md-6">
     <div class="panel panel-default">
         <div class="panel-heading">
-            <h3 class="panel-title"><i class="icon-moon"></i> Pending installs</h3>
+            <h3 class="panel-title"><i class="icon-moon"></i> Clients with pending installs</h3>
         </div>
         <div class="list-group scroll-box">
             <?foreach($machine->query($sql) as $obj):?>
@@ -89,4 +89,5 @@ $sql = "SELECT computer_name, pendinginstalls, machine.serial_number
 </div><!-- /col -->
 ```
 
+That's our widget.
 As you can see, we added a nice icon to the title, munkireport comes with the great icon font [Font Awesome](http://fortawesome.github.io/Font-Awesome/icons/)
