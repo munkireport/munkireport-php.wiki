@@ -6,6 +6,12 @@ Although Munkireport-php has a version number that starts with 2, this is at the
 
 [[Features]]
 
+### Customize
+
+One of the goals of this version of munkireport is to make it easier to extend the base install with your own data/widgets. Although there is still a lot of work to be done to make munkireport truly customizable, some things are in place to modify things.
+
+[[How-to-create-a-widget]]
+
 ## Screenshots
 
 ### Dashboard view
