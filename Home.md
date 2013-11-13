@@ -12,6 +12,9 @@ One of the goals of this version of munkireport is to make it easier to extend t
 
 [[How-to-create-a-widget]]
 
+[[How-to-create-a-module]]
+
+
 ## Screenshots
 
 ### Dashboard view
