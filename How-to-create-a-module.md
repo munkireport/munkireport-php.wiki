@@ -12,6 +12,10 @@ A module is a directory that contains one ore more directories and files. Some o
         * install.sh
         * uninstall.sh
 
+### Controller
+
+The controller file can be used to create/retrieve/update/delete data from munkireport. The controller file is named: `<module_name>_controller.php`. To access the controller you can visit http://your.munkireport.server/index.php?/module/<module_name>
+
 ### Install and Uninstall
 
 install.sh is included in the munkireport install script if this module is enabled. You can use install.sh to:
