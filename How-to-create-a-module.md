@@ -27,7 +27,7 @@ Server: Model not found: ard_model
 
 As you can see, the client tries to check in the file on the server, but the server responds that it does not know about this data.
 
-## The database
+## The server
 
 Now let's move to the server, I assume you have write access to your (development) server. We're going to create the are_module that will collect the plist that the client sends. Here are the steps:
 
@@ -74,7 +74,8 @@ It's just an simple method that echoes a string. Lets fire up the postflight:
 
 ```bash
 sudo /usr/local/munki/postflight 
-...
+Requesting ard_model
+Need to update ard_model
 Server: Starting: ard_model
 We're in a process!
 ```
