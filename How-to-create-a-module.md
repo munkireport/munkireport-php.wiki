@@ -150,6 +150,16 @@ ${CURL} - path to curl with some sane options
 
 ### Uninstall.sh
 
+```bash
+#!/bin/bash
+
+# Remove disk_info script
+rm -f "${MUNKIPATH}preflight.d/disk_info"
+
+# Remove disk.plist
+rm -f "${MUNKIPATH}preflight.d/cache/disk.plist"
+```
+
 uninstall.sh is included in the munkireport install script if this module is disabled. You can use uninstall.sh to:
 
 * Cleanup scripts and temporary files your module created on the client.
