@@ -17,7 +17,7 @@ sudo defaults write /Library/Preferences/MunkiReport.plist ReportItems -dict-add
 Munkireport now 'knows' about the ARD preference file, and it will try to put it on the server during postflight:
 
 ```bash
-sudo /usr/local/munki/postflight 
+/usr/local/munki/postflight 
 Requesting ard_model
 Need to update ard_model
 Sending items
@@ -37,7 +37,7 @@ Now let's move to the server, I assume you have write access to your (developmen
 When you run the postflight again, you'll see that the server response has changed:
 
 ```bash
-sudo /usr/local/munki/postflight 
+/usr/local/munki/postflight 
 ...
 Server: Class not found: ard_model
 ```
@@ -53,7 +53,7 @@ class Ard_model extends Model {
 We'll run the postflight again to see what happens:
 
 ```bash
-sudo /usr/local/munki/postflight 
+/usr/local/munki/postflight 
 ...
 Server: No process method in: ard_model
 ```
@@ -73,22 +73,27 @@ class Ard_model extends Model {
 It's just an simple method that echoes a string. Lets fire up the postflight:
 
 ```bash
-sudo /usr/local/munki/postflight 
+/usr/local/munki/postflight 
 Requesting ard_model
 Need to update ard_model
 Server: Starting: ard_model
 We're in a process!
 ```
 
-Hooray! We reached the process handler. But now something strange is going on: if you run postflight again, you'll see this:
+Hooray! We reached the process handler. Pat yourself on the back for this achievement!
+
+### Caching
+
+But now something strange is going on: if you run postflight again, you'll see this:
 
 ```bash
-sudo /usr/local/munki/postflight 
+/usr/local/munki/postflight 
 Requesting ard_model
 No changes
 ```
 
 What happened?
+
 Munkireport sends an md5 hash of the file to the server, the server checks this hash against a database. If the hash has not changed, the server signals 'No changes'. The client then aborts the upload of the file. This reduces the network traffic and server load for files that hardly ever change.
 Ok, now what? You can do two things:
 
@@ -101,3 +106,40 @@ I'm going for #2, as I'm already in working in the terminal. The following line 
 sudo defaults write /Library/Preferences/com.apple.RemoteDesktop Text4 "$(date '+%Y-%m-%d  %H:%M:%S')"
 ```
 
+Now that we have caching under control, let's move on.
+
+### Data
+
+Lets change our process function to look like this:
+
+```php
+<?php
+class Ard_model extends Model {
+
+	function process($data)
+	{
+		echo "$data\n";
+	}
+}
+```
+
+We run postflight (if it says No changes, we run the date writing command from above again). Now we see something like this:
+
+```bash
+/usr/local/munki/postflight 
+Requesting ard_model
+Need to update ard_model
+Sending items
+Server: Starting: ard_model
+bplist00?_DOCAllowRemoteConnectionsUText4_RestrictedFeatureLis_2013-11-13  15:03:01?										 +1IJa????????????????????????????#?
+```
+
+The garbled string you see that starts with bplist is a binary plist, which is the way OSX stores most of it's preferences. To decode it, we can use a library that comes with munkireport: `CFPropertyList.php`
+
+Change the process() method to:
+
+```php
+require_once(APP_PATH . 'lib/CFPropertyList/CFPropertyList.php');
+		$parser = new CFPropertyList();
+		$parser->parse($plist, CFPropertyList::FORMAT_XML);
+		$mylist = $parser->toArray();
