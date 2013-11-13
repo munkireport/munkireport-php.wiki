@@ -139,7 +139,122 @@ The garbled string you see that starts with bplist is a binary plist, which is t
 Change the process() method to:
 
 ```php
-require_once(APP_PATH . 'lib/CFPropertyList/CFPropertyList.php');
+<?php
+class Ard_model extends Model {
+
+	function process($data)
+	{
+		require_once(APP_PATH . 'lib/CFPropertyList/CFPropertyList.php');
 		$parser = new CFPropertyList();
-		$parser->parse($plist, CFPropertyList::FORMAT_XML);
-		$mylist = $parser->toArray();
+		$parser->parse($data);
+		
+		print_r($parser->toArray());
+
+		echo "\n";
+	}
+}
+```
+
+Run postflight again, and you should see the ARD file extracted to a nice php array:
+
+```bash
+/usr/local/munki/postflight
+Requesting ard_model
+Need to update ard_model
+Sending items
+Server: Starting: ard_model
+Array
+(
+    [Text4] => 2013-11-13  21:27:51
+    [DOCAllowRemoteConnections] => 
+    [RestrictedFeatureList] => Array
+        (
+            [0] => 1
+            [1] => 1
+            [2] => 1
+            [3] => 1
+            [4] => 1
+            [5] => 1
+            [6] => 1
+            [7] => 1
+            [8] => 1
+            [9] => 1
+            [10] => 1
+            [11] => 1
+            [12] => 1
+            [13] => 1
+            [14] => 1
+            [15] => 1
+            [16] => 1
+            [17] => 1
+            [18] => 
+            [19] => 
+            [20] => 
+            [21] => 
+            [22] => 
+            [23] => 
+            [24] => 
+            [25] => 
+            [26] => 
+            [27] => 
+        )
+
+)
+```
+
+We're almost there, we only need Text1, Text2, Text3 and Text4 so we'll store those as Class variables (You'll see why in the next part). We change the code to look like this:
+
+```php
+<?php
+class Ard_model extends Model {
+
+	function process($data)
+	{
+		require_once(APP_PATH . 'lib/CFPropertyList/CFPropertyList.php');
+		$parser = new CFPropertyList();
+		$parser->parse($data);
+		
+		$plist = $parser->toArray();
+
+		foreach(array('Text1', 'Text2', 'Text3', 'Text4') AS $item)
+		{
+			if (isset($plist[$item]))
+			{
+				$this->$item = $plist[$item];
+			}
+			else
+			{
+				$this->$item = '';
+			}
+		}
+	}
+}
+```
+
+### The database
+
+Now we have the data we need, let's store it in the database. To do this we need to describe the data we want to store. The description is done in the Class constructor:
+
+```php
+<?php
+class Ard_model extends Model {
+
+	function __construct($serial='')
+	{
+		parent::__construct('id', 'ard'); //primary key, tablename
+		$this->rs['id'] = 0;
+		$this->rs['serial_number'] = $serial; $this->rt['serial_number'] = 'VARCHAR(255) UNIQUE';
+		$this->rs['Text1'] = '';
+		$this->rs['Text2'] = '';
+		$this->rs['Text3'] = '';
+		$this->rs['Text4'] = '';
+	}
+```
+As you can see, the constructor is expecting to be passed a serial number, munkireport will pass that to the constructor when the client checks in.
+
+```php
+parent::__construct('id', 'ard'); //primary key, tablename
+```
+Here we're calling the parent constructor (from the Model Class), and pass in the primary key (id) and tablename (lowercase, no spaces)
+
+to be continued...
