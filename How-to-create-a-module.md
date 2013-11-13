@@ -24,3 +24,68 @@ Sending items
 Server: Starting: ard_model
 Server: Model not found: ard_model
 ```
+
+As you can see, the client tries to check in the file on the server, but the server responds that it does not know about this data.
+
+## The database
+
+Now let's move to the server, I assume you have write access to your (development) server. We're going to create the are_module that will collect the plist that the client sends. Here are the steps:
+
+1. Create a directory inside `app/modules` named `ard`
+2. Create a file named `ard_model.php` inside the `ard` directory. Files ending with _model.php have a special meaning in munkireport, they are automatically found when a class ending with _model is instantiated.
+
+When you run the postflight again, you'll see that the server response has changed:
+
+```bash
+sudo /usr/local/munki/postflight 
+...
+Server: Class not found: ard_model
+```
+The server found the file, but can't find the class. We're going to provide the class now, paste the following php code in `ard_model.php`:
+
+```php
+<?php
+class Ard_model extends Model {
+
+}
+```
+
+We'll run the postflight again to see what happens:
+
+```bash
+sudo /usr/local/munki/postflight 
+...
+Server: No process method in: ard_model
+```
+The server found the file, the class, but now it looks for a method called `process()`. The process handler is the class method that receives the data from the client. If you have to filter the data or change it in a format you want for the database, you have to do it here. We're going to add a process() method and see what happens:
+
+```php
+<?php
+class Ard_model extends Model {
+
+	function process()
+	{
+		echo "We're in a process!\n";
+	}
+}
+```
+
+It's just an simple method that echoes a string. Lets fire up the postflight:
+
+```bash
+sudo /usr/local/munki/postflight 
+...
+Server: Starting: ard_model
+We're in a process!
+```
+
+Hooray! We reached the process handler. But now something strange is going on: if you run postflight again, you'll see this:
+
+```bash
+sudo /usr/local/munki/postflight 
+Requesting ard_model
+No changes
+```
+
+What happened?
+
