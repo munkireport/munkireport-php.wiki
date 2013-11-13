@@ -147,3 +147,9 @@ ${PREFPATH} - contains the path to the munkireport preferences file
 ${BASEURL} - the url to the reporting server, you need to add index.php? to this string
 ${CURL} - path to curl with some sane options
 ```
+
+### Uninstall.sh
+
+uninstall.sh is included in the munkireport install script if this module is disabled. You can use uninstall.sh to:
+
+* Cleanup scripts and temporary files your module created on the client.
