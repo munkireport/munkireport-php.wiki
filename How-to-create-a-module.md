@@ -89,4 +89,15 @@ No changes
 ```
 
 What happened?
+Munkireport sends an md5 hash of the file to the server, the server checks this hash against a database. If the hash has not changed, the server signals 'No changes'. The client then aborts the upload of the file. This reduces the network traffic and server load for files that hardly ever change.
+Ok, now what? You can do two things:
+
+1. Remove the hash from the server. You can do that by deleting your client machine from munkireport via the web interface.
+2. Change `/Library/Preferences/com.apple.RemoteDesktop.plist`. This will change the md5 hash for this file.
+
+I'm going for #2, as I'm already in working in the terminal. The following line puts the current date and time in Text4:
+
+```bash
+sudo defaults write /Library/Preferences/com.apple.RemoteDesktop Text4 "$(date '+%Y-%m-%d  %H:%M:%S')"
+```
 
