@@ -243,7 +243,7 @@ class Ard_model extends Model {
 	{
 		parent::__construct('id', 'ard'); //primary key, tablename
 		$this->rs['id'] = 0;
-		$this->rs['serial_number'] = $serial; $this->rt['serial_number'] = 'VARCHAR(255) UNIQUE';
+		$this->rs['serial_number'] = ''; $this->rt['serial_number'] = 'VARCHAR(255) UNIQUE';
 		$this->rs['Text1'] = '';
 		$this->rs['Text2'] = '';
 		$this->rs['Text3'] = '';
@@ -255,6 +255,72 @@ As you can see, the constructor is expecting to be passed a serial number, munki
 ```php
 parent::__construct('id', 'ard'); //primary key, tablename
 ```
-Here we're calling the parent constructor (from the Model Class), and pass in the primary key (id) and tablename (lowercase, no spaces)
+Here we're calling the parent constructor (from the Model Class), and pass in the primary key (id) and tablename (lowercase, no spaces). The tablename is the name of the database table where the data is stored, make sure that this name is not in use.
+
+```php
+$this->rs['serial_number'] = ''; $this->rt['serial_number'] = 'VARCHAR(255) UNIQUE';
+```
+
+Here we define a column called 'serial_number' that has string as type. We override the automatic type detection (See [[Models,-Views,-Controllers#model]]) and specify that the serial_number column has to have unique entries.
+
+```php
+$this->rs['Text1'] = '';
+$this->rs['Text2'] = '';
+$this->rs['Text3'] = '';
+$this->rs['Text4'] = '';
+```
+Here we set the four columns for the info fields. 
+
+#### Create the table
+
+Now we described the data, but when we instantiate the model nothing really happens yet; we need to create the table in the database. We could create the table manually, but it is easier to use the munkireport built-in function `create_table()`. This function checks if the table exists so it is ok to call it every time.
+
+```php
+<?php
+class Ard_model extends Model {
+
+	function __construct($serial='')
+	{
+		parent::__construct('id', 'localadmin'); //primary key, tablename
+		$this->rs['id'] = 0;
+		$this->rs['serial_number'] = $serial; $this->rt['serial_number'] = 'VARCHAR(255) UNIQUE';
+		$this->rs['Text1'] = '';
+		$this->rs['Text2'] = '';
+		$this->rs['Text3'] = '';
+		$this->rs['Text4'] = '';		   
+		
+		// Create table if it does not exist
+		$this->create_table();
+		
+		if ($serial)
+		{
+			$this->retrieve_one('serial_number=?', $serial);
+		}
+		
+		$this->serial = $serial;
+		  
+	}
+```
+
+As you can see, I added 4 extra lines of code:
+
+```php
+if ($serial)
+{
+	$this->retrieve_one('serial_number=?', $serial);
+}
+```
+This will retrieve the record for this serial_number if the serial_number is passed in the constructor. We'll use this later.
+
+```php
+$this->serial = $serial;
+```
+
+This will set the serial number (so it is set if the database record is empty).
+
+
+
+
+
 
 to be continued...
