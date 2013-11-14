@@ -320,7 +320,60 @@ $this->serial = $serial;
 
 This will set the serial number (so it is set if the database record is empty).
 
+### The complete model
 
+We're done, here is the complete model with all the needed parts together:
+
+```php
+<?php
+class Ard_model extends Model {
+
+	function __construct($serial='')
+	{
+		parent::__construct('id', 'localadmin'); //primary key, tablename
+		$this->rs['id'] = 0;
+		$this->rs['serial_number'] = $serial; $this->rt['serial_number'] = 'VARCHAR(255) UNIQUE';
+		$this->rs['Text1'] = '';
+		$this->rs['Text2'] = '';
+		$this->rs['Text3'] = '';
+		$this->rs['Text4'] = '';		   
+		
+		// Create table if it does not exist
+		$this->create_table();
+		
+		if ($serial)
+		{
+			$this->retrieve_one('serial_number=?', $serial);
+		}
+		
+		$this->serial = $serial;
+		  
+	}
+
+	function process($data)
+	{
+		require_once(APP_PATH . 'lib/CFPropertyList/CFPropertyList.php');
+		$parser = new CFPropertyList();
+		$parser->parse($data);
+		
+		$plist = $parser->toArray();
+
+		foreach(array('Text1', 'Text2', 'Text3', 'Text4') AS $item)
+		{
+			if (isset($plist[$item]))
+			{
+				$this->$item = $plist[$item];
+			}
+			else
+			{
+				$this->$item = '';
+			}
+		}
+		
+		$this->save();
+	}
+}
+```
 
 
 
