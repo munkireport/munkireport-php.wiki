@@ -202,7 +202,7 @@ Array
 )
 ```
 
-We're almost there, we only need Text1, Text2, Text3 and Text4 so we'll store those as Class variables (You'll see why in the next part). We change the code to look like this:
+We're almost there, we only need Text1, Text2, Text3 and Text4 so we'll store those as Class variables (You'll see why in the next part). And we'll add a call to `save()`. We change the code to look like this:
 
 ```php
 <?php
@@ -227,6 +227,8 @@ class Ard_model extends Model {
 				$this->$item = '';
 			}
 		}
+
+		$this->save();
 	}
 }
 ```
