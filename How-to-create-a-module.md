@@ -283,7 +283,7 @@ class Ard_model extends Model {
 
 	function __construct($serial='')
 	{
-		parent::__construct('id', 'localadmin'); //primary key, tablename
+		parent::__construct('id', 'ard'); //primary key, tablename
 		$this->rs['id'] = 0;
 		$this->rs['serial_number'] = $serial; $this->rt['serial_number'] = 'VARCHAR(255) UNIQUE';
 		$this->rs['Text1'] = '';
@@ -330,7 +330,7 @@ class Ard_model extends Model {
 
 	function __construct($serial='')
 	{
-		parent::__construct('id', 'localadmin'); //primary key, tablename
+		parent::__construct('id', 'ard'); //primary key, tablename
 		$this->rs['id'] = 0;
 		$this->rs['serial_number'] = $serial; $this->rt['serial_number'] = 'VARCHAR(255) UNIQUE';
 		$this->rs['Text1'] = '';
@@ -374,6 +374,11 @@ class Ard_model extends Model {
 	}
 }
 ```
+
+When you run the postflight script on the client, the data gets into the database.
+
+## Display the data
+
 
 
 
