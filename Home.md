@@ -4,7 +4,8 @@ Although Munkireport-php has a version number that starts with 2, this is at the
 
 ## Features
 
-[[Features]]
+* [[Features]]
+* [[Performance]]
 
 ### Customize
 
