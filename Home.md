@@ -2,10 +2,14 @@ Although Munkireport-php has a version number that starts with 2, this is at the
 
 [[roadmap]]
 
-## Features
+### Features
 
 * [[Features]]
 * [[Performance]]
+
+### Upgrading
+
+If you're coming from an older version of Munkireport, here's some instructions on how to do a safe upgrade: [[How-to-upgrade]]
 
 ### Customize
 
