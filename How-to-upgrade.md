@@ -18,7 +18,7 @@ You can backup a MySQL database using different methods:
 
 Copy ```config.php``` to a safe place.
 
-## Use GIT
+### Use GIT
 
 The easiest and safest way to upgrade is using ```git```. When you use git, the SQLite database does not get overwritten and your config.php file stays intact. With git it is easy to revert the update if thing don't work out so well. The following assumes that you set up munkireport with git (```git clone https://github.com/munkireport/munkireport-php.git```)
 
@@ -28,3 +28,6 @@ git checkout master
 git pull
 ```
 
+### Copy files
+
+If you can't use git, then you can copy the new files to the proper location. If you're running Munkireport from a subdirectory called 'munkireport', you can rename that directory to 'munkireport.old'. Then you put the new version up under 'munkireport' and copy config.php and optionally db.sqlite to the new version.
