@@ -14,6 +14,8 @@ You can backup a MySQL database using different methods:
 * with phpMyAdmin if you have that installed
 * with a fat client like [Sequel Pro](http://www.sequelpro.com)
 
+_If your database does get deleted, you can also just wait until your clients fill it up again_
+
 ### Backup your config
 
 Copy ```config.php``` to a safe place.
@@ -30,4 +32,4 @@ git pull
 
 ### Copy files
 
-If you can't use git, then you can copy the new files to the proper location. If you're running Munkireport from a subdirectory called 'munkireport', you can rename that directory to 'munkireport.old'. Then you put the new version up under 'munkireport' and copy config.php and optionally db.sqlite to the new version.
+If you can't use git, then you can copy the new files to the proper location. If you're running Munkireport from a subdirectory called 'munkireport', you can rename that directory to 'munkireport.old'. Then you put the new version up under 'munkireport' and copy config.php and optionally db.sqlite to 'munkireport'.
