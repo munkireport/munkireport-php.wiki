@@ -29,7 +29,7 @@ As you can see, the client tries to check in the file on the server, but the ser
 
 ## The server
 
-Now let's move to the server, I assume you have write access to your (development) server. We're going to create the are_module that will collect the plist that the client sends. Here are the steps:
+Now let's move to the server, I assume you have write access to your (development) server. We're going to create the ard_module that will collect the plist that the client sends. Here are the steps:
 
 1. Create a directory inside `app/modules` named `ard`
 2. Create a file named `ard_model.php` inside the `ard` directory. Files ending with _model.php have a special meaning in munkireport, they are automatically found when a class ending with _model is instantiated.
