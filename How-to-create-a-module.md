@@ -11,7 +11,7 @@ Munkireport stores its configuration in `/Library/Preferences/MunkiReport.plist`
 We'll use `ard_model` as key (more on that later), and the path to the Remote Desktop preferences as value:
 
 ```bash
-sudo defaults write /Library/Preferences/MunkiReport.plist ReportItems -dict-add ard_model "/Library/Preferences/com.apple.RemoteDesktop.plist"
+sudo defaults write /Library/Preferences/MunkiReport ReportItems -dict-add ard_model "/Library/Preferences/com.apple.RemoteDesktop.plist"
 ```
 
 Munkireport now 'knows' about the ARD preference file, and it will try to put it on the server during postflight:
