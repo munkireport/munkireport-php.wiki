@@ -379,8 +379,54 @@ When you run the postflight script on the client, the data gets into the databas
 
 ## Display the data
 
+Now that we have some data collected, it's time to present the data. First we'll add a tab to the client view that shows the ARD info fields.
 
+### Client view
 
+In the client view, we'll add a tab for ARD. Tabs are made up by two parts, the link to the tab and the tab content. 
 
+For the link we'll add another list item to `<ul class="nav nav-tabs">`:
 
-to be continued...
+```html
+				<li>
+					<a href="#ard-tab" data-toggle="tab">ARD</a>
+				</li>
+```
+
+And then we create the tab content part by adding the following code to `<div class="tab-content">`:
+
+```php
+				<div class="tab-pane" id='ard-tab'>
+					<?$this->view('client/ard_tab')?>
+				</div>
+```
+As you can see the content refers to a view called `client/ard_tab`, we need to create that view now. Create a new file: `views/client/ard_tab.php` and put in the following:
+
+```php
+<?php //Initialize models needed for the table
+$ard_obj = new Ard_model($serial_number);
+?>
+
+	<h2>Apple Remote Desktop</h2>
+
+		<table class="table table-striped">
+			<tbody>
+				<tr>
+					<td>Text 1</td>
+					<td><?=$ard_obj->Text1?></td>
+				</tr>
+				<tr>
+					<td>Text 2</td>
+					<td><?=$ard_obj->Text2?></td>
+				</tr>
+					<tr>
+					<td>Text 3</td>
+					<td><?=$ard_obj->Text3?></td>
+				</tr>
+					<tr>
+					<td>Text 4</td>
+					<td><?=$ard_obj->Text4?></td>
+				</tr>
+			</tbody>
+		</table>
+```
