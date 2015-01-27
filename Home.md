@@ -30,14 +30,14 @@ One of the goals of this version of munkireport is to make it easier to extend t
 ## Screenshots
 
 ### Dashboard view
-![Dashboard view](https://raw.github.com/wiki/munkireport/munkireport-php/assets/pics/dashboard.png)
+![Dashboard view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/dashboard.png)
 
 ### Reports view
-![Reports view](https://raw.github.com/wiki/munkireport/munkireport-php/assets/pics/reports.png)
+![Reports view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/reports.png)
 
 ### Munki list view
-![Reports view](https://raw.github.com/wiki/munkireport/munkireport-php/assets/pics/munki_list.png)
+![Reports view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/munki_list.png)
 
 
 ### Warranty list view
-![Reports view](https://raw.github.com/wiki/munkireport/munkireport-php/assets/pics/warranty_list.png)
+![Reports view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/warranty_list.png)
