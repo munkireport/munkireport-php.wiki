@@ -379,59 +379,8 @@ When you run the postflight script on the client, the data gets into the databas
 
 ## Display the data
 
-Now that we have some data collected, it's time to present the data. First we'll add a tab to the client view that shows the ARD info fields.
+Now that we have some data collected, it's time to present the data.
 
-### Client view
-
-In the client view, we'll add a tab for ARD. Tabs are made up by two parts, the link to the tab and the tab content. 
-
-For the link we'll add another list item to `<ul class="nav nav-tabs">`:
-
-```html
-				<li>
-					<a href="#ard-tab" data-toggle="tab">ARD</a>
-				</li>
-```
-
-And then we create the tab content part by adding the following code to `<div class="tab-content">`:
-
-```php
-				<div class="tab-pane" id='ard-tab'>
-					<?$this->view('client/ard_tab')?>
-				</div>
-```
-As you can see the content refers to a view called `client/ard_tab`, we need to create that view now. Create a new file: `views/client/ard_tab.php` and put in the following:
-
-```php
-<?php //Initialize models needed for the table
-$ard_obj = new Ard_model($serial_number);
-?>
-
-	<h2>Apple Remote Desktop</h2>
-
-		<table class="table table-striped">
-			<tbody>
-				<tr>
-					<td>Text 1</td>
-					<td><?=$ard_obj->Text1?></td>
-				</tr>
-				<tr>
-					<td>Text 2</td>
-					<td><?=$ard_obj->Text2?></td>
-				</tr>
-					<tr>
-					<td>Text 3</td>
-					<td><?=$ard_obj->Text3?></td>
-				</tr>
-					<tr>
-					<td>Text 4</td>
-					<td><?=$ard_obj->Text4?></td>
-				</tr>
-			</tbody>
-		</table>
-```
-
-All should be fine now, and you can see the data in the client view. But it might also be useful to be able to search through the ARD info fields. 
 
 ### Listing
 
@@ -440,9 +389,9 @@ To make searching easy, we're creating a list view. List views live in `views/li
 Create the following file: `views/listing/ard.php` and paste the following code:
 
 ```php
-<?$this->view('partials/head')?>
+<?php $this->view('partials/head'); ?>
 
-<? //Initialize models needed for the table
+<?php //Initialize models needed for the table
 new Machine_model;
 new Reportdata_model;
 new Ard_model;
@@ -453,58 +402,24 @@ new Ard_model;
   <div class="row">
 
   	<div class="col-lg-12">
-		<script type="text/javascript">
 
-		$(document).ready(function() {
-
-				// Get column names from data attribute
-				var myCols = [];
-				$('.table th').map(function(){
-					  myCols.push({'mData' : $(this).data('colname')});
-				});
-			    oTable = $('.table').dataTable( {
-			        "bProcessing": true,
-			        "bServerSide": true,
-			        "sAjaxSource": "<?=url('datatables/data')?>",
-			        "aoColumns": myCols,
-			        "fnCreatedRow": function( nRow, aData, iDataIndex ) {
-			        	// Update name in first column to link
-			        	var name=$('td:eq(0)', nRow).html();
-			        	if(name == ''){name = "No Name"};
-			        	var sn=$('td:eq(1)', nRow).html();
-			        	var link = get_client_detail_link(name, sn, '<?=url()?>/');
-			        	$('td:eq(0)', nRow).html(link);
-
-			        }
-			    } );
-
-			    // Use hash as searchquery
-			    if(window.location.hash.substring(1))
-			    {
-					oTable.fnFilter( decodeURIComponent(window.location.hash.substring(1)) );
-			    }
-
-			    
-			} );
-		</script>
-
-		  <h3>Ard report <span id="total-count" class='label label-primary'>…</span></h3>
+		  <h3><span data-i18n="listing.ard.title"></span> <span id="total-count" class='label label-primary'>…</span></h3>
 		  
 		  <table class="table table-striped table-condensed table-bordered">
 		    <thead>
 		      <tr>
-		      	<th data-colname='machine#computer_name'>Name</th>
-		        <th data-colname='machine#serial_number'>Serial</th>
-		        <th data-colname='reportdata#long_username'>Username</th>
-		        <th data-colname='ard#Text1'>Text 1</th>
-		        <th data-colname='ard#Text2'>Text 2</th>
-		        <th data-colname='ard#Text3'>Text 3</th>
-		        <th data-colname='ard#Text4'>Text 4</th>
+		      	<th data-i18n="listing.computername" data-colname='machine.computer_name'></th>
+		        <th data-i18n="serial" data-colname='reportdata.serial_number'></th>
+		        <th data-i18n="listing.username" data-colname='reportdata.long_username'></th>
+		        <th data-i18n="listing.ard.text" data-i18n-options='{"number":1}' data-colname='ard.Text1'></th>
+		        <th data-i18n="listing.ard.text" data-i18n-options='{"number":2}' data-colname='ard.Text2'></th>
+		        <th data-i18n="listing.ard.text" data-i18n-options='{"number":3}' data-colname='ard.Text3'></th>
+		        <th data-i18n="listing.ard.text" data-i18n-options='{"number":4}' data-colname='ard.Text4'></th>
 		      </tr>
 		    </thead>
 		    <tbody>
 		    	<tr>
-					<td colspan="7" class="dataTables_empty">Loading data from server</td>
+					<td data-i18n="listing.loading" colspan="7" class="dataTables_empty"></td>
 				</tr>
 		    </tbody>
 		  </table>
@@ -512,7 +427,46 @@ new Ard_model;
   </div> <!-- /row -->
 </div>  <!-- /container -->
 
-<?$this->view('partials/foot')?>
+<script type="text/javascript">
+
+	$(document).on('appUpdate', function(e){
+
+		var oTable = $('.table').DataTable();
+		oTable.ajax.reload();
+		return;
+
+	});
+
+	$(document).on('appReady', function(e, lang) {
+		// Get column names from data attribute
+		var columnDefs = [],
+            col = 0; // Column counter
+		$('.table th').map(function(){
+              columnDefs.push({name: $(this).data('colname'), targets: col});
+              col++;
+		});
+	    oTable = $('.table').dataTable( {
+	        columnDefs: columnDefs,
+	        ajax: {
+                url: "<?php echo url('datatables/data'); ?>",
+                type: "POST"
+            },
+            dom: mr.dt.buttonDom,
+            buttons: mr.dt.buttons,
+	        createdRow: function( nRow, aData, iDataIndex ) {
+	        	// Update name in first column to link
+	        	var name=$('td:eq(0)', nRow).html();
+	        	if(name == ''){name = "No Name"};
+	        	var sn=$('td:eq(1)', nRow).html();
+	        	var link = get_client_detail_link(name, sn, '<?php echo url(); ?>/');
+	        	$('td:eq(0)', nRow).html(link);
+
+	        }
+	    });
+	});
+</script>
+
+<?php $this->view('partials/foot'); ?>
 ```
 
 (and here I should explain how this works)
