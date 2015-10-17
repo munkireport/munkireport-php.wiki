@@ -16,8 +16,8 @@ Use this type if you need to store float values or very large numbers.
 
 Use this to store text up to 255 characters, if you need more, use BLOB
 
-* $this->rs['col'] = array(); // Results in BLOB
+* $this->rs['col'] = array(); // Results in MEDIUMBLOB
 
-A BLOB can be 65535 bytes maximum.
+A MEDIUMBLOB can be 16MB maximum.
 
 You can override the creation of a field: add the field name to the $this->rt array and set the field create string. Take care to use a database agnostic string.
