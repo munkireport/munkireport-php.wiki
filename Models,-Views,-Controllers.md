@@ -14,7 +14,7 @@ Use this type if you need to store float values or very large numbers.
 
 * $this->rs['col'] = ''; // Results in VARCHAR(255)
 
-Use this to store text up to 255 characters, if you need more, use BLOB
+Use this to store text up to 255 characters, if you need more, use MEDIUMBLOB
 
 * $this->rs['col'] = array(); // Results in MEDIUMBLOB
 
