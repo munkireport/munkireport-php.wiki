@@ -8,3 +8,13 @@ If you see
 
 in the output of a munkirun, you may have a blank line in front of the php opening tag ```<?php``` in config.php
 or a php closing tag in config.php. To remedy: delete the blank line or remove the closing tag ```?>```
+
+## Blank listings page
+
+After an upgrade some/all listings pages are empty. This could be caused by an upgrade to the datatables javascript framework. Clear local storage to fix the caching issue.
+
+Open a javascript console in your browser and type
+
+```
+localStorage.clear()
+```
