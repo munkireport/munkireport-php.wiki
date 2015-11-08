@@ -56,3 +56,28 @@ columns_to_query CLIENT_COLUMNS[@]
 if [ $DEBUG ]; then echo 'Retrieving client data..'; fi
 echo $(curl -s --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR_BASE_URL}${MR_DATA_QUERY})
 ```
+
+## Convert to CSV
+
+If you need the data in Comma Separated Value format (csv), you could pipe the results of the above script into this little python snippet:
+
+```python
+#!/usr/bin/python
+# Convert Munkireport Datatables json output to csv
+
+import csv, json, sys
+
+input = "".join(sys.stdin.readlines())
+data = json.loads(input)['data']
+
+class SKV(csv.excel):
+    # like excel, but uses semicolons
+    delimiter = ";"
+
+csv.register_dialect("SKV", SKV)
+
+output = csv.writer(sys.stdout, "SKV")
+
+for row in data:
+    output.writerow(row)
+```
