@@ -15,7 +15,7 @@
 ### Upgrade
 
 * How to Upgrade (Wiki article)
-* [[AutoPkg for munkireport]]
+* [[AutoPkg for MunkiReport]]
 
 ### Database(s)
 
