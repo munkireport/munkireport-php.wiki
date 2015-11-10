@@ -18,7 +18,7 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 | directory_service | [Directory Service module](https://github.com/munkireport/munkireport-php/blob/master/app/modules/directory_service) |
 | disk_report | [Disk Report module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/disk_report) |
 | displays_info | [Displays Information module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/displays_info) |
-| filevault_escrow | [FileVault Escrow module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) |
+| filevault_escrow | [FileVault 2 Escrow module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) |
 | filevault_status | Reports FileVault status and enabled users |
 | installhistory | _Add description / link_ |
 | inventory | _Add description / link_ |
