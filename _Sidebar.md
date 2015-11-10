@@ -1,7 +1,7 @@
 ### Setup
 
 * [[Server setup]]
-* Client (Wiki home / setup.md)
+* [[Client setup.md]]
 
 ### MunkiReport configuration
 
