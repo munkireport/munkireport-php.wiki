@@ -44,7 +44,7 @@
 
 ### Misc
 
+* [[Features]]
 * [[Performance]]
 * [[Troubleshooting]]
-* [[Features]]
 * Docker (new)
