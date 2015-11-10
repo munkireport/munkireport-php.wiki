@@ -6,7 +6,7 @@
 ### MunkiReport configuration
 
 * [[Server Configuration]]
-* Default Modules (new)
+* [[Default Modules]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
 * [[Machine Groups]]
