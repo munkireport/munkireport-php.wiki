@@ -1,16 +1,22 @@
-Setting up a client manually
----
+### Setting up a client manually
 
-Now you can setup a client to test if all is ok:
+To verify that your reporting server is setup correctly, on a client machine, run the following:
 
 1. Open Terminal.app
 2. Type: `sudo /bin/bash -c "$(curl -s http://example.com/index.php?/install)"`
 
+### Setting up clients with munki (nopkg)
 
-Setting up clients with munki
----
+When the manual test above goes well, you can add a pkginfo (nopkg install) file to your munki repo:
 
-When the client reporting goes well, you can create an installer package using the following:
+1. Download the pkginfo file
+`curl -s http://example.com/index.php?/install/plist -o ~/Desktop/MunkiReport.plist`
+2. Copy `MunkiReport.plist` into your Munki repository (in your pkgsinfo directory).
+3. Run `makecatalogs`, and be sure to add it to a manifest as well.
+
+### Setting up clients with munki (pkg)
+
+With the release of [v2.2.0](https://github.com/munkireport/munkireport-php/releases/tag/v2.2.0) we can create an installer package using the following:
 
 1. Create the installer `bash -c "$(curl http://example.com/index.php?/install)" bash -i ~/Desktop`
 2. Run `/usr/local/munki/munkiimport ~/Desktop/munkireport-2.2.0.pkg` (changing the version number as needed).
@@ -19,8 +25,7 @@ When the client reporting goes well, you can create an installer package using t
 Note: There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [[AutoPkg for MunkiReport]].
 
 
-Advanced client setup
----
+### Advanced client setup
 
 When Munkireport is installed on the client, 3 directories are generated:
 
