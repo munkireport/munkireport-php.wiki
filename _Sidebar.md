@@ -5,7 +5,7 @@
 
 ### MunkiReport configuration
 
-* Server configuration (new)
+* [[Server Configuration]]
 * Default Modules (new)
 * Authorization, Roles and Groups (authorization.md)
 * Business Units (business_units.md)
