@@ -182,16 +182,6 @@ Default:
 $conf['locale'] = 'en_US';
 ```
 
-### Language
-
-You can set the language here, this will change the user interface language. See for possible values the 'lang' directory
-
-Default:
-
-```
-$conf['lang'] = 'en';
-```
-
 ### VNC and SSH links, optional links in the client detail view
 
 If you want to have link that opens a screensharing or SSH connection to a client, enable these settings. If you don't want the links, set either to an empty string, e.g:
