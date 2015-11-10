@@ -35,4 +35,4 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 | timemachine | _Add description / link_ |
 | warranty | [Warranty module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/warranty) |
 
-_*) Server specific module_
+_*) OS X Server specific module_
