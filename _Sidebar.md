@@ -34,7 +34,7 @@
 * "Customise the interface" from wiki home/index
 * [[How to create a module]]
 * [[How to create a module (advanced)]]
-* [[How to create a widget (Wiki article)]]
+* [[How to create a widget]]
 * [[Hacking]]
 
 ### Development
