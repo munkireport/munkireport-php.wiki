@@ -1,12 +1,33 @@
 ### Features
 
+* Quick overview of your mac fleet with a dashboard
+* Get reports on many features (hardware types, disk usage, etc)
+* Lightweight: only sends reports when facts have changed
+* Responsive webdesign (looks good on large and small screens)
 * [[Features]]
-* [[Performance]]
 
-### Installation
+### Setup
 
 * [[Server setup]]
 * [[Client setup]]
+
+### System Requirements
+
+Apart from munki clients doing reporting, Munkireport relies on:
+
+#### Serverside
+
+* A webserver (runs fine with Apache, IIS and nginx)
+* php version 5 with pdo-sqlite3 and libxml
+
+#### Clientside (admin)
+
+* Modern web browser
+* For persistent storage (sorting and search in datatables) you need a browser that supports [localStorage](http://caniuse.com/#search=localstorage)
+
+#### Clientside (end-user)
+
+MunkiReport 2.X supports Mac OS X 10.6 – 10.11.x
 
 ### Upgrading
 
