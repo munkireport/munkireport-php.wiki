@@ -4,6 +4,7 @@
 
 ### Setup
 
+* [[Quick demo]]
 * [[Server setup]]
 * [[Client setup]]
 
