@@ -31,7 +31,7 @@
 
 ### Customization
 
-* [[Customise the interface]]
+* [[Customize the interface]]
 * [[How to create a module]]
 * [[How to create a module (advanced)]]
 * [[How to create a widget]]
