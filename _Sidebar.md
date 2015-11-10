@@ -40,7 +40,7 @@
 
 ### Development
 
-* Localizing (localize.md)
+* [[Localizing]]
 * API (Wiki article)
 
 ### Misc
