@@ -17,7 +17,7 @@
 * [[How to Upgrade]]
 * [[AutoPkg for MunkiReport]]
 
-### Database(s)
+### Database
 
 * [[MunkiReport Database]]
 * MySQL setup (new)
