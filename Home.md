@@ -6,7 +6,7 @@ The project is a work-in-progress, please check for updates regularly.
 
 ### Features
 
-* Quick overview of your mac fleet with a dashboard
+* Quick overview of your Mac fleet with a dashboard
 * Get reports on many features (hardware types, disk usage, etc)
 * Lightweight: only sends reports when facts have changed
 * Modular: add your own reporting items without hacking the core
