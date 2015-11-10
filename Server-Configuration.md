@@ -1,4 +1,4 @@
-Slightly modified from original source: `config_default.php`
+Slightly modified from the original source: `config_default.php`
 
 Don't edit `config_default.php` file directly, it will get overwritten when a new version gets out. Just add the items you want to change to `config.php` and change them there.
 
