@@ -3,8 +3,10 @@
 * Quick overview of your mac fleet with a dashboard
 * Get reports on many features (hardware types, disk usage, etc)
 * Lightweight: only sends reports when facts have changed
-* Responsive webdesign (looks good on large and small screens)
-* [[Features]]
+* Modular: add your own reporting items without hacking the core
+* Datatables serverside processing: short loading times for tables, no large memory allocations on the client
+* Looks great on high resolution displays
+* Responsive webdesign (adapts to screen size)
 
 ### Setup
 
