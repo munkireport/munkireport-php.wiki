@@ -48,7 +48,6 @@
 ### Misc
 
 * [[Common Issues]]
-* [[Features]]
 * [[Performance]]
 * [[Troubleshooting]]
 * [[Docker]]
