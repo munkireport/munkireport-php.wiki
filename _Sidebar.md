@@ -1,6 +1,3 @@
-Wiki sidebar draft
-==================
-
 ### Setup
 
 * Server (setup.md)
