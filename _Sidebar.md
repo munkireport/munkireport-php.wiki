@@ -46,5 +46,5 @@
 
 * [[Performance]]
 * Common Issues (rename) -> Troubleshooting (Wiki article)
-* Features -> Home/index (Wiki article)
+* [[Features]]
 * Docker (new)
