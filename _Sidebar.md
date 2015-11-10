@@ -24,14 +24,13 @@
 ### Database
 
 * [[MunkiReport Database]]
-* MySQL setup (new)
-* PostgreSQL setup (new)
+* MySQL setup
+* PostgreSQL setup
 
 ### Securing MunkiReport
 
 * [[Client passphrase]]
-* htaccess (new)
-* Disable views (new)
+* Other tricks
 
 ### Customization
 
