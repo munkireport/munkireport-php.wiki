@@ -47,17 +47,17 @@ One of the goals of this version of munkireport is to make it easier to extend t
 * [[How-to-create-a-module]]
 
 
-## Screenshots
+### Screenshots
 
-### Dashboard view
+#### Dashboard view
 ![Dashboard view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/dashboard.png)
 
-### Reports view
+#### Reports view
 ![Reports view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/reports.png)
 
-### Munki list view
+#### Munki list view
 ![Reports view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/munki_list.png)
 
 
-### Warranty list view
+#### Warranty list view
 ![Reports view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/warranty_list.png)
