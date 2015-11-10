@@ -1,4 +1,4 @@
-To get data out of Munkireport there is a Datatables API that is also used for the listing reports. To help you get started use the small shell script below. To get the data to CSV format, pipe the output to JSON to CSV parser.
+To get data out of Munkireport there is a Datatables API that is also used for the listing reports. To help you get started use the small shell script below. To get the data to CSV format, pipe the output to JSON to CSV parser (see below).
 
 ```sh
 #!/bin/sh
