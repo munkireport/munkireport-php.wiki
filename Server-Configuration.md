@@ -172,16 +172,6 @@ Default:
 $conf['auth_secure'] = FALSE;
 ```
 
-### Locale
-
-You can set the locale string here, this will render certain strings according to locale specific settings.
-
-Default:
-
-```
-$conf['locale'] = 'en_US';
-```
-
 ### VNC and SSH links, optional links in the client detail view
 
 If you want to have link that opens a screensharing or SSH connection to a client, enable these settings. If you don't want the links, set either to an empty string, e.g:
