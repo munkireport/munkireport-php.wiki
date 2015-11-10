@@ -26,12 +26,12 @@
 ### Securing MunkiReport
 
 * [[Client passphrase]]
-* htaccess
-* Disable views?
+* htaccess (new)
+* Disable views (new)
 
 ### Customization
 
-* "Customise the interface" from wiki home/index
+* [[Customise the interface]]
 * [[How to create a module]]
 * [[How to create a module (advanced)]]
 * [[How to create a widget]]
