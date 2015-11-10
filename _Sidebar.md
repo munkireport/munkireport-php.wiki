@@ -7,7 +7,7 @@
 
 * [[Server Configuration]]
 * Default Modules (new)
-* Authorization, Roles and Groups (authorization.md)
+* [[Authorization, Roles and Groups]]
 * Business Units (business_units.md)
 * About Machine Groups (machine_groups.md)
 * Models, Views, Controllers (Wiki article)
