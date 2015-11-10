@@ -16,7 +16,7 @@ When the client reporting goes well, you can create an installer package using t
 2. Run `/usr/local/munki/munkiimport ~/Desktop/munkireport-2.2.0.pkg` (changing the version number as needed).
 3. Run `makecatalogs`, and be sure to add the newly imported package to a manifest.
 
-Note: There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [Setup AutoPkg for munkireport](autopkg.md)
+Note: There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [[AutoPkg for MunkiReport]].
 
 
 Advanced client setup
