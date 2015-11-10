@@ -9,7 +9,7 @@
 * Default Modules (new)
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
-* About Machine Groups (machine_groups.md)
+* [[Machine Groups]]
 * Models, Views, Controllers (Wiki article)
 
 ### Upgrade
