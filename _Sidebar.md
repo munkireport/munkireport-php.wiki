@@ -8,7 +8,7 @@
 * [[Server Configuration]]
 * Default Modules (new)
 * [[Authorization, Roles and Groups]]
-* Business Units (business_units.md)
+* [[Business Units]]
 * About Machine Groups (machine_groups.md)
 * Models, Views, Controllers (Wiki article)
 
@@ -26,7 +26,7 @@
 
 ### Securing MunkiReport
 
-* Client passphrase (configure.md)
+* [[Client passphrase]]
 * htaccess
 * Disable views?
 
@@ -36,7 +36,7 @@
 * How to create a module (Wiki article)
 * How to create a module (advanced) (Wiki article)
 * How to create a widget (Wiki article)
-* hacking.md
+* [[Hacking]]
 
 ### Development
 
