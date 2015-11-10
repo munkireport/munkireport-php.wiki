@@ -7,6 +7,7 @@
 * [[Quick demo]]
 * [[Server setup]]
 * [[Client setup]]
+* [[Docker]]
 
 ### MunkiReport configuration
 
@@ -51,4 +52,3 @@
 * [[Common Issues]]
 * [[Performance]]
 * [[Troubleshooting]]
-* [[Docker]]
