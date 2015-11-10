@@ -45,6 +45,6 @@
 ### Misc
 
 * [[Performance]]
-* Common Issues (rename) -> Troubleshooting (Wiki article)
+* [[Troubleshooting]]
 * [[Features]]
 * Docker (new)
