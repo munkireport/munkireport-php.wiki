@@ -1,3 +1,5 @@
+Munkireport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next two methods are the recommended way to distribute the setup to client machines. You can use either the **nopkg** or **pkg** option - you should not use both.
+
 ### Setting up a client manually
 
 To verify that your reporting server is setup correctly, on a client machine, run the following:
