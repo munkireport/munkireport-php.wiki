@@ -54,9 +54,9 @@ to populate your munkireport server with client data
 
 If you want to stop the server, type Ctrl-C to quit
 
-## Cleanup munkireport
+## Uninstall munkireport
 
-To cleanup munkireport just remove the installed files:
+To uninstall munkireport just remove the installed files:
 
 ```sh
 sudo rm /usr/local/munki/munkilib/reportcommon.* 
