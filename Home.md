@@ -19,7 +19,7 @@ The project is a work-in-progress, please check for updates regularly.
 * [[Server setup]]
 * [[Client setup]]
 
-### System Requirements
+### Requirements
 
 Apart from munki clients doing reporting, Munkireport relies on:
 
