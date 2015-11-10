@@ -1,3 +1,9 @@
+### Overview
+
+This is version 2 of munkireport-php, a reporting client for [munki](https://github.com/munki/munki/).
+
+The project is a work-in-progress, please check for updates regularly.
+
 ### Features
 
 * Quick overview of your mac fleet with a dashboard
