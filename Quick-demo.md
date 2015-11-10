@@ -23,7 +23,7 @@ This will start the php development server on port 8888
 
 ## Visit the website
 
-Now you can visit http://localhost:8888
+Now you can visit <http://localhost:8888>
 
 ## Stop the server
 
