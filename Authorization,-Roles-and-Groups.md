@@ -23,7 +23,7 @@ user    | All machines | No
 ## Business Units
 
 When Business Units are enabled, the roles change a little bit.
-A user that does not have an admin role and is not found an a business unit gets the role of **nobody**.
+A user that does not have an admin role and is not found an a business unit gets the role of **nobody**. 
 
 Role    | View         | Delete Machine | Edit Business Units
 ------- | ------------ | -------------- | -------------------
@@ -32,6 +32,7 @@ manager | BU only      | BU only        | No
 user    | BU only      | No             | No
 nobody  | No machines  | No             | No
 
+User/manager can view only first assigned Business Unit. Currently it is not possible to view multiple BUs with one unique user/manager.
 
 ## Add role to a user
 
