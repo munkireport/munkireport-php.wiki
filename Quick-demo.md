@@ -13,7 +13,7 @@ Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal 
 ```sh
 cd Downloads/munkireport-php-2.6.0/
 ```
-Adjust the version number to the correct one. Now we can start the web server. Type
+Adjust the version number to the correct one. Type
 
 ```sh
 echo "<?php \$conf['auth']['auth_noauth'] = array();" > config.php
@@ -22,7 +22,7 @@ to create a basic config file with no authentication
 
 ## Start the development server
 
-Type
+Now we can start the web server. Type
 
 ```sh
 php -d short_open_tag=on -S localhost:8888
