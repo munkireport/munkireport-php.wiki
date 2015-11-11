@@ -31,7 +31,6 @@ Apart from munki clients doing reporting, Munkireport relies on:
 #### Clientside (admin)
 
 * Modern web browser
-* For persistent storage (sorting and search in datatables) you need a browser that supports [localStorage](http://caniuse.com/#search=localstorage)
 
 #### Clientside (end-user)
 
