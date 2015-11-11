@@ -33,7 +33,7 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 | installhistory | _Add description / link_ |
 | inventory | _Add description / link_ |
 | localadmin | Reports local administrator accounts |
-| munkireport | _Add description / link_ |
+| munkireport | [Munkireport module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/munkireport) |
 | network | [Network module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/network) |
 | power | [Power module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/power) |
 | profile | [Profile module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/profile) |
