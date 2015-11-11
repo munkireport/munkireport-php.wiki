@@ -1,6 +1,3 @@
-Modules
-===============
-
 Munkireport is built around modules. You should consider a module as a self contained unit that is responsible for collecting data, processing data and storing data in the database. Modules have an API to retrieve the collected data to and present it.
 
 
