@@ -12,7 +12,7 @@ There are a couple of modules that are always used:
 | ----------- | ----------- |
 | machine | collects basic facts about the machine that don't change often |
 | report data | collects basic facts about the machine that do change often |
-| tags | module to add tags to a machine in the GUI |
+| tag | module to add tags to a machine in the GUI |
 | comment | module to add comments to a machine in the GUI |
 
 By default munkireport will only install 2 basic reporting modules: `munkireport` and `disk_report`. If you want the client to report on more items, visit:
