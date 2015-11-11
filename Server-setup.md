@@ -35,6 +35,8 @@ By default munkireport will only install 2 basic reporting modules: 'machine' an
 
 Paste the resulting `$conf['modules'] = array(...);` in your config.php file. Remove items that you don't need reporting on from the array (e.g. 'servermetrics', 'certificate' and 'service' only make sense when installed on a client that runs Mac OSX server).
 
+Descriptions of the [[Default Modules]].
+
 Advanced server setup
 ---
 
