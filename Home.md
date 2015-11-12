@@ -25,13 +25,9 @@ Apart from munki clients doing reporting, Munkireport relies on:
 * A webserver (runs fine with Apache, IIS and nginx)
 * php version 5 with pdo-sqlite3 or pdo-mysql and libxml
 
-#### Clientside (admin)
+#### Clientside
 
-* Modern web browser
-
-#### Clientside (end-user)
-
-MunkiReport 2.X supports Mac OS X 10.6 – 10.11.x
+A Client running munki and Mac OS X 10.6 and up
 
 ### Upgrading
 
