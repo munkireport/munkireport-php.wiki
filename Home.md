@@ -1,8 +1,5 @@
-### Overview
+A reporting system for [munki](https://github.com/munki/munki/).
 
-This is version 2 of munkireport-php, a reporting system for [munki](https://github.com/munki/munki/).
-
-The project is a work-in-progress, please check for updates regularly.
 
 ### Features
 
