@@ -2,7 +2,7 @@
 
 Munkireport is configured using a config file (config.php).
 
-For the time being, read config_default.php. In the comments you'll find information about each setting.
+For the time being, read `config_default.php`. In the comments you'll find information about each setting.
 
 ## $conf['client_passphrases']
 
@@ -16,7 +16,7 @@ If you set a passphrase on the server, you need to set the passphrase on the cli
 On the server, add the following string to `config.php`:
 
 ```php
-$conf['client_passphrases'] = array('mysecretpassphrase')
+$conf['client_passphrases'] = array('mysecretpassphrase');
 ```
 
 On each client you need to add the passphrase to `MunkiReport.plist`:
