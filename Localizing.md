@@ -8,6 +8,11 @@ Files
 
 The localization files are located in `assets/locales/`. These are JSON files. The JSON format has some restrictions in the use of quotations etc. so please make sure the locale files are valid JSON, you can check your file using a validator like [jsonlint.com](http://jsonlint.com).
 
+Translation tool
+----------------
+
+If you want to help translate strings to a particular language, this hosted instance of the [i18next-editor](http://i18next-editor.herokuapp.com) is a great help. Load the en.json in the left pane, the other language file in the right pane and click on 'Generate input fields'. When you're done you click on 'Generate JSON' and you have the formatted language JSON text to add to your translation file.
+
 dataTables
 ----------
 
