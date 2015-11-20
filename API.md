@@ -1,5 +1,6 @@
-To get data out of Munkireport there is a Datatables API that is also used for the listing reports. To help you get started use the small shell script below. To get the data to CSV format, pipe the output to JSON to CSV parser (see below).
+To get data out of Munkireport there is a Datatables API that is also used for the listing reports. To help you get started use the small shell script or python script below. To get the data to CSV format, pipe the output to JSON to CSV parser (see below).
 
+###Shell Version
 ```sh
 #!/bin/sh
 #
@@ -55,6 +56,44 @@ SESSION_COOKIE=$(echo $COOKIE_JAR | sed 's/.*PHPSESSID /PHPSESSID=/')
 columns_to_query CLIENT_COLUMNS[@]
 if [ $DEBUG ]; then echo 'Retrieving client data..'; fi
 echo $(curl -s --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR_BASE_URL}${MR_DATA_QUERY})
+```
+
+###Python Version using Requests
+```
+#!/usr/bin/python
+import requests
+
+base_url='https://munkireport.example.com/index.php?'
+login=''
+password=''
+
+columns=[
+    "machine.serial_number",
+    "machine.hostname",
+    "machine.machine_desc",
+    "reportdata.timestamp",
+    "reportdata.console_user",
+    "machine.os_version",
+    "reportdata.remote_ip",
+    "munkireport.manifestname"
+]
+
+# authenticate and get a session cookie
+auth_url ='{0}/auth/login'.format(base_url)
+query_url='{0}/datatables/data'.format(base_url)
+session = requests.Session()
+auth_request = session.post(auth_url, data={'login': login, 'password': password})
+
+if auth_request.status_code != 200:
+    print 'Invalid url!'
+    raise SystemExit
+
+def generate_query():
+    q = {'columns[{0}][name]'.format(i): c for i, c in enumerate(columns)}
+    return q
+
+query_data = session.post(query_url, data=generate_query())
+print query_data.json()
 ```
 
 ## Convert to CSV
