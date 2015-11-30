@@ -13,7 +13,7 @@ or a php closing tag in config.php. To remedy: delete the blank line and/or remo
 
 After an upgrade some/all listings pages are empty. This could be caused by an upgrade to the datatables javascript framework. Clear local storage to fix the caching issue.
 
-Open a javascript console in your browser and type
+Open a [javascript console](http://www.wickedlysmart.com/hfjsconsole/) in your browser and type:
 
 ```
 localStorage.clear()
