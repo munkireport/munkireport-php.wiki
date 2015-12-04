@@ -59,7 +59,7 @@ echo $(curl -s --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR_BASE_URL}${MR_DA
 ```
 
 ###Python Version using Requests
-```
+```python
 #!/usr/bin/python
 import requests
 
