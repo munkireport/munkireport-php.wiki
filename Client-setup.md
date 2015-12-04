@@ -7,24 +7,24 @@ To verify that your reporting server is setup correctly, on a client machine, ru
 1. Open Terminal.app
 2. Type: `sudo /bin/bash -c "$(curl -s http://example.com/index.php?/install)"`
 
-### Setting up clients with munki (nopkg)
-
-When the manual test above goes well, you can add a pkginfo (nopkg install) file to your munki repo:
-
-1. Download the pkginfo file
-`curl -s http://example.com/index.php?/install/plist -o ~/Desktop/MunkiReport.plist`
-2. Copy `MunkiReport.plist` into your Munki repository (in your pkgsinfo directory).
-3. Run `makecatalogs`, and be sure to add it to a manifest as well.
-
 ### Setting up clients with munki (pkg)
 
-With the release of [v2.2.0](https://github.com/munkireport/munkireport-php/releases/tag/v2.2.0) we can create an installer package using the following:
+When the manual test above goes well, you can create ann installer package and add this to your munki repo:
 
 1. Create the installer `bash -c "$(curl http://example.com/index.php?/install)" bash -i ~/Desktop`
 2. Run `/usr/local/munki/munkiimport ~/Desktop/munkireport-2.2.0.pkg` (changing the version number as needed).
 3. Run `makecatalogs`, and be sure to add the newly imported package to a manifest.
 
 Note: There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [[AutoPkg for MunkiReport]].
+
+### Setting up clients with munki (nopkg - DEPRECATED)
+
+This method is deprecated as it does not provide a consistent way to install munkireport on the client machines. It uses an install script to add munkireport to the client which does not check if the munkireport server is available at the time of the install.
+
+1. Download the pkginfo file
+`curl -s http://example.com/index.php?/install/plist -o ~/Desktop/MunkiReport.plist`
+2. Copy `MunkiReport.plist` into your Munki repository (in your pkgsinfo directory).
+3. Run `makecatalogs`, and be sure to add it to a manifest as well.
 
 
 ### Advanced client setup
