@@ -11,7 +11,7 @@ On Monday October 19, 2015, Apple added a captcha to their popular https://selfs
 An admin can delete any machine with a specific URL.
 
 2.4.3 and lower
-https://munkireport.fqdn/index.php?/admin/delete_machine/COMPUTERNAME
+https://munkireport.fqdn/index.php?/admin/delete_machine/SERIALNUMBER
 
 2.5.0 and higher
-https://munkireport.fqdn/index.php?/manager/delete_machine/COMPUTERNAME
+https://munkireport.fqdn/index.php?/manager/delete_machine/SERIALNUMBER
