@@ -32,7 +32,7 @@
 ### Securing MunkiReport
 
 * [[Client passphrase]]
-* Other tricks
+* [[Secure the database]]
 
 ### Customization
 
