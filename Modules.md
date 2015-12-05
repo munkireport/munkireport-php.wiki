@@ -25,6 +25,7 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 | ard | [ARD Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/ard) |
 | bluetooth | [Bluetooth module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/bluetooth) |
 | certificate* | [Certificate Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/certificate) |
+| crashplan | [Crashplan Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/crashplan) |
 | directory_service | [Directory Service module](https://github.com/munkireport/munkireport-php/blob/master/app/modules/directory_service) |
 | disk_report | [Disk Report module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/disk_report) |
 | displays_info | [Displays Information module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/displays_info) |
