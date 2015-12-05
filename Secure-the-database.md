@@ -1,4 +1,8 @@
+### SQLite or MySQL
+
 If you're running Munkireport with a MySQL backend, you can stop reading. If you're using SQLite, read on.
+
+### Default protection
 
 Munkireport ships with an .htaccess file that should protect the app directory on an Apache web server. It also contains a web.config file that should do the same on an IIS web server. But webservers are complex beasts and global configurations may interfere with the security settings. And if your'e using nginx you don't have any out-of-the-box protection at all.
 
