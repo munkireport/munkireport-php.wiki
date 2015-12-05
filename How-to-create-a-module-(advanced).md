@@ -11,6 +11,7 @@ A module is a directory that contains one ore more directories and files. Some o
         * disk_info
         * install.sh
         * uninstall.sh
+    * README.md
 
 ### Collect the data
 
