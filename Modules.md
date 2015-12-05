@@ -30,7 +30,7 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 | disk_report | [Disk Report module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/disk_report) |
 | displays_info | [Displays Information module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/displays_info) |
 | filevault_escrow | [FileVault 2 Escrow module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) |
-| filevault_status | Reports FileVault status and enabled users |
+| filevault_status | [FileVault Status module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/filevault_status) |
 | installhistory | [Installhistory Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/installhistory) |
 | inventory | [Inventory Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/inventory) |
 | localadmin | [Localadmin Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/localadmin) |
