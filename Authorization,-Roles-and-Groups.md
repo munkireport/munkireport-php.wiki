@@ -10,7 +10,7 @@ At the moment there are 4 roles defined:
 
 ## No Business Units
 
-When Business Units are **not** configured, the following authorizations apply.
+When [[Business Units]] are **not** configured, the following authorizations apply.
 A user that does not have an admin-role or manager-role gets the role of **user**.
 
 Role    | View         | Delete Machine 
@@ -22,7 +22,7 @@ user    | All machines | No
 
 ## Business Units
 
-When Business Units are enabled, the roles change a little bit.
+When [[Business Units]] are enabled, the roles change a little bit.
 A user that does not have an admin role and is not found an a business unit gets the role of **nobody**. 
 
 Role    | View         | Delete Machine | Edit Business Units
