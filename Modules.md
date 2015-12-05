@@ -22,24 +22,24 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 
 | Module name | Description |
 | ----------- | ----------- |
-| ard | Remote Management Computer Information found in System Preferences > Sharing > Remote Management > Computer Settings... |
-| bluetooth | [Bluetooth module](https://github.com/munkireport/munkireport-php/blob/master/app/modules/bluetooth) |
-| certificate* | _Add description / link_ |
+| ard | [ARD Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/ard) |
+| bluetooth | [Bluetooth module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/bluetooth) |
+| certificate* | [Certificate Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/certificate) |
 | directory_service | [Directory Service module](https://github.com/munkireport/munkireport-php/blob/master/app/modules/directory_service) |
 | disk_report | [Disk Report module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/disk_report) |
 | displays_info | [Displays Information module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/displays_info) |
 | filevault_escrow | [FileVault 2 Escrow module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) |
 | filevault_status | Reports FileVault status and enabled users |
-| installhistory | _Add description / link_ |
-| inventory | _Add description / link_ |
-| localadmin | Reports local administrator accounts |
+| installhistory | [Installhistory Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/installhistory) |
+| inventory | [Inventory Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/inventory) |
+| localadmin | [Localadmin Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/localadmin) |
 | munkireport | [Munkireport module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/munkireport) |
 | network | [Network module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/network) |
 | power | [Power module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/power) |
 | profile | [Profile module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/profile) |
 | servermetrics* | [Servermetrics module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/servermetrics) |
 | service* | [Service module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/service) |
-| timemachine | _Add description / link_ |
+| timemachine | [Timemachine Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/timemachine) |
 | warranty | [Warranty module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/warranty) |
 
 _*) OS X Server specific module_
