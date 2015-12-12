@@ -1,4 +1,10 @@
-Here's a list of common issues.
+## Enable debug mode
+
+To get Munkireport to be more verbose about errors, add the following line to `config.php`
+
+<code php>
+	$conf['debug'] = TRUE;
+</code>
 
 ## Preflight error
 
