@@ -37,6 +37,7 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 | munkireport | [Munkireport module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/munkireport) |
 | network | [Network module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/network) |
 | power | [Power module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/power) |
+| printer | [Printer module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/printer)
 | profile | [Profile module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/profile) |
 | servermetrics* | [Servermetrics module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/servermetrics) |
 | service* | [Service module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/service) |
