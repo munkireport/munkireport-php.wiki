@@ -1,15 +1,17 @@
-### Hanging and not-closing http-connections
-
-On OS X Server 5.0.15 (and before?) http connections aren't closed as mentionned here: [Digest authentication freezes Apache on OS X Server 5.0](http://blog.michael.kuron-germany.de/2015/11/digest-authentication-freezes-apache-on-os-x-server-5-0/)
-The not very elegant solution is to edit
-`/Library/Server/Web/Config/apache2/httpd_server_app.conf`
-and comment-out this line:
-`#LoadModule auth_digest_apple_module ${SERVER_INSTALL_PATH_PREFIX}/usr/libexec/apache2/mod_auth_digest_apple.so`
-Hoping for a more elegant solution.
-
 ### OS Support
 
-MunkiReport 2.X supports Mac OS X 10.6 – 10.11.x
+MunkiReport 2.X supports Mac Clients from OS X 10.6 and up
+
+### OS X Server Hanging and not-closing http-connections
+
+On OS X Server 5.0.15 (and before?) sometimes http connections aren't closed as mentioned here: [Digest authentication freezes Apache on OS X Server 5.0](http://blog.michael.kuron-germany.de/2015/11/digest-authentication-freezes-apache-on-os-x-server-5-0/)
+A solution is to edit
+
+    /Library/Server/Web/Config/apache2/httpd_server_app.conf
+
+and comment-out this line:
+
+    #LoadModule auth_digest_apple_module ${SERVER_INSTALL_PATH_PREFIX}/usr/libexec/apache2/mod_auth_digest_apple.so
 
 ### Warranty lookup fails
 
