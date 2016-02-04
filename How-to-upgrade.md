@@ -5,7 +5,11 @@ If you are upgrading Munkireport from a previous version, there are some things 
 Although we try to make upgrading as smooth as possible, there may be cases where the upgrade (or the one who makes the upgrade) does bad things to your database. Use a backup strategy that fits the database backend you are using.
 
 **SQLite**  
-The standard location of the SQLite database is in the app directory, if you're upgrading by downloading the new version of Munkireport and copying the files over the previous version, this database is going to be lost. Fortunately, backing up a SQLite database is easy: just save a copy of app/db/db.sqlite to a safe place.
+The standard location of the SQLite database is in the app/db directory, if you're upgrading by downloading the new version of Munkireport and copying the files over the previous version, this database is going to be lost. To backup your SQLite database safely, navigate to the directory in which your database is located and run:
+```bash
+sqlite3 db.sqlite '.backup db.backup.sqlite'
+```
+Now move db.backup.sqlite out of the way for safe keeping.
 
 **MySQL**  
 You can backup a MySQL database using different methods:
