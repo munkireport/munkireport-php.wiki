@@ -1,4 +1,4 @@
-Munkireport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next two methods are the recommended way to distribute the setup to client machines. You can use either the **nopkg** or **pkg** option - you should not use both.
+Munkireport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
 
 ### Setting up a client manually
 
@@ -9,22 +9,22 @@ To verify that your reporting server is setup correctly, on a client machine, ru
 
 ### Setting up clients with munki (pkg)
 
-When the manual test above goes well, you can create ann installer package and add this to your munki repo:
+When the manual test above goes well, you can create an installer package and add this to your munki repo:
 
 1. Create the installer `bash -c "$(curl http://example.com/index.php?/install)" bash -i ~/Desktop`
 2. Run `/usr/local/munki/munkiimport ~/Desktop/munkireport-2.2.0.pkg` (changing the version number as needed).
 3. Run `makecatalogs`, and be sure to add the newly imported package to a manifest.
 
+**Version override**  
+If you need to push out a new version to your clients, but the version of munkireport has not changed, you can override the version using the `-v` flag: 
+
+    bash -c "$(curl http://example.com/index.php?/install)" bash -v 2.7.3.1 -i ~/Desktop
+
+ will result in ~/Desktop/munkireport-2.7.3.1.pkg
+
 Note: There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [[AutoPkg for MunkiReport]].
 
-### Setting up clients with munki (nopkg - DEPRECATED)
 
-This method is deprecated as it does not provide a consistent way to install munkireport on the client machines. It uses an install script to add munkireport to the client which does not check if the munkireport server is available at the time of the install.
-
-1. Download the pkginfo file
-`curl -s http://example.com/index.php?/install/plist -o ~/Desktop/MunkiReport.plist`
-2. Copy `MunkiReport.plist` into your Munki repository (in your pkgsinfo directory).
-3. Run `makecatalogs`, and be sure to add it to a manifest as well.
 
 
 ### Advanced client setup
