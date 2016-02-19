@@ -122,7 +122,7 @@ A model is a representation of the data in the database.
 DR_CTL="${BASEURL}index.php?/module/disk_report/"
 
 # Get the scripts in the proper directories
-${CURL} "${DR_CTL}get_script/disk_info" -o "${MUNKIPATH}preflight.d/disk_info"
+"${CURL[@]}" "${DR_CTL}get_script/disk_info" -o "${MUNKIPATH}preflight.d/disk_info"
 
 # Check exit status of curl
 if [ $? = 0 ]; then
@@ -130,7 +130,7 @@ if [ $? = 0 ]; then
 	chmod a+x "${MUNKIPATH}preflight.d/disk_info"
 
 	# Set preference to include this file in the preflight check
-	defaults write "${PREFPATH}" ReportItems -dict-add disk_report_model "${MUNKIPATH}preflight.d/cache/disk.plist"
+	setreportpref "disk_report" "${CACHEPATH}disk.plist"
 
 else
 	echo "Failed to download all required components!"
