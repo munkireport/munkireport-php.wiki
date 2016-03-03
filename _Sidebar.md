@@ -50,5 +50,6 @@
 ### Misc
 
 * [[Common Issues]]
+* [[Hotkeys]]
 * [[Performance]]
 * [[Troubleshooting]]
