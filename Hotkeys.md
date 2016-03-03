@@ -1,7 +1,7 @@
 As of versions 2.8.x the following keyboard shortcuts can be used to navigate Munkireport
 
 
-* '`d`' = go to dashboard
+* `d` = go to dashboard
 
 * `c` = go to client listing
 
