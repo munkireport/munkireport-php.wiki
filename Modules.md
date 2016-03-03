@@ -20,29 +20,32 @@ By default munkireport will only install 2 basic reporting modules: `munkireport
 
 Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. Remove items that you don't need reporting on from the array (e.g. `servermetrics`, `certificate` and `service` only make sense when installed on a client that runs Mac OS X server).
 
-| Module name | Description |
-| ----------- | ----------- |
-| ard | [ARD Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/ard) |
-| bluetooth | [Bluetooth module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/bluetooth) |
-| certificate* | [Certificate Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/certificate) |
-| crashplan | [Crashplan Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/crashplan) |
-| directory_service | [Directory Service module](https://github.com/munkireport/munkireport-php/blob/master/app/modules/directory_service) |
-| disk_report | [Disk Report module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/disk_report) |
-| displays_info | [Displays Information module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/displays_info) |
-| messages | [Displays Events Module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/event)
-| filevault_escrow | [FileVault 2 Escrow module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) |
-| filevault_status | [FileVault Status module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/filevault_status) |
-| installhistory | [Installhistory Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/installhistory) |
-| inventory | [Inventory Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/inventory) |
-| localadmin | [Localadmin Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/localadmin) |
-| munkireport | [Munkireport module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/munkireport) |
-| network | [Network module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/network) |
-| power | [Power module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/power) |
-| printer | [Printer module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/printer)
-| profile | [Profile module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/profile) |
-| servermetrics* | [Servermetrics module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/servermetrics) |
-| service* | [Service module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/service) |
-| timemachine | [Timemachine Module](https://github.com/munkireport/munkireport-php/tree/wip/app/modules/timemachine) |
-| warranty | [Warranty module](https://github.com/munkireport/munkireport-php/tree/master/app/modules/warranty) |
-
-_*) OS X Server specific module_
+| Module name | Description | Comment |
+| ----------- | ----------- | ------- |
+| ard | [ARD Module](/munkireport/munkireport-php/tree/master/app/modules/ard) | |
+| bluetooth | [Bluetooth module](/munkireport/munkireport-php/tree/master/app/modules/bluetooth) | |
+| certificate | [Certificate Module](/munkireport/munkireport-php/tree/master/app/modules/certificate) | OS X Server specific |
+| crashplan | [Crashplan Module](/munkireport/munkireport-php/tree/master/app/modules/crashplan) | |
+| directory_service | [Directory Service module](/munkireport/munkireport-php/tree/master/app/modules/directory_service) | |
+| disk_report | [Disk Report module](/munkireport/munkireport-php/tree/master/app/modules/disk_report) | |
+| displays_info | [Displays Information module](/munkireport/munkireport-php/tree/master/app/modules/displays_info) | |
+| messages | [Displays Events Module](/munkireport/munkireport-php/tree/master/app/modules/event) | |
+| filevault_escrow | [FileVault 2 Escrow module](/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) | |
+| filevault_status | [FileVault Status module](/munkireport/munkireport-php/tree/master/app/modules/filevault_status) | |
+| gsx | [GSX module](/munkireport/munkireport-php/tree/master/app/modules/gsx) | Requires [GSX account](http://www.apple.com/support/programs/ssa/) with Apple |
+| installhistory | [Installhistory Module](/munkireport/munkireport-php/tree/master/app/modules/installhistory) | |
+| inventory | [Inventory Module](/munkireport/munkireport-php/tree/master/app/modules/inventory) | |
+| localadmin | [Localadmin Module](/munkireport/munkireport-php/tree/master/app/modules/localadmin) | |
+| location | [Location Module](/munkireport/munkireport-php/tree/master/app/modules/location) | Requires external [pinpoint](https://github.com/clburlison/pinpoint/) project |
+| munkiinfo | [Munkiinfo module](/munkireport/munkireport-php/tree/master/app/modules/munkiinfo) | |
+| munkireport | [Munkireport module](/munkireport/munkireport-php/tree/master/app/modules/munkireport) | |
+| network | [Network module](/munkireport/munkireport-php/tree/master/app/modules/network) | |
+| power | [Power module](/munkireport/munkireport-php/tree/master/app/modules/power) | |
+| printer | [Printer module](/munkireport/munkireport-php/tree/master/app/modules/printer) | |
+| profile | [Profile module](/munkireport/munkireport-php/tree/master/app/modules/profile) | |
+| security | [Security module](/munkireport/munkireport-php/tree/master/app/modules/security) | |
+| servermetrics | [Servermetrics module](/munkireport/munkireport-php/tree/master/app/modules/servermetrics) | OS X Server specific |
+| service | [Service module](/munkireport/munkireport-php/tree/master/app/modules/service) | OS X Server specific |
+| timemachine | [Timemachine Module](/munkireport/munkireport-php/tree/master/app/modules/timemachine) | |
+| warranty | [Warranty module](/munkireport/munkireport-php/tree/master/app/modules/warranty) | |
+| wifi | [Wifi module](/munkireport/munkireport-php/tree/master/app/modules/wifi) | 
