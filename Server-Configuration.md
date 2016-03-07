@@ -105,6 +105,21 @@ $conf['auth']['auth_ldap']['groupkey']    = 'cn'; // The key that is used to det
 $conf['auth']['auth_ldap']['debug']       = 0; // Set to TRUE to debug LDAP.
 ```
 
+Example of LDAP Authentication Against Active Directory:
+
+```
+$conf['auth']['auth_ldap']['server']      = 'ldap.ad.myorg.com'; // One or more servers separated by commas.
+$conf['auth']['auth_ldap']['usertree']    = 'ou=PersonOU,dc=ad,dc=myorg,dc=com'; // Where to find the user accounts.
+$conf['auth']['auth_ldap']['grouptree']   = 'ou=GroupOU,dc=ad,dc=myorg,dc=com'; // Where to find the groups.
+$conf['auth']['auth_ldap']['mr_allowed_users'] = array('user1','user2'); // For user based access, fill in users.
+$conf['auth']['auth_ldap']['mr_allowed_groups'] = array('group1','group2'); // For group based access, fill in groups.
+$conf['auth']['auth_ldap']['userfilter']  = '(&(cn=%{user})(objectClass=user))'; // LDAP filter to search for user accounts.
+$conf['auth']['auth_ldap']['groupfilter'] = '(&(objectClass=group)(member=%{dn}))';
+$conf['auth']['auth_ldap']['starttls']    = TRUE; // Set to TRUE to use TLS.
+$conf['auth']['auth_ldap']['binddn']      = 'MYDOMAIN\mysecretbindusername'; // Optional bind DN
+$conf['auth']['auth_ldap']['bindpw']      = 'mysecretbindpwd'; // Optional bind password
+```
+
 #### 4. Active Directory
 
 Fill the needed and include the lines in your `config.php`, e.g:
