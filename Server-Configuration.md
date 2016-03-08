@@ -445,12 +445,15 @@ Small horizontal / dynamic vertical widgets:
 * hardware_model
 * manifests
 * modified_computernames
+* munkiinfo_munkiprotocol
 * munki_versions
 * new_clients
 * pending
 * pending_munki
 * pending_apple
 * warranty
+* wifi_networks
+* wifi_state
 
 Medium horizontal widgets:
 
@@ -460,6 +463,7 @@ Medium horizontal / dynamic vertical widgets:
 * hardware_model
 * memory
 * os
+* printer
 
 Responsive horizontal widgets:
 
