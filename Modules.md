@@ -32,7 +32,7 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 | messages | [Displays Events Module](/munkireport/munkireport-php/tree/master/app/modules/event) | |
 | filevault_escrow | [FileVault 2 Escrow module](/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) | |
 | filevault_status | [FileVault Status module](/munkireport/munkireport-php/tree/master/app/modules/filevault_status) | |
-| gsx | [GSX module](/munkireport/munkireport-php/tree/master/app/modules/gsx) | Requires [GSX account](http://www.apple.com/support/programs/ssa/) with Apple |
+| gsx | [GSX module](/munkireport/munkireport-php/tree/master/app/modules/gsx) | Requires [GSX account](http://www.apple.com/support/programs/ssa/) with Apple. See "GSX lookups" section in config.php for more configuration details.|
 | installhistory | [Installhistory Module](/munkireport/munkireport-php/tree/master/app/modules/installhistory) | |
 | inventory | [Inventory Module](/munkireport/munkireport-php/tree/master/app/modules/inventory) | |
 | localadmin | [Localadmin Module](/munkireport/munkireport-php/tree/master/app/modules/localadmin) | |
