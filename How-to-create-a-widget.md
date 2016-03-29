@@ -39,7 +39,7 @@ Widgets are made with a couple of nested divs:
 Munkireport runs on a php framework called kissmvc. Although you could write your own database query routines, it is much easier to use the built-in routines.
 
 ```php
-$machine = new Machine(); new Munkireport;
+$machine = new Machine_model; new Munkireport_model;
 $sql = "SELECT computer_name, pendinginstalls, machine.serial_number
 	FROM machine
 	LEFT JOIN munkireport USING(serial_number)
@@ -47,7 +47,7 @@ $sql = "SELECT computer_name, pendinginstalls, machine.serial_number
 	ORDER BY pendinginstalls DESC";
 ```
 
-A you can see we're instantiating two model objects: Machine and Munkireport. Although not strictly necessary, it is always safe to instantiate all models you need in a query. We only need one object to do the query, so the other one is unassigned.
+A you can see we're instantiating two model objects: Machine_model and Munkireport_model. Although not strictly necessary, it is always safe to instantiate all models you need in a query. We only need one object to do the query, so the other one is unassigned.
 We also put the sql query in a string.
 
 ```html
@@ -65,7 +65,7 @@ Now were running a loop that retrieves the data from the database and puts it in
 
 ```php
 <? 
-$machine = new Machine(); new Munkireport;
+$machine = new Machine_model; new Munkireport_model;
 $sql = "SELECT computer_name, pendinginstalls, machine.serial_number
     FROM machine
     LEFT JOIN munkireport USING(serial_number)
