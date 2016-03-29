@@ -1,3 +1,11 @@
+
+***
+
+:exclamation: The instructions below are outdated, please use a REST API to supply widgets with data (E.g. [pending_widget.php](https://github.com/munkireport/munkireport-php/blob/master/app/views/widgets/pending_widget.php))
+
+***
+
+
 To create a widget, you'll need to have some knowledge of how to compose a database query and how to render the results in html using the php scripting language.
 
 ### The query
