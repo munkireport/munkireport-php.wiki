@@ -464,6 +464,7 @@ Medium horizontal / dynamic vertical widgets:
 * memory
 * os
 * printer
+* messages
 
 Responsive horizontal widgets:
 
