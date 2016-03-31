@@ -428,7 +428,7 @@ Small horizontal widgets:
 * smart_status
 * disk_report
 * uptime
-* installed memory
+* installed_memory
 * munki
 * power_battery_condition
 * power_battery_health
@@ -468,7 +468,7 @@ Medium horizontal / dynamic vertical widgets:
 Responsive horizontal widgets:
 
 * network_vlan
-* registered clients
+* registered_clients
 
 Default:
 
