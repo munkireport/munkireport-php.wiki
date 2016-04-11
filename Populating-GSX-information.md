@@ -4,7 +4,7 @@ First, open MunkiReport, then click Listings > GSX.  In the upper-left corner of
 
 Next, we'll want to trim this down to just serial numbers.  Open the Terminal, then paste this:
 
-`cd Desktop && awk -F "\"*,\"*" '{print $2}' all-macs.csv > serials.txt`
+`cd ~/Desktop && awk -F "\"*,\"*" '{print $2}' all-macs.csv > serials.txt`
 
 Hit enter, and you should see a new text file appear on the desktop, called `serials.txt`.  Open that up in your text editor, and delete the first line (called Serial Number).  Save and close.
 
