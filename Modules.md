@@ -1,5 +1,13 @@
 Munkireport is built around modules. You should consider a module as a self contained unit that is responsible for collecting data, processing data and storing data in the database. Modules have an API to retrieve the collected data to and present it.
 
+### Client side setup
+
+By default munkireport will only install 2 basic reporting modules: `munkireport` and `disk_report`. If you want the client to report on more items, visit:
+
+`http://example.com/index.php?/install/dump_modules/config`
+
+Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. Remove items that you don't need reporting on from the array (e.g. `servermetrics`, `certificate` and `service` only make sense when installed on a client that runs Mac OS X server).
+
 
 ### Default modules
 
@@ -13,12 +21,6 @@ There are a couple of modules that are always used:
 | comment | module to add comments to a machine in the GUI |
 
 ### Module descriptions
-
-By default munkireport will only install 2 basic reporting modules: `munkireport` and `disk_report`. If you want the client to report on more items, visit:
-
-`http://example.com/index.php?/install/dump_modules/config`
-
-Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. Remove items that you don't need reporting on from the array (e.g. `servermetrics`, `certificate` and `service` only make sense when installed on a client that runs Mac OS X server).
 
 | Module name | Description | Comment |
 | ----------- | ----------- | ------- |
