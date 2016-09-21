@@ -36,11 +36,13 @@ There are a couple of modules that are always used:
 | messages | [Displays Events Module](/munkireport/munkireport-php/tree/master/app/modules/event) | |
 | filevault_escrow | [FileVault 2 Escrow module](/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) | |
 | filevault_status | [FileVault Status module](/munkireport/munkireport-php/tree/master/app/modules/filevault_status) | |
+| findmymac | [Find My Mac module](/munkireport/munkireport-php/tree/master/app/modules/findmymac) | |
 | gsx | [GSX module](/munkireport/munkireport-php/tree/master/app/modules/gsx) | Requires [GSX account](http://www.apple.com/support/programs/ssa/) with Apple. See "GSX lookups" section in config.php for more configuration details.|
 | installhistory | [Installhistory Module](/munkireport/munkireport-php/tree/master/app/modules/installhistory) | |
 | inventory | [Inventory Module](/munkireport/munkireport-php/tree/master/app/modules/inventory) | |
 | localadmin | [Localadmin Module](/munkireport/munkireport-php/tree/master/app/modules/localadmin) | |
 | location | [Location Module](/munkireport/munkireport-php/tree/master/app/modules/location) | Requires external [pinpoint](https://github.com/clburlison/pinpoint/) project |
+| managedinstalls | [Managedinstalls module](/munkireport/munkireport-php/tree/master/app/modules/managedinstalls) | |
 | munkiinfo | [Munkiinfo module](/munkireport/munkireport-php/tree/master/app/modules/munkiinfo) | |
 | munkireport | [Munkireport module](/munkireport/munkireport-php/tree/master/app/modules/munkireport) | |
 | network | [Network module](/munkireport/munkireport-php/tree/master/app/modules/network) | |
