@@ -2,7 +2,7 @@ Munkireport is built around modules. You should consider a module as a self cont
 
 ### Client side setup
 
-By default munkireport will only install 2 basic reporting modules: `munkireport` and `disk_report`. If you want the client to report on more items, visit:
+By default munkireport will only install 3 basic reporting modules: `munkireport`, `managed installs` and `disk_report`. If you want the client to report on more items, visit:
 
 `http://example.com/index.php?/install/dump_modules/config`
 
