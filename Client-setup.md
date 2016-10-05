@@ -21,7 +21,7 @@ Usage: munkireport_client_installer [OPTIONS]
 
 ## Examples
 
-### Commandline install
+### Commandline (Manual) install
 
 The simplest form to install the client scripts is to run the following line on the client:
 
@@ -47,7 +47,7 @@ You can then distribute this package with your favourite distribution mechanism.
 
 ### Version override
 
-If you need to push out a new version to your clients, but the version of munkireport has not changed, you can override the version using the `-v` flag: 
+If you need to push out a new version to your clients (maybe you changed some client side options in the config.php), but the version of munkireport has not changed, you can override the version using the `-v` flag: 
 
 ```sh
 bash -c "$(curl http://example.com/index.php?/install)" bash -v 2.9.2.20161005 -i ~/Desktop
