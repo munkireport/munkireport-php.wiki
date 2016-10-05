@@ -10,6 +10,7 @@ Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. 
 
 Then you can create a package as described here https://github.com/munkireport/munkireport-php/wiki/Client-setup and distribute that to your clients.
 
+**Note:** If you later decide to add/remove modules post client install, you will need to redistribute the resultant Munki Report package created for your clients through your preferred distribution method.
 
 ### Default modules
 
