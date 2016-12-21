@@ -2,7 +2,7 @@ All graphs in munkireport are drawn using the d3.js graphing framework.
 
 ## Default Color
 
-The default color of all graphs is 'steelBlue', but you can easily change the default color of all graphs by adding this line to your custom.js file
+The default color of all graphs is `steelBlue`, but you can easily change the default color of all graphs by adding this line to your custom.js file
 
 <code js>
 mr.graph.barColor = ['IndianRed'];
@@ -27,7 +27,7 @@ The following widgets can be customized:
 
 ### Color ranges
 
-If you like to use color ranges instead of single colors, you can use one of the built-in color scales of d3.js (category10, category20, category20b, and category20c):
+If you like to use color ranges instead of single colors, you can use one of the built-in color scales of d3.js (`category10`, `category20`, `category20b`, and `category20c`):
 
 <code js>
 mr.graph.barColor = d3.scale.category10().range();
