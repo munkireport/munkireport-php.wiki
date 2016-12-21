@@ -2,7 +2,7 @@ All graphs in munkireport are drawn using the d3.js graphing framework.
 
 ## Default Color
 
-The default color of all graphs is `steelBlue`, but you can easily change the default color of all graphs by adding this line to your custom.js file
+The default color of all graphs is `steelBlue`, but you can easily change the default color of all graphs by adding this line to your [custom.js](https://github.com/munkireport/munkireport-php/wiki/Customize-the-interface) file
 
 <code js>
 mr.graph.barColor = ['IndianRed'];
