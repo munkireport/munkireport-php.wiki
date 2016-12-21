@@ -30,7 +30,7 @@ The following widgets can be customized:
 If you like to use color ranges instead of single colors, you can use one of the built-in color scales of d3.js (category10, category20, category20b, and category20c):
 
 <code js>
-mr.graph.barColor = d3.scale.category10();
+mr.graph.barColor = d3.scale.category10().range();
 </code>
 
 See also https://github.com/d3/d3-3.x-api-reference/blob/master/Ordinal-Scales.md#categorical-colors
@@ -39,4 +39,10 @@ You can also define your own color ranges:
 
 <code js>
 mr.graph.barColor = ['#1f77b4', '#9467bd', '#e377c2', '#17becf'];
+</code>
+
+The same works for specific widgets:
+
+<code js>
+mr.graph['hardware-age-widget'] = {barColor: d3.scale.category20().range()};
 </code>
