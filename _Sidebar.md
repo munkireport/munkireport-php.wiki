@@ -38,6 +38,7 @@
 
 * [[Themes]]
 * [[Graphs]]
+* [[Custom Widgets]]
 * [[Customize the interface]]
 * [[How to create a module]]
 * [[How to create a module (advanced)]]
