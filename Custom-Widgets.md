@@ -72,3 +72,6 @@ Now, we just need to add the clock to the dashboard. Again in `config.php` paste
 ```
 
 And we should see a nice clock in the bottom right corner.
+
+![Dashboard with Clock](https://github.com/munkireport/munkireport-php/wiki/assets/pics/clock.png)
+
