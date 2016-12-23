@@ -67,7 +67,7 @@ Now, we just need to add the clock to the dashboard. Again in `config.php` paste
 	$conf['dashboard_layout'] = array(
 		array('client', 'messages'),
 		array('new_clients', 'pending_apple', 'pending_munki'),
-		array('munki', 'disk_report','clock')
+		array('munki', 'disk_report', 'clock')
 	);
 ```
 
