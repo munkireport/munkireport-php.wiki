@@ -26,3 +26,5 @@ https://munkireport.fqdn/index.php?/admin/delete_machine/SERIALNUMBER
 
 2.5.0 and higher
 https://munkireport.fqdn/index.php?/manager/delete_machine/SERIALNUMBER
+
+Alternatively, you can delete a machine by clicking __Edit__ in any list view, then clicking the __X__ that appears to the right of the machine's name.
