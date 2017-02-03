@@ -7,8 +7,9 @@ You can force a theme by adding the following to a custom.js file:
 ```js
 $(document).on('appReady', function(e, lang) {
 	
-	// Select the 'Slate' theme
-	$('ul.dropdown-menu.theme a[data-switch="Slate"]').click();
+	// Select and load the 'Slate' theme
+	mr.setPref('theme', 'Slate');
+	mr.loadTheme();
 	
 	// Hide the theme switcher
 	$('ul.dropdown-menu.theme').parent().hide();
