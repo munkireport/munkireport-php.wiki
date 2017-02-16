@@ -30,3 +30,5 @@ Now when you run /usr/local/munki/postflight on the client, you should see that 
 ### Notes
 
 Munkireport will **not** set the passphrase on the client through the install script, it would be too easy for someone to get the passphrase that way. So you need to roll your own method of distributing the passphrase (via munki)
+
+You can have only one passphrase per client.
