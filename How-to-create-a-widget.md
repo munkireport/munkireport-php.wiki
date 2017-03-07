@@ -1,7 +1,7 @@
 
 ***
 
-:exclamation: The instructions below are outdated, please use a REST API to supply widgets with data (E.g. [pending_widget.php](https://github.com/munkireport/munkireport-php/blob/master/app/views/widgets/pending_widget.php))
+:exclamation: The instructions below are outdated, please use a REST API to supply widgets with data (E.g. [pending_widget.php](https://github.com/munkireport/munkireport-php/blob/master/app/modules/managedinstalls/views/pending_widget.php))
 
 ***
 
