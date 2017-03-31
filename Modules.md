@@ -27,32 +27,49 @@ There are a couple of modules that are always used:
 
 | Module name | Description | Comment |
 | ----------- | ----------- | ------- |
+| appusage | [AppUsage Module](/munkireport/munkireport-php/tree/master/app/modules/appusage) | Requires [Munki 3](https://github.com/munki/munki/wiki/Munki-3-Information) or [crankd](https://github.com/nigelkersten/pymacadmin) to monitor application usage |
 | ard | [ARD Module](/munkireport/munkireport-php/tree/master/app/modules/ard) | |
-| bluetooth | [Bluetooth module](/munkireport/munkireport-php/tree/master/app/modules/bluetooth) | |
+| bluetooth | [Bluetooth module](/munkireport/munkireport-php/tree/master/app/modules/bluetooth) | Connected bluetooth devices and battery state |
+| backup2go | [Backup2Go Module](/munkireport/munkireport-php/tree/master/app/modules/backup2go) | |
+| caching | [Caching Module](/munkireport/munkireport-php/tree/master/app/modules/caching) | OS X Server specific caching stats |
 | certificate | [Certificate Module](/munkireport/munkireport-php/tree/master/app/modules/certificate) | OS X Server specific |
 | crashplan | [Crashplan Module](/munkireport/munkireport-php/tree/master/app/modules/crashplan) | |
-| directory_service | [Directory Service module](/munkireport/munkireport-php/tree/master/app/modules/directory_service) | |
-| disk_report | [Disk Report module](/munkireport/munkireport-php/tree/master/app/modules/disk_report) | |
-| displays_info | [Displays Information module](/munkireport/munkireport-php/tree/master/app/modules/displays_info) | |
-| messages | [Displays Events Module](/munkireport/munkireport-php/tree/master/app/modules/event) | |
+| deploystudio | [DeployStudio Module](/munkireport/munkireport-php/tree/master/app/modules/deploystudio) | |
+| directory_service | [Directory Service module](/munkireport/munkireport-php/tree/master/app/modules/directory_service) | Directory service binding type and status |
+| disk_report | [Disk Report module](/munkireport/munkireport-php/tree/master/app/modules/disk_report) | Connected drive type, size, and OS SMART status |
+| displays_info | [Displays Information module](/munkireport/munkireport-php/tree/master/app/modules/displays_info) | Connected display info |
+| event | [Events Module](/munkireport/munkireport-php/tree/master/app/modules/event) | Dashboard widget showing client messages |
+| fan_temps | [FanTemps Module](/munkireport/munkireport-php/tree/master/app/modules/fan_temps) | Fan speeds and thermal sensor temperatures |
 | filevault_escrow | [FileVault 2 Escrow module](/munkireport/munkireport-php/tree/master/app/modules/filevault_escrow) | |
 | filevault_status | [FileVault Status module](/munkireport/munkireport-php/tree/master/app/modules/filevault_status) | |
 | findmymac | [Find My Mac module](/munkireport/munkireport-php/tree/master/app/modules/findmymac) | |
+| firmware_escrow | [FirmwareEscrow Module](/munkireport/munkireport-php/tree/master/app/modules/firmware_escrow) | |
+| fonts | [Fonts Module](/munkireport/munkireport-php/tree/master/app/modules/fonts) | |
+| gpu | [GPU Module](/munkireport/munkireport-php/tree/master/app/modules/gpu) | Video card information |
 | gsx | [GSX module](/munkireport/munkireport-php/tree/master/app/modules/gsx) | Requires [GSX account](http://www.apple.com/support/programs/ssa/) with Apple. See "GSX lookups" section in config.php for more configuration details.|
-| installhistory | [Installhistory Module](/munkireport/munkireport-php/tree/master/app/modules/installhistory) | |
+| homebrew | [Homebrew Module](/munkireport/munkireport-php/tree/master/app/modules/homebrew) | |
+| homebrew_info | [Homebrew Info Module](/munkireport/munkireport-php/tree/master/app/modules/homebrew_info) | |
+| installhistory | [Installhistory Module](/munkireport/munkireport-php/tree/master/app/modules/installhistory) | Apple and 3rd party install history |
 | inventory | [Inventory Module](/munkireport/munkireport-php/tree/master/app/modules/inventory) | |
-| localadmin | [Localadmin Module](/munkireport/munkireport-php/tree/master/app/modules/localadmin) | |
+| localadmin | [Localadmin Module](/munkireport/munkireport-php/tree/master/app/modules/localadmin) | Lists local admins configured on the client |
 | location | [Location Module](/munkireport/munkireport-php/tree/master/app/modules/location) | Requires external [pinpoint](https://github.com/clburlison/pinpoint/) project |
 | managedinstalls | [Managedinstalls module](/munkireport/munkireport-php/tree/master/app/modules/managedinstalls) | |
-| munkiinfo | [Munkiinfo module](/munkireport/munkireport-php/tree/master/app/modules/munkiinfo) | |
+| managedinstalls | [ManagedInstalls Module](/munkireport/munkireport-php/tree/master/app/modules/managedinstalls) | munki managed installs info |
+| munkiinfo | [Munkiinfo module](/munkireport/munkireport-php/tree/master/app/modules/munkiinfo) | munki client configuration info |
 | munkireport | [Munkireport module](/munkireport/munkireport-php/tree/master/app/modules/munkireport) | |
+| munkireportinfo | [MunkiReport Info Module](/munkireport/munkireport-php/tree/master/app/modules/munkireportinfo) | |
 | network | [Network module](/munkireport/munkireport-php/tree/master/app/modules/network) | |
+| network_share | [Network Shared Module](/munkireport/munkireport-php/tree/master/app/modules/network_shares) | |
 | power | [Power module](/munkireport/munkireport-php/tree/master/app/modules/power) | |
 | printer | [Printer module](/munkireport/munkireport-php/tree/master/app/modules/printer) | |
 | profile | [Profile module](/munkireport/munkireport-php/tree/master/app/modules/profile) | |
+| sccm_status | [SCCM Status Module](/munkireport/munkireport-php/tree/master/app/modules/sccm_status) | |
 | security | [Security module](/munkireport/munkireport-php/tree/master/app/modules/security) | |
 | servermetrics | [Servermetrics module](/munkireport/munkireport-php/tree/master/app/modules/servermetrics) | OS X Server specific |
 | service | [Service module](/munkireport/munkireport-php/tree/master/app/modules/service) | OS X Server specific |
+| smart_stats | [SMART Stats Module](/munkireport/munkireport-php/tree/master/app/modules/smart_stats) | Requires 3rd party [smartmontools](https://www.smartmontools.org) |
+| softwareupdate | [SoftwareUpdate Module](/munkireport/munkireport-php/tree/master/app/modules/softwareupdate) | |
 | timemachine | [Timemachine Module](/munkireport/munkireport-php/tree/master/app/modules/timemachine) | |
+| usb | [USB Module](/munkireport/munkireport-php/tree/master/app/modules/usb) | |
 | warranty | [Warranty module](/munkireport/munkireport-php/tree/master/app/modules/warranty) | |
 | wifi | [Wifi module](/munkireport/munkireport-php/tree/master/app/modules/wifi) | 
