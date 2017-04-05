@@ -24,3 +24,5 @@ Open a [javascript console](http://www.wickedlysmart.com/hfjsconsole/) in your b
 ```
 localStorage.clear()
 ```
+
+Another option is to hold ⇧ (Shift) and click reload.
