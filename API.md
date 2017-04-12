@@ -1,6 +1,6 @@
 To get data out of Munkireport there is a Datatables API that is also used for the listing reports. To help you get started use the small shell script or python script below. To get the data to CSV format, pipe the output to JSON to CSV parser (see below).
 
-###Shell Version
+### Shell Version
 ```sh
 #!/bin/sh
 #
@@ -58,7 +58,7 @@ if [ $DEBUG ]; then echo 'Retrieving client data..'; fi
 echo $(curl -s --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR_BASE_URL}${MR_DATA_QUERY})
 ```
 
-###Python Version using Requests
+### Python Version using Requests
 ```python
 #!/usr/bin/python
 import requests
