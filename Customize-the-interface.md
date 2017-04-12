@@ -2,6 +2,7 @@ Sometimes you want to change some things about Munkireport so that it better rep
 
 * `$conf['dashboard_layout']` allows for a different layout of the dashboard; add or delete widgets that appear on the dashboard
 * `$conf['custom_css']` allows you to add a relative path to a custom css file to override the default css.
+* `$conf['hide_inactive_modules']` when true, modules that are not in conf['modules'] will not be shown in the 'Listings' menu.
 * `$conf['view_path']` allows you to change the directory that MR uses to search for the view files, you need to have all view files available in the new location. NOTE: If there's an upgrade that affects the view files, you need to take care of that yourself.
 * `$conf['custom_js']` allows you to add a relative path to a custom js file to override the default css.
 
