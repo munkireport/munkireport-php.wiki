@@ -6,7 +6,10 @@ If you are developing for MunkiReport, please make sure the strings you use are 
 Files
 -----
 
-The localization files are located in `assets/locales/`. These are JSON files. The JSON format has some restrictions in the use of quotations etc. so please make sure the locale files are valid JSON, you can check your file using a validator like [jsonlint.com](http://jsonlint.com).
+The JSON localization files are located in multiple spots. The general locales are in `assets/locales`, the module specific locales are in `app/modules/{module name}/locales/`.
+Please note that when the module is not loaded, the locales are not loaded as well.
+
+The JSON format has some restrictions in the use of quotations etc. so please make sure the locale files are valid JSON, you can check your file using a validator like [jsonlint.com](http://jsonlint.com).
 
 Translation tool
 ----------------
