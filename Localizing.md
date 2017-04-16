@@ -32,4 +32,4 @@ Some things to keep in mind
 * Place generic words like 'computer', 'memory', 'hour' in the root of the JSON object
 * Try to find an appropriate place for other words and sentences (look at what's already localized)
 * English is the fallback language, so make sure the strings are at least available in en.json
-* Try to keep the JSON files alphabetically organized, this will make it a lot easier for people maintaining localization files.
+* Try to keep the JSON files alphabetically organized, this will make it a lot easier for people maintaining localization files. (This is easy when using a JSON prettifier like https://github.com/federomero/pretty-json)
