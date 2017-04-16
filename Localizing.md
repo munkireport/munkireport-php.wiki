@@ -1,7 +1,4 @@
-Localizing
-==========
-
-If you are developing for MunkiReport, please make sure the strings you use are provided via the i18n localization framework.
+When you are developing for MunkiReport, please make sure all the user facing text strings you use are provided via the i18n localization framework.
 
 Files
 -----
