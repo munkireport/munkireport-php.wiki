@@ -58,7 +58,7 @@ There are a couple of modules that are always used:
 | munkireport | [Munkireport Module](/munkireport/munkireport-php/tree/master/app/modules/munkireport) | |
 | munkireportinfo | [MunkiReport Info Module](/munkireport/munkireport-php/tree/master/app/modules/munkireportinfo) | |
 | network | [Network Module](/munkireport/munkireport-php/tree/master/app/modules/network) | |
-| network_share | [Network Shared Module](/munkireport/munkireport-php/tree/master/app/modules/network_shares) | |
+| network_share | [Network Shares Module](/munkireport/munkireport-php/tree/master/app/modules/network_shares) | |
 | power | [Power Module](/munkireport/munkireport-php/tree/master/app/modules/power) | |
 | printer | [Printer Module](/munkireport/munkireport-php/tree/master/app/modules/printer) | |
 | profile | [Profile Module](/munkireport/munkireport-php/tree/master/app/modules/profile) | |
