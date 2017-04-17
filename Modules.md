@@ -53,7 +53,6 @@ There are a couple of modules that are always used:
 | inventory | [Inventory Module](/munkireport/munkireport-php/tree/master/app/modules/inventory) | |
 | localadmin | [Localadmin Module](/munkireport/munkireport-php/tree/master/app/modules/localadmin) | Lists local admins configured on the client |
 | location | [Location Module](/munkireport/munkireport-php/tree/master/app/modules/location) | Requires external [pinpoint](https://github.com/clburlison/pinpoint/) project |
-| managedinstalls | [Managedinstalls Module](/munkireport/munkireport-php/tree/master/app/modules/managedinstalls) | |
 | managedinstalls | [ManagedInstalls Module](/munkireport/munkireport-php/tree/master/app/modules/managedinstalls) | munki managed installs info |
 | munkiinfo | [Munkiinfo Module](/munkireport/munkireport-php/tree/master/app/modules/munkiinfo) | munki client configuration info |
 | munkireport | [Munkireport Module](/munkireport/munkireport-php/tree/master/app/modules/munkireport) | |
