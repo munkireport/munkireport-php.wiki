@@ -114,6 +114,7 @@ could return
 	managers: {"Anna"},
 	users: {"John", "Jane", "Betty"}
 }
+```
 
 #### `appUrl + '/unit/get_machine_groups'`
 
