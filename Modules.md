@@ -54,6 +54,7 @@ There are a couple of modules that are always used:
 | localadmin | [Localadmin Module](/munkireport/munkireport-php/tree/master/app/modules/localadmin) | Lists local admins configured on the client |
 | location | [Location Module](/munkireport/munkireport-php/tree/master/app/modules/location) | Requires external [pinpoint](https://github.com/clburlison/pinpoint/) project |
 | managedinstalls | [ManagedInstalls Module](/munkireport/munkireport-php/tree/master/app/modules/managedinstalls) | munki managed installs info |
+| mbbr_status | [Malwarebytes Module](/munkireport/munkireport-php/tree/master/app/modules/mbbr_status/) | Provides activation information for clients using Malwarebytes Breach Remediation's CLI tool, MBBR. |
 | munkiinfo | [Munkiinfo Module](/munkireport/munkireport-php/tree/master/app/modules/munkiinfo) | munki client configuration info |
 | munkireport | [Munkireport Module](/munkireport/munkireport-php/tree/master/app/modules/munkireport) | |
 | munkireportinfo | [MunkiReport Info Module](/munkireport/munkireport-php/tree/master/app/modules/munkireportinfo) | |
