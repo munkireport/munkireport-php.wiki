@@ -71,5 +71,6 @@ There are a couple of modules that are always used:
 | softwareupdate | [SoftwareUpdate Module](/munkireport/munkireport-php/tree/master/app/modules/softwareupdate) | |
 | timemachine | [Timemachine Module](/munkireport/munkireport-php/tree/master/app/modules/timemachine) | |
 | usb | [USB Module](/munkireport/munkireport-php/tree/master/app/modules/usb) | |
+| user_sessions | [User Sessions Module](/munkireport/munkireport-php/tree/master/app/modules/user_sessions/) | Gathers logins, logout, shut downs, and reboots on the client computer. |
 | warranty | [Warranty Module](/munkireport/munkireport-php/tree/master/app/modules/warranty) | |
 | wifi | [Wifi Module](/munkireport/munkireport-php/tree/master/app/modules/wifi) | 
