@@ -1,5 +1,3 @@
-# Authorization, Roles and Groups
-
 MunkiReport uses Role Based authorization model, which means that users can do things based on the role they have. Any user can have only one role.
 At the moment there are 4 roles defined:
 
