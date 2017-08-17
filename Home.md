@@ -23,7 +23,7 @@ Apart from munki clients doing reporting, Munkireport relies on:
 #### Serverside
 
 * A webserver (runs fine with Apache, IIS and nginx)
-* php version 5 with pdo-sqlite3 or pdo-mysql and libxml
+* php version 5.6 or higher with pdo-sqlite3 or pdo-mysql and libxml
 
 #### Clientside
 
