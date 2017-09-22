@@ -12,6 +12,14 @@ Then you can create a package as described here https://github.com/munkireport/m
 
 **Note:** If you later decide to add/remove modules post client install, you will need to redistribute the resultant Munki Report package created for your clients through your preferred distribution method.
 
+### Hide unused modules
+
+By default, all modules are presented in the User Interface. If you want to hide the modules that you don't use on your clients, you can set the preference `hide_inactive_modules` to `true` in your `config.php` file.
+
+```php
+$conf['hide_inactive_modules'] = true;
+```
+
 ### Default modules
 
 There are a couple of modules that are always used:
