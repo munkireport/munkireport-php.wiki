@@ -52,3 +52,16 @@ Although it is a small performance penalty to allow migrations all the time, it 
 ```php
 $conf['allow_migrations'] = FALSE;
 ```
+
+### Clear your cache and HTML5 local storage
+
+After a successful upgrade, you might find that pages don't load properly. This is common, and is usually related to your browser caching the GUI elements from the old version.
+
+To confirm this is the case, try loading your site from another web browser.  If that loads fine, clear your primary browser's cache and HTML5 local storage.
+
+For Safari:
+
+1. Hold Command and Option, then press C.
+2. Enter the following code into the window that pops up: `localStorage.clear()`
+3. Press Enter to submit.
+4. In the Safari menu, select Clear History.
