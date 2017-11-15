@@ -21,6 +21,7 @@
 ### Upgrade
 
 * [[How to Upgrade]]
+* [[How to upgrade to v3]]
 * [[AutoPkg for MunkiReport]]
 
 ### Database
