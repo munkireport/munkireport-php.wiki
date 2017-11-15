@@ -7,7 +7,7 @@ Munkireport-php version 3 introduces a significant change to the asset structure
 ### In-Place Upgrade
 An In-Place upgrade will allow you to keep the existing URL structure you have today but incorporate the security changes. There is no need to adjust apache config changes with this method. Note: this method relies on .htaccess URL rewrites provided in the updated code to redirect traffic accordingly.
 
-After following the instructions on [[How to Upgrade]] you can do the following:
+After following the instructions on [[How to Upgrade]] to update the code, you can do the following:
 1. Move the existing munkireport-php folder to a directory outside of the hosted webroot.  
 ```
 mv /var/www/webroot/munkireport-php /Volumes/SecureConnectedStorage/munkireport-php
