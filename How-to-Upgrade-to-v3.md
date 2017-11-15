@@ -1,0 +1,22 @@
+# How to Upgrade to v3
+
+Munkireport-php version 3 introduces a significant change to the asset structure to allow munkireport-php to be hosted more securely.  Previously, the entire munkireport-php directory had to be in the web root of the webserver to function.  Now, changes have been made to allow the hosting of the munkireport-php instance from just the `public` folder inside of munkireport-php.  To take advantage of these security changes see the following common scenarios when updating:
+
+## Apache on macOS
+
+### In-Place Upgrade
+An In-Place upgrade will allow you to keep the existing URL structure you have today but incorporate the security changes. There is no need to adjust apache config changes with this method. Note: this method relies on .htaccess URL rewrites provided in the updated code to redirect traffic accordingly.
+
+After following the instructions on [[How to Upgrade]] you can do the following:
+1. Move the existing munkireport-php folder to a directory outside of the hosted webroot.  
+```
+mv /var/www/webroot/munkireport-php /Volumes/SecureConnectedStorage/munkireport-php
+```
+2. Create a symlink of the munkireport-php public folder from the new location to the webroot location. Name the link the same as the folder name of munkireport-php when it was in the webroot. 
+```
+ln -s /Volumes/SecureConnectedStorage/munkireport-php/public /var/www/webroot/munkireport-php
+```
+
+### Apache configuration change
+The following changes can be made to the apache configuration to change where the webroot of munkireport-php is hosted from.
+!NEED INSTRUCTIONS HERE!
