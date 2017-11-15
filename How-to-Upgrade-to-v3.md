@@ -1,5 +1,3 @@
-# How to Upgrade to v3
-
 Munkireport-php version 3 introduces a significant change to the asset structure to allow munkireport-php to be hosted more securely.  Previously, the entire munkireport-php directory had to be in the web root of the webserver to function.  Now, changes have been made to allow the hosting of the munkireport-php instance from just the `public` folder inside of munkireport-php.  To take advantage of these security changes see the following common scenarios when updating:
 
 ## Apache on macOS
