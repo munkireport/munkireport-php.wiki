@@ -74,3 +74,21 @@ If you're running munkireport on an apache webserver and you want to use mod_rew
 to change the following:
 
  1. Add `$conf['index_page'] = '';` to config.php
+
+#### NGINX on Ubuntu
+
+Be sure to install these packages: `apt-get install php-fpm php-xml php-sqlite3 libcurl3-dev`
+
+A Sample location block for NGINX
+```
+  location /munkireport-php/ {
+    #If you are hosting outside of webroot
+    alias /media/Data/munkireport-php/;
+    autoindex on;
+    location ~* \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/var/run/php/php7.0-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME  /media/Data/$fastcgi_script_name;
+      }
+  }
+```
