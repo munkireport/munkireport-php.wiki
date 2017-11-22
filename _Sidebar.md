@@ -34,6 +34,7 @@
 
 * [[Client passphrase]]
 * [[Secure the database]]
+* [[Secure config.php]]
 
 ### Customization
 
