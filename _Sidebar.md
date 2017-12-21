@@ -13,6 +13,7 @@
 
 * [[Server Configuration]]
 * [[Modules]]
+* [[Authentication]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
 * [[Machine Groups]]
