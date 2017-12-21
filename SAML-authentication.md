@@ -65,6 +65,16 @@ $conf['auth']['auth_saml']['mr_allowed_users'] = ['your_username', 'another_user
 $conf['auth']['auth_saml']['mr_allowed_groups'] = ['admingroup'];
 ```
 
+## Logout
+
+If you can't use Single Logout, you can specify
+
+```php
+$conf['auth']['auth_saml']['disable_sso']
+```
+
+This setting will use the identity provider for authentication, but not via Single Sign On. Logging out will not notify the iDP but just destroy the session.
+
 ## More information/settings
 
 See https://github.com/onelogin/php-saml#settings
