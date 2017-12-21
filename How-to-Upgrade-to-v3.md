@@ -18,3 +18,17 @@ ln -s /Volumes/SecureConnectedStorage/munkireport-php/public /var/www/webroot/mu
 ### Apache configuration change
 The following changes can be made to the apache configuration to change where the webroot of munkireport-php is hosted from.
 !NEED INSTRUCTIONS HERE!
+
+## Database configuration
+
+MunkiReport V3 switches to the eloquent database framework. This framework needs a different db configuration than the previous PDO config.
+
+```
+$conf['database'] = [
+    'driver'    => 'mysql',
+    'host'      => '127.0.0.1',
+    'database'  => 'munkireport',
+    'username'  => 'munkireport',
+    'password'  => 'munkireport',
+];
+```
