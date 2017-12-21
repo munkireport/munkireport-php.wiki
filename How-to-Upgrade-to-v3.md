@@ -23,7 +23,7 @@ The following changes can be made to the apache configuration to change where th
 
 MunkiReport V3 switches to the eloquent database framework. This framework needs a different db configuration than the previous PDO config.
 
-```
+```php
 $conf['database'] = [
     'driver'    => 'mysql',
     'host'      => '127.0.0.1',
