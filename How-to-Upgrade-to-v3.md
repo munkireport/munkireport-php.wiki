@@ -23,6 +23,19 @@ The following changes can be made to the apache configuration to change where th
 
 MunkiReport V3 switches to the eloquent database framework. This framework needs a different db configuration than the previous PDO config.
 
+### SQLite
+
+SQLite is configured by default. You can override the path to the database file:
+
+```php
+$conf['database'] = [
+    'driver'    => 'sqlite',
+    'database'  => 'path/to/db.sqlite',
+];
+```
+
+### MySQL
+
 ```php
 $conf['database'] = [
     'driver'    => 'mysql',
