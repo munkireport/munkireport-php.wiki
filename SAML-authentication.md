@@ -70,7 +70,7 @@ $conf['auth']['auth_saml']['mr_allowed_groups'] = ['admingroup'];
 If you can't use Single Logout, you can specify
 
 ```php
-$conf['auth']['auth_saml']['disable_sso']
+$conf['auth']['auth_saml']['disable_sso'] = true;
 ```
 
 This setting will use the identity provider for authentication, but not via Single Sign On. Logging out will not notify the iDP but just destroy the session.
