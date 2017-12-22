@@ -7,6 +7,11 @@ Get the latest wip: <https://github.com/munkireport/munkireport-php/archive/wip.
 
 ## Get into the terminal
 
+Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal window, we need to step inside the downloaded munkireport folder. Type
+
+```sh
+cd Downloads/munkireport-php-wip/
+```
 
 ## Install dependencies
 
@@ -24,8 +29,7 @@ composer dump-autoload --optimize --no-dev
 
 ## Create the config file
 
-
-Type
+MunkiReport needs a configuration file that contains all your local configuration items. For the demo we're creating a minimal configuration. Type:
 
 ```sh
 echo "<?php \$conf['auth']['auth_noauth'] = [];" > config.php
