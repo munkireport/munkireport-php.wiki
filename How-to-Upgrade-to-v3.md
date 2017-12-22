@@ -28,7 +28,7 @@ MunkiReport V3 switches to the eloquent database framework. This framework needs
 SQLite is configured by default. You can override the path to the database file:
 
 ```php
-$conf['database'] = [
+$conf['connection'] = [
     'driver'    => 'sqlite',
     'database'  => 'path/to/db.sqlite',
 ];
@@ -37,7 +37,7 @@ $conf['database'] = [
 ### MySQL
 
 ```php
-$conf['database'] = [
+$conf['connection'] = [
     'driver'    => 'mysql',
     'host'      => '127.0.0.1',
     'database'  => 'munkireport',
