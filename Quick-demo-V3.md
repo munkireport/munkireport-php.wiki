@@ -5,19 +5,8 @@ It uses the built-in web server of php, which is not very secure or robust but w
 
 Get the latest wip: <https://github.com/munkireport/munkireport-php/archive/wip.zip> Unpack the zip file (if the browser didn't do that for you).
 
-## Create the config file
+## Get into the terminal
 
-Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal window, we need to step inside the downloaded munkireport folder. Type
-
-```sh
-cd Downloads/munkireport-php-wip/
-```
-Type
-
-```sh
-echo "<?php \$conf['auth']['auth_noauth'] = [];" > config.php
-```
-to create a basic config file with no authentication
 
 ## Install dependencies
 
@@ -32,6 +21,16 @@ This wil get all the dependencies for MunkiReport. To generate the autoload file
 ```sh
 composer dump-autoload --optimize --no-dev
 ```
+
+## Create the config file
+
+
+Type
+
+```sh
+echo "<?php \$conf['auth']['auth_noauth'] = [];" > config.php
+```
+to create a basic config file with no authentication
 
 ## Initialize the database
 
