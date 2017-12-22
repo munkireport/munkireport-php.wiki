@@ -38,7 +38,13 @@ to create a basic config file with no authentication
 
 ## Initialize the database
 
-To initialise the database, you need to run the migration script:
+To initialise the database, you first need to create an empty database file:
+
+```
+touch app/db/db.sqlite
+```
+
+then you need to run the migration script:
 
 ```sh
 php database/migrate.php
