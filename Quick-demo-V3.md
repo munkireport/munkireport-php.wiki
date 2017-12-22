@@ -33,6 +33,7 @@ This wil get all the dependencies for MunkiReport. To generate the autoload file
 composer dump-autoload --optimize --no-dev
 ```
 
+
 ## Start the development server
 
 Now we can start the web server. Type:
@@ -45,10 +46,6 @@ This will start the php development server on port 8888
 ## Visit the website
 
 Now you can visit <http://localhost:8888>
-
-## Initialize the database
-
-[[instructions follow]]
 
 ## Configure the client
 
