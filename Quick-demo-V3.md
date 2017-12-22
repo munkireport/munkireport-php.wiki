@@ -33,6 +33,13 @@ This wil get all the dependencies for MunkiReport. To generate the autoload file
 composer dump-autoload --optimize --no-dev
 ```
 
+## Initialize the database
+
+To initialise the database, you need to run the migration script:
+
+```sh
+php database/migrate.php
+```
 
 ## Start the development server
 
