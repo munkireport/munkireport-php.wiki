@@ -50,4 +50,4 @@ $conf['connection'] = [
 
 Before you migrate the database it is advised to put munkireport into maintenance mode. This will prevent the clients from adding content to the database.
 
-
+[[Maintenance Mode]]
