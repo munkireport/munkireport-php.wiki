@@ -14,3 +14,5 @@ On the command line:
 ```
 rm /path/to/munkireport/storage/framework/down
 ```
+
+In the future you will be able to do this with a command line tool.
