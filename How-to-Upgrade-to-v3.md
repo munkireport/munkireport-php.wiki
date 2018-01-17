@@ -15,7 +15,7 @@ mv /var/www/webroot/munkireport-php /Volumes/SecureConnectedStorage/munkireport-
 ln -s /Volumes/SecureConnectedStorage/munkireport-php/public /var/www/webroot/munkireport-php
 ```
 
-### Apache configuration change
+### Apache configuration
 The following changes can be made to the apache configuration to change where the webroot of munkireport-php is hosted from.
 
 ```apache
@@ -34,6 +34,23 @@ The following changes can be made to the apache configuration to change where th
   ErrorLog /var/log/apache2/munkireport-php.example.com-error.log
 </VirtualHost>
 ```
+
+### nginx configuration
+
+A Sample location block for NGINX
+```
+  location /munkireport-php/ {
+    #If you are hosting outside of webroot
+    alias /media/Data/munkireport-php/public;
+    autoindex on;
+    location ~* \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/var/run/php/php7.0-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME  /media/Data/$fastcgi_script_name;
+      }
+  }
+```
+
 
 ## Database configuration
 
