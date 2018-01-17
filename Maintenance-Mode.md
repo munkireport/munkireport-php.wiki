@@ -1,4 +1,4 @@
-If you need to do some work on the MunkiReport application, e.g. do some database migrations, it is often advised to put the application into Maintenance Mode. When in this mode, MunkiReport does not accept client requests anymore and most web views wil show that the application is not available.
+If you need to do some work on the MunkiReport application, e.g. do some database migrations, it is often advised to put the application into Maintenance Mode. When in this mode, MunkiReport does not accept client requests anymore and most web views will show that the application is not available.
 
 ## Down
 To put MunkiReport into maintenance mode, simply create a file called `down` into the `storage/framework` directory. On the command line:
