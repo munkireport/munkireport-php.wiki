@@ -17,7 +17,23 @@ ln -s /Volumes/SecureConnectedStorage/munkireport-php/public /var/www/webroot/mu
 
 ### Apache configuration change
 The following changes can be made to the apache configuration to change where the webroot of munkireport-php is hosted from.
-!NEED INSTRUCTIONS HERE!
+
+```apache
+<VirtualHost *:80>
+  ServerAdmin webmaster@example.com
+  ServerName  munkireport-php.example.com
+  ServerAlias munkireport-php.example.com
+
+  AddDefaultCharset utf-8
+  DocumentRoot /srv/munkireport-php/public
+    <Directory />
+        Options FollowSymLinks
+    </Directory>
+  LogLevel warn
+  CustomLog /var/log/apache2/munkireport-php.example.com-access.log combined
+  ErrorLog /var/log/apache2/munkireport-php.example.com-error.log
+</VirtualHost>
+```
 
 ## Database configuration
 
