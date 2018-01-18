@@ -97,8 +97,8 @@ ln -s ../custom/custom.js custom.js
 ```
 The config.php setting in this instance would be the following since the symlinks are in the root of the public folder:
 ```
-$conf['custom_css'] = 'custom.css';
-$conf['custom_js'] = 'custom.js';
+$conf['custom_css'] = '/custom.css';
+$conf['custom_js'] = '/custom.js';
 ```
 
 ## Maintenance Mode
