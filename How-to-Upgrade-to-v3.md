@@ -79,6 +79,28 @@ $conf['connection'] = [
 ];
 ```
 
+## Custom CSS and Javascript Overrides
+
+If you have custom CSS or Javascript overrides in use there may be some configuration changes to make in config.php and the file structure.  There are two options:
+1. Place your custom files in a web accessible location, outside of the munkireport-php folder structure and change your configuration settings to access it directly:
+
+```
+$conf['custom_css'] = 'https://server.com/some/accessible/url/custom.css';
+$conf['custom_js'] = 'https://server.com/some/accessible/url/custom.js';
+```
+2. Store the custom files in their current location or somewhere accessible the server and add a symlink to the files in the public folder. For this example say your custom files are stored in the directory `munkireport-php/custom/`
+
+```
+cd munkireport-php/public
+ln -s ../custom/custom.css custom.css
+ln -s ../custom/custom.js custom.js
+```
+The config.php setting in this instance would be the following since the symlinks are in the root of the public folder:
+```
+$conf['custom_css'] = 'style.css';
+$conf['custom_js'] = 'custom.js';
+```
+
 ## Maintenance Mode
 
 Before you migrate the database it is advised to put munkireport into maintenance mode. This will prevent the clients from adding content to the database.
