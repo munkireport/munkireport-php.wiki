@@ -18,14 +18,10 @@ cd Downloads/munkireport-php-wip/
 MunkiReport V3 uses a dependency manager called `composer`. Make sure you have composer installed before you proceed. Instructions on how to install composer can be found on the [Composer Website](https://getcomposer.org/doc/00-intro.md). After you have installed composer on your system, run:
 
 ```sh
-composer install --no-dev --no-suggest
+composer install --no-dev --no-suggest --optimize-autoloader
 ```
 
-This wil get all the dependencies for MunkiReport. To generate the autoload files, run
-
-```sh
-composer dump-autoload --optimize --no-dev
-```
+This wil get all the dependencies for MunkiReport and generate the autoload files.
 
 ## Create the config file
 
