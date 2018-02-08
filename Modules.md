@@ -35,6 +35,7 @@ There are a couple of modules that are always used:
 
 | Module name | Description | Comment |
 | ----------- | ----------- | ------- |
+| applications | [Applications Module](/munkireport/munkireport-php/tree/master/app/modules/applications) | Shows information about applications on the client. |
 | appusage | [AppUsage Module](/munkireport/munkireport-php/tree/master/app/modules/appusage) | Requires [Munki 3](https://github.com/munki/munki/wiki/Munki-3-Information) or [crankd](https://github.com/nigelkersten/pymacadmin) to monitor application usage |
 | ard | [ARD Module](/munkireport/munkireport-php/tree/master/app/modules/ard) | |
 | bluetooth | [Bluetooth Module](/munkireport/munkireport-php/tree/master/app/modules/bluetooth) | Connected bluetooth devices and battery state |
@@ -43,6 +44,7 @@ There are a couple of modules that are always used:
 | certificate | [Certificate Module](/munkireport/munkireport-php/tree/master/app/modules/certificate) | OS X Server specific |
 | crashplan | [Crashplan Module](/munkireport/munkireport-php/tree/master/app/modules/crashplan) | |
 | deploystudio | [DeployStudio Module](/munkireport/munkireport-php/tree/master/app/modules/deploystudio) | |
+| detectx | [DetectX Module](/munkireport/munkireport-php/tree/master/app/modules/detectx) | Pulls data from DetectX results json. It does not run DetectX, admins are responsible for creating their own launch daemon that runs DetectX and provides the results data. |
 | directory_service | [Directory Service Module](/munkireport/munkireport-php/tree/master/app/modules/directory_service) | Directory service binding type and status |
 | disk_report | [Disk Report Module](/munkireport/munkireport-php/tree/master/app/modules/disk_report) | Connected drive type, size, and OS SMART status |
 | displays_info | [Displays Information Module](/munkireport/munkireport-php/tree/master/app/modules/displays_info) | Connected display info |
@@ -63,6 +65,7 @@ There are a couple of modules that are always used:
 | location | [Location Module](/munkireport/munkireport-php/tree/master/app/modules/location) | Requires external [pinpoint](https://github.com/clburlison/pinpoint/) project |
 | managedinstalls | [ManagedInstalls Module](/munkireport/munkireport-php/tree/master/app/modules/managedinstalls) | munki managed installs info |
 | mbbr_status | [Malwarebytes Module](/munkireport/munkireport-php/tree/master/app/modules/mbbr_status/) | Provides activation information for clients using Malwarebytes Breach Remediation's CLI tool, MBBR. |
+| munki_facts | [Munki Facts Module](/munkireport/munkireport-php/tree/master/app/modules/munki_facts) | Provides the results of munki conditions, allowing admins to easily generate their own reportable datapoints without creating custom MunkiReport modules. |
 | munkiinfo | [Munkiinfo Module](/munkireport/munkireport-php/tree/master/app/modules/munkiinfo) | munki client configuration info |
 | munkireport | [Munkireport Module](/munkireport/munkireport-php/tree/master/app/modules/munkireport) | |
 | munkireportinfo | [MunkiReport Info Module](/munkireport/munkireport-php/tree/master/app/modules/munkireportinfo) | |
@@ -78,6 +81,7 @@ There are a couple of modules that are always used:
 | smart_stats | [SMART Stats Module](/munkireport/munkireport-php/tree/master/app/modules/smart_stats) | Requires 3rd party [smartmontools](https://www.smartmontools.org) |
 | softwareupdate | [SoftwareUpdate Module](/munkireport/munkireport-php/tree/master/app/modules/softwareupdate) | |
 | timemachine | [Timemachine Module](/munkireport/munkireport-php/tree/master/app/modules/timemachine) | |
+| usage_stats | [Usage Stats Module](/munkireport/munkireport-php/tree/master/app/modules/usage_stats) | Presents information about network, disk, CPU, and GPU activity. This module is only supported on 10.10 and higher. |
 | usb | [USB Module](/munkireport/munkireport-php/tree/master/app/modules/usb) | |
 | user_sessions | [User Sessions Module](/munkireport/munkireport-php/tree/master/app/modules/user_sessions/) | Gathers logins, logout, shut downs, and reboots on the client computer. |
 | warranty | [Warranty Module](/munkireport/munkireport-php/tree/master/app/modules/warranty) | |
