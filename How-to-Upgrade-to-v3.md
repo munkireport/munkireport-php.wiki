@@ -91,10 +91,7 @@ $conf['connection'] = [
 
 The database migration method has changed in version 3.  Previously, database changes would happen automatically when a client would upload new data or when accessing a view that needed changes in the web interface. That is no longer the case. 
 
-The config.php value to allow migrations is no longer respected and can be removed as of v3.
-```
-$conf['allow_migrations'] = TRUE;
-```
+The config.php value to allow migrations (`$conf['allow_migrations'] = TRUE;`) is no longer respected and can be removed as of v3.
 
 The admin must manually trigger a database migration. That can be done two ways.
 1) Run the migration script from the munkireport-php folder on the server via CLI
