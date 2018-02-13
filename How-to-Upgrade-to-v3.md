@@ -51,10 +51,19 @@ A Sample location block for NGINX
   }
 ```
 
+## Install dependencies
+
+MunkiReport V3 uses a dependency manager called `composer`. Make sure you have composer installed in the munkireport-php directory before you proceed. Instructions on how to install composer can be found on the [Composer Website](https://getcomposer.org/doc/00-intro.md). After you have installed composer on your system, run the following from the munkireport-php directory:
+
+```sh
+composer install --no-dev --no-suggest --optimize-autoloader
+```
+
+This will download and install all the dependencies for MunkiReport in a `vendor` directory in munkireport-php and generate the autoload files.
 
 ## Database configuration
 
-MunkiReport V3 switches to the eloquent database framework. This framework needs a different db configuration than the previous PDO config.
+MunkiReport V3 switches to the eloquent database framework. This framework needs a different db configuration than the previous PDO config. See config_default.php for examples like below:
 
 ### SQLite
 
@@ -78,6 +87,22 @@ $conf['connection'] = [
     'password'  => 'munkireport',
 ];
 ```
+## Migrate the database
+
+The database migration method has changed in version 3.  Previously, database changes would happen automatically when a client would upload new data or when accessing a view that needed changes in the web interface. That is no longer the case. 
+
+The config.php value to allow migrations must be enabled
+```
+$conf['allow_migrations'] = TRUE;
+```
+
+The admin must manually trigger a database migration. That can be done two ways.
+1) Run the migration script from the munkireport-php folder on the server via CLI
+
+```
+php database/migrate.php
+```
+2) In the web console access the `Admin->Database` menu and click the `Update` button.
 
 ## Custom CSS and Javascript Overrides
 
