@@ -91,7 +91,7 @@ $conf['connection'] = [
 
 The database migration method has changed in version 3.  Previously, database changes would happen automatically when a client would upload new data or when accessing a view that needed changes in the web interface. That is no longer the case. 
 
-The config.php value to allow migrations must be enabled
+The config.php value to allow migrations is no longer respected and can be removed as of v3.
 ```
 $conf['allow_migrations'] = TRUE;
 ```
