@@ -25,6 +25,7 @@
 * [[How to Upgrade]]
 * [[How to Upgrade to v3]]
 * [[AutoPkg for MunkiReport]]
+* [[Upgrading PHP for Server.app]]
 
 ### Database
 
