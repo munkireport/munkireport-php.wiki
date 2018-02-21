@@ -65,3 +65,4 @@
 ### Legacy (v2.x)
 
 * [[Quick demo v2]]
+* [[How-to-upgrade-to-v2.x]]
