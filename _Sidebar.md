@@ -5,7 +5,6 @@
 ### Setup
 
 * [[Quick demo]]
-* [[Quick demo V3]]
 * [[Server setup]]
 * [[Client setup]]
 * [[Docker]]
