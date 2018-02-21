@@ -47,6 +47,7 @@
 * [[How to create a module]]
 * [[How to create a module (advanced)]]
 * [[How to create a widget]]
+* [[How to create a migration]]
 * [[Hacking]]
 
 ### Development
