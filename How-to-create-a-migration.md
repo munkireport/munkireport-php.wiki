@@ -30,4 +30,8 @@ The Classname of the migration needs to match the classname at the end of the fi
 ```php
 class ModuleFixIndexes extends Migration
 ```
+## More information
+
+https://laravel.com/docs/5.0/schema
+
 
