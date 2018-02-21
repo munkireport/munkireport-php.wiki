@@ -38,20 +38,16 @@ git pull
 
 If you can't use git, then you can copy the new files to the proper location. If you're running Munkireport from a subdirectory called 'munkireport', you can rename that directory to 'munkireport.old'. Then you put the new version up under 'munkireport' and copy config.php and optionally db.sqlite to 'munkireport'.
 
-### Allow for migrations
+### Run migrations
 
-If the update contains a database change, you'll need to allow munkireport to update your database to the latest version. To do this, add the following line to `config.php`:
+The admin must manually trigger a database migration. That can be done two ways.
+1) Run the migration script from the munkireport-php folder on the server via CLI
 
-```php
-$conf['allow_migrations'] = TRUE;
 ```
-
-This will trigger a check on every database request to see if the database is up-to-date. If there are updates, you'll see a notice in the web interface about the update being successful or not.
-Although it is a small performance penalty to allow migrations all the time, it is advised to turn it off once all database tables are migrated. Open a client detail page, to make sure all tables are looked up. If there are no problems, change the value to:
-
-```php
-$conf['allow_migrations'] = FALSE;
+php database/migrate.php
 ```
+2) In the web console access the `Admin->Database` menu and click the `Update` button.
+
 
 ### Clear your cache and HTML5 local storage
 
