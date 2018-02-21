@@ -62,3 +62,7 @@
 * [[Performance]]
 * [[Troubleshooting]]
 * [[ Populating GSX information ]]
+
+### Legacy (v2.x)
+
+* [[Quick demo v2]]
