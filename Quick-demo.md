@@ -3,14 +3,15 @@ It uses the built-in web server of php, which is not very secure or robust but w
 
 ## Get munkireport
 
-Get the latest wip: <https://github.com/munkireport/munkireport-php/archive/wip.zip> Unpack the zip file (if the browser didn't do that for you).
+Visit https://github.com/munkireport/munkireport-php/releases/latest and scroll to the bottom of the page.
+Click on the 'Source code (zip)' Download to get the latest version. Unpack the zip file (if the browser didn't do that for you).
 
 ## Get into the terminal
 
 Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal window, we need to step inside the downloaded munkireport folder. Type
 
 ```sh
-cd Downloads/munkireport-php-wip/
+cd Downloads/munkireport-php/
 ```
 
 ## Install dependencies
