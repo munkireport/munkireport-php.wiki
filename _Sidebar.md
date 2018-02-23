@@ -12,7 +12,7 @@
 ### MunkiReport configuration
 
 * [[Server Configuration]]
-* [[Client configuration]]
+* [[Client Configuration]]
 * [[Modules]]
 * [[Authentication]]
 * [[Authorization, Roles and Groups]]
