@@ -19,6 +19,12 @@ defaults write /Library/Preferences/MunkiReport BaseUrl 'https://yourserver/munk
 
 ### Passphrase
 
+If you have the MunkiReport server configured to use passphrases, you need to set these on the client to allow it to report in.
+
+```sh
+defaults write /Library/Preferences/MunkiReport Passphrase 'mysecretpassphrase'
+```
+
 ### scriptTimeOut
 
 By default, MunkiReport kills a script if it takes longer than 10 seconds to run. You can override this behaviour by adding the `scriptTimeOut` preference key. The entry should consist of an integer containing the number of seconds that a script can run.
@@ -34,4 +40,3 @@ If the munki repository and MunkiReport are served from the same server, it may 
 ```
 defaults write /Library/Preferences/MunkiReport UseMunkiAdditionalHttpHeaders -bool true
 ```
-
