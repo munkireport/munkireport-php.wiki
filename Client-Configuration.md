@@ -15,7 +15,25 @@ BaseUrl tells MunkiReport where to find the MunkiReport server. It contains the 
 defaults write /Library/Preferences/MunkiReport BaseUrl 'https://yourserver/munkireport/'
 ```
 
+**Note:** The BaseUrl is set automatically when installing MunkiReport via the command line or a package, See also [[Client setup]]
+
 ### ReportItems
+
+ReportItems contains a dictionary that tells MunkiReport where to look for the report files. The key is the name of the module, the value contains a path to the appropriate file.
+
+```xml
+	<key>ReportItems</key>
+	<dict>
+		<key>localadmin</key>
+		<string>/usr/local/munki/preflight.d/cache/localadmins.txt</string>
+		<key>munkiinfo</key>
+		<string>/usr/local/munki/preflight.d/cache/munkiinfo.plist</string>
+		<key>network</key>
+		<string>/usr/local/munki/preflight.d/cache/networkinfo.txt</string>
+	</dict>
+```
+
+**Note:** ReportItems are set automatically when installing MunkiReport via the command line or a package, See also [[Client setup]]
 
 ### Passphrase
 
