@@ -1,15 +1,5 @@
-# Client passphrase
-
-Munkireport is configured using a config file (config.php).
-
-For the time being, read `config_default.php`. In the comments you'll find information about each setting.
-
-## $conf['client_passphrases']
-
-### Default value: array()
-
-If you want to restrict access to your munkireport server, you can add passphrases to `$conf['client_passphrases']`. Munkireport will detect that the client_passphrases array is not empty and only accepts client requests that send the correct passphrase.
-If you set a passphrase on the server, you need to set the passphrase on the clients as well:
+If you want to restrict access to your munkireport server, you can add passphrases to `$conf['client_passphrases']`. If you set these, MunkiReport will only accept client requests that send the correct passphrase.
+If you set a passphrase on the server, make sure you set the passphrase on the clients as well.
 
 ### Example
 
