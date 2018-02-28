@@ -9,7 +9,7 @@ Source files
 ---
 
  1. Pick or create a directory **outside** the webroot of the server to install the MunkiReport source files. You don't want the source files to be accessible via the webserver.
- 2. Use git to checkout the latest version **or** download the zip file and put all files in the directory of step 
+ 2. Use git to checkout the latest version **or** download the zip file and put all files in the directory of step 1 
 
 Document root
 ---
