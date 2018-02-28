@@ -64,11 +64,7 @@ Create the first user
  3. Now refresh the page in your browser, and you should be able to log in with the credentials you just created.
  4. Additional local users may be added by going to http://server/munkireport-php/index.php?/auth/generate and copying the resultant configuration string -- $auth_config['newaccountname'] = '$P$B3n.QBh5pRaJHUBN6MZFNW4JyEjLbE.'; into the config.php file.  This is particularly useful when setting up business units.
 
-
-#### No authentication
-
-If you want to deploy munkireport without authentication (because you run your own authentication method), add the following line to config.php
-`$conf['auth']['auth_noauth'] = array();`
+MunkiReport can be configured with different authentication backends: SAML, AD, LDAP, No Authentication, etc. See [[Authentication]] for more info.
 
 Select which modules to install on the client
 ---
