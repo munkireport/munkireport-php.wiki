@@ -1,15 +1,58 @@
-Setup
-=====
+MunkiReport is a PHP web application, it needs a server that can execute PHP scripts. Setting up a PHP capable webserver is beyond these instructions. 
 
-First setup the server - the clients use the server to pull down the installation scripts.
-
-
-On the server
+Requirements
 ---
 
- 1. Use git to checkout the latest version or download the zip file and put all files in the root directory of your website (for subdirs, see below).
- 2. Create config.php in the root directory of your website. Make sure this file starts with `<?php` and has no whitespace before that, don't add the closing tag for php. config.php overrides the settings in config_default.php. To configure, simply copy relevant settings over from config_default.php to config.php and make the changes in config.php.
- 3. Database setup: when using SQLite as backend (which is the default), check if the directory /app/db/ is writeable by the webserver. If you want to use MySQL, check config_default.php for the proper values.
+* Starting with MunkiReport version 3, PHP > version 7.0.27 is required.
+
+Source files
+---
+
+ 1. Pick or create a directory **outside** the webroot of the server to install the MunkiReport source files. You don't want the source files to be accessible via the webserver.
+ 2. Use git to checkout the latest version **or** download the zip file and put all files in the directory of step 
+
+Document root
+---
+
+Now you need to make the `public` folder accessible to the web. There are a couple of ways to achieve that:
+
+### Method 1: set the right document root folder
+
+In your webserver configuration file, set [/path/to/munkireport/public] as the document root.
+
+**Pros:** this is the easiest and safest method.   
+**Cons:** you need to be allowed to choose the document root folder
+
+### Method 2: create a symbolic link
+
+Using the terminal, create a symbolic in your web directory that points to [/path/to/munkireport/public]
+
+**Pros:** safe and quite easy and allows you to serve MunkiReport from a subdirectory.   
+**Cons:** you need to be able to create symbolic links
+
+### Method 3: copy the public folder
+
+You can copy the public folder to the web root and change `index.php` so it can find the MunkiReport source directory:
+
+In `index.php`:
+```php
+define('APP_ROOT', dirname(PUBLIC_ROOT) . '/' );
+```
+needs to be changed to
+```php
+define('APP_ROOT', '/path/to/munkireport/' );
+```
+
+**Pros:** safe and applicable on most hosting services.   
+**Cons:** you will need to do this again when upgrading (files in `public` may have changed)
+
+After you have setup the document root, you should be able to visit your MunkiReport server with a webbrowser. MunkiReport will complain about a missing config file, but we'll address that in the next section.
+
+Basic configuration
+---
+
+ 1. Create `config.php` in the source directory (next to `config_default.php`) . Make sure this file starts with `<?php` and has no whitespace before that, don't add the closing tag for php. config.php overrides the settings in config_default.php. To configure, simply copy relevant settings over from config_default.php to config.php and make the changes in config.php.
+ 2. Database setup: when using SQLite as backend (which is the default), check if the directory /app/db/ is writeable by the webserver. If you want to use MySQL, check config_default.php for the proper values.
 
  You're done with the server.
 
