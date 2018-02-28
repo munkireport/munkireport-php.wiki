@@ -1,6 +1,6 @@
 Munkireport has a couple of authentication mechanisms built-in:
 
-* No authentication
+* [[No authentication]]
 * Config file authentication
 * LDAP authentication
 * AD authentication
