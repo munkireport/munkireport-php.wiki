@@ -23,7 +23,7 @@ Below is the content of `web.config`, make changes as necessary.
       <rules>
           <rule name="my-first-url-rule" stopProcessing="true">
             <match url="^(.*)$" />
-            <action type="Rewrite" url="/munireport_sources/public/{R:1}" appendQueryString="true" />
+            <action type="Rewrite" url="/munkireport_sources/public/{R:1}" appendQueryString="true" />
           </rule>
       </rules>
     </rewrite>
