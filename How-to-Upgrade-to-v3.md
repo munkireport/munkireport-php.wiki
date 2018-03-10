@@ -90,7 +90,9 @@ $conf['connection'] = [
     'collation' => 'utf8mb4_unicode_ci',
     'strict' => true,
     'engine' => 'InnoDB',
-];```
+];
+```
+
 ## Migrate the database
 
 The database migration method has changed in version 3.  Previously, database changes would happen automatically when a client would upload new data or when accessing a view that needed changes in the web interface. That is no longer the case. 
