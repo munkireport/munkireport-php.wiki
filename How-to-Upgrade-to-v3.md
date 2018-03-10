@@ -81,12 +81,16 @@ $conf['connection'] = [
 ```php
 $conf['connection'] = [
     'driver'    => 'mysql',
-    'host'      => '127.0.0.1',
+    'host'      => 'your.mysql.hostname',
+    'port'      => 3306,
     'database'  => 'munkireport',
-    'username'  => 'munkireport',
-    'password'  => 'munkireport',
-];
-```
+    'username'  => 'munkireport_user',
+    'password'  => 'munkireport_pass',
+    'charset' => 'utf8mb4',
+    'collation' => 'utf8mb4_unicode_ci',
+    'strict' => true,
+    'engine' => 'InnoDB',
+];```
 ## Migrate the database
 
 The database migration method has changed in version 3.  Previously, database changes would happen automatically when a client would upload new data or when accessing a view that needed changes in the web interface. That is no longer the case. 
