@@ -301,22 +301,6 @@ Example:
 $conf['temperature_unit'] = 'F';
 ```
 
-### Migrations
-
-When a new version of munkireport comes out it might need to update your database structure if you want to allow this, set
-
-```
-$conf['allow_migrations'] = TRUE;
-```
-
-There is a small overhead (one database query) when setting allow_migrations to TRUE. If you are concerned about performance, you can set allow_migrations to FALSE when you're done migrating.
-
-Default:
-
-```
-$conf['allow_migrations'] = FALSE;
-```
-
 ### Client passphrases
 
 List of passphrases that the client can use to authenticate
