@@ -21,7 +21,7 @@ Now you need to make the `public` folder accessible to the web. There are a coup
 In your webserver configuration file, set [/path/to/munkireport/public] as the document root.
 
 **Pros:** this is the easiest and safest method.   
-**Cons:** you need to be allowed to choose the document root folder
+**Cons:** you need to be allowed to choose the document root folder, serving multiple apps from subdirectories is harder
 
 ### Method 2: create a symbolic link
 
