@@ -5,11 +5,18 @@ Requirements
 
 * Starting with MunkiReport version 3, PHP > version 7.0.27 is required.
 
-Source files
+Source files - download zip archive
 ---
 
  1. Pick or create a directory **outside** the webroot of the server to install the MunkiReport source files. You don't want the source files to be accessible via the webserver.
- 2. Use git to checkout the latest version **or** download the zip file and put all files in the directory of step 1 
+ 2. Download the zip file from https://github.com/munkireport/munkireport-php/releases/latest (use munkireport-xxx.zip, not Source Code.zip)
+ 3. Put all files in the directory of step 1 
+
+Source files - using git
+---
+
+ 1. Pick or create a directory **outside** the webroot of the server to install the MunkiReport source files. You don't want the source files to be accessible via the webserver.
+ 2. Use git to checkout the latest version: `git clone https://github.com/munkireport/munkireport-php.git`
 
 Document root
 ---
