@@ -38,3 +38,13 @@ First, check out [https://php-osx.liip.ch](https://php-osx.liip.ch) for informat
     ```
 
 Once that is done visit the System Status menu in munkireport. You should now see the updated version the PHP section.
+
+
+**System Environment PATH Update**
+
+By default, the version of php that was just installed is not accessible via cli by calling `php`.  The old version that ships with macOS is still referenced if you don't specify the full path.  
+
+To change that behavior you can add the path `/usr/local/php5/bin` to your ~/.bash_profile.  
+```
+e.g. PATH=/usr/local/php5/bin:$PATH
+```
