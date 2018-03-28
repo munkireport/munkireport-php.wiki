@@ -1,5 +1,7 @@
 How to install munkireport on High Sierra Server (V5.5) in a subdirectory of the default website.
 
+If you are running an older version of macOS server, you may need to upgrade php, see [[Upgrading PHP for Server.app]]
+
 _Replace FQDN with the actual hostname of your server_
 
 ## Download and setup macOS Server
