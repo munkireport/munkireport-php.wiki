@@ -4,7 +4,7 @@ It uses the built-in web server of php, which is not very secure or robust but w
 ## Get munkireport
 
 Visit https://github.com/munkireport/munkireport-php/releases/latest and scroll to the bottom of the page.
-Click on the 'Source code (zip)' Download to get the latest version. Unpack the zip file (if the browser didn't do that for you).
+Click on the 'munkireport-3.x.x.zip' Download to get the latest version. Unpack the zip file (if the browser didn't do that for you).
 
 ## Get into the terminal
 
@@ -13,16 +13,6 @@ Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal 
 ```sh
 cd Downloads/munkireport-php/
 ```
-
-## Install dependencies
-
-MunkiReport V3 uses a dependency manager called `composer`. Make sure you have composer installed before you proceed. Instructions on how to install composer can be found on the [Composer Website](https://getcomposer.org/doc/00-intro.md). After you have installed composer on your system, run:
-
-```sh
-composer install --no-dev --no-suggest --optimize-autoloader
-```
-
-This wil get all the dependencies for MunkiReport and generate the autoload files.
 
 ## Create the config file
 
