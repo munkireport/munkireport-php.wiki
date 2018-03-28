@@ -1,4 +1,4 @@
-How to install munkireport on High Sierra Server (V5.5)
+How to install munkireport on High Sierra Server (V5.5) in a subdirectory of the default website.
 
 ## Download and setup macOS Server
 
