@@ -8,7 +8,7 @@ How to install munkireport on High Sierra Server (V5.5) in a subdirectory of the
 * Check the php checkbox (Server 5.5 comes with PHP 7.1)
 
 Now check if the server is running ok:
-* Visit http://localhost
+* Visit https://localhost
 
 ## Download MunkiReport and move source files
 
@@ -56,4 +56,4 @@ echo "<?php" > config.php
 ```
 
 ## Create the first User
-Visit http://localhost/munkireport and follow the instructions.
+Visit https://localhost/munkireport and follow the instructions.
