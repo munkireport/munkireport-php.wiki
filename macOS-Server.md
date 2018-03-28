@@ -1,6 +1,6 @@
 How to install munkireport on High Sierra Server (V5.5) in a subdirectory of the default website.
 
-Replace FQDN with the actual hostname of your server
+_Replace FQDN with the actual hostname of your server_
 
 ## Download and setup macOS Server
 
