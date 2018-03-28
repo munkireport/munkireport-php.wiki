@@ -1,6 +1,8 @@
 You can run a quick demo on your local machine to see what munkireport is all about. The only thing you need is a macOS machine with munki installed, a terminal (Terminal.app) and a web browser.
 It uses the built-in web server of php, which is not very secure or robust but will suffice for the purpose of a quick demonstration and for development purposes.
 
+_Note: make sure you have munki installed on your machine_
+
 ## Get munkireport
 
 Visit https://github.com/munkireport/munkireport-php/releases/latest and scroll to the bottom of the page.
