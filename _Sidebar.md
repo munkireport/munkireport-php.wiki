@@ -1,18 +1,22 @@
 ### Introduction
 
 * [[Home]]
-
-### Setup
-
 * [[Quick demo]]
+
+### Server setup
+
 * [[Server setup]]
-* [[Client setup]]
+* [[macOS Server]]
 * [[Docker]]
+
+### Client Setup
+
+* [[Client setup]]
+* [[Client Configuration]]
 
 ### MunkiReport configuration
 
 * [[Server Configuration]]
-* [[Client Configuration]]
 * [[Modules]]
 * [[Authentication]]
 * [[Authorization, Roles and Groups]]
