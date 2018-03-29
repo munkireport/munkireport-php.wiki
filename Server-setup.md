@@ -17,6 +17,7 @@ Source files - using git
 
  1. Pick or create a directory **outside** the webroot of the server to install the MunkiReport source files. You don't want the source files to be accessible via the webserver.
  2. Use git to checkout the latest version: `git clone https://github.com/munkireport/munkireport-php.git`
+ 3. Install dependencies using `composer`: `composer install --no-dev --no-suggest --optimize-autoloader`
 
 Document root
 ---
