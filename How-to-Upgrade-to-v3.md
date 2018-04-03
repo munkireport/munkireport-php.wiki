@@ -56,7 +56,7 @@ A Sample location block for NGINX
 MunkiReport V3 uses a dependency manager called `composer`. Make sure you have composer installed in the munkireport-php directory before you proceed. Instructions on how to install composer can be found on the [Composer Website](https://getcomposer.org/doc/00-intro.md). After you have installed composer on your system, run the following from the munkireport-php directory:
 
 ```sh
-composer install --no-dev --no-suggest --optimize-autoloader
+php composer install --no-dev --no-suggest --optimize-autoloader
 ```
 
 This will download and install all the dependencies for MunkiReport in a `vendor` directory in munkireport-php and generate the autoload files.
