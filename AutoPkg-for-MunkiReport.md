@@ -43,3 +43,11 @@ autopkg run -v munkireport.munki.recipe
 ```
 
 If all goes well, you'll have imported a new Munkireport package into your munki repository.
+
+## Version override
+
+You can override the version (if you want to push a new package to your clients with a different configuration) by setting the version explicit in the autopkg run:
+
+```sh
+autopkg run -v --key version=3.1.1.1 munkireport.munki.recipe
+```
