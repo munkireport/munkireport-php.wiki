@@ -10,7 +10,11 @@ mkdir -p custom/views/widgets
 Second, edit config.php and add the path to the folder (which can be a relative or absolute path)
 
 ```php
-$conf['custom_folder'] = 'custom/';
+$conf['custom_folder'] = '/path/to/munkireport/custom/';
+```
+or
+```php
+$conf['custom_folder'] = '../custom/';
 ```
 
 Done!
@@ -74,4 +78,3 @@ Now, we just need to add the clock to the dashboard. Again in `config.php` paste
 And we should see a nice clock in the bottom right corner.
 
 ![Dashboard with Clock](https://github.com/munkireport/munkireport-php/wiki/assets/pics/clock.png)
-
