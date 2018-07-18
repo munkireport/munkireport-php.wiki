@@ -45,6 +45,7 @@ There are a couple of modules that are always used:
 | crashplan | [Crashplan Module](/munkireport/munkireport-php/tree/master/app/modules/crashplan) | |
 | deploystudio | [DeployStudio Module](/munkireport/munkireport-php/tree/master/app/modules/deploystudio) | |
 | detectx | [DetectX Module](/munkireport/munkireport-php/tree/master/app/modules/detectx) | Pulls data from DetectX results json. It does not run DetectX, admins are responsible for creating their own launch daemon that runs DetectX and provides the results data. |
+| devtools | [DevTools Module](/munkireport/munkireport-php/tree/master/app/modules/devtools) | Details information about the development tools on the Mac. |
 | directory_service | [Directory Service Module](/munkireport/munkireport-php/tree/master/app/modules/directory_service) | Directory service binding type and status |
 | disk_report | [Disk Report Module](/munkireport/munkireport-php/tree/master/app/modules/disk_report) | Connected drive type, size, and OS SMART status |
 | displays_info | [Displays Information Module](/munkireport/munkireport-php/tree/master/app/modules/displays_info) | Connected display info |
