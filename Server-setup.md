@@ -4,6 +4,7 @@ Requirements
 ---
 
 * Starting with MunkiReport version 3, PHP > version 7.0.27 is required.
+* If using MySQL, version 5.7 or higher is recommended.
 
 Source files - download zip archive
 ---
