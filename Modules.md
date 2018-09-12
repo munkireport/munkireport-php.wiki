@@ -38,9 +38,9 @@ There are a couple of modules that are always used:
 | applications | [Applications Module](/munkireport/munkireport-php/tree/master/app/modules/applications) | Shows information about applications on the client. |
 | appusage | [AppUsage Module](/munkireport/munkireport-php/tree/master/app/modules/appusage) | Requires [Munki 3](https://github.com/munki/munki/wiki/Munki-3-Information) or [crankd](https://github.com/nigelkersten/pymacadmin) to monitor application usage |
 | ard | [ARD Module](/munkireport/munkireport-php/tree/master/app/modules/ard) | |
-| bluetooth | [Bluetooth Module](/munkireport/munkireport-php/tree/master/app/modules/bluetooth) | Connected bluetooth devices and battery state |
+| bluetooth | [Bluetooth Module](/munkireport/munkireport-php/tree/master/app/modules/bluetooth) | Connected Bluetooth devices and battery state |
 | backup2go | [Backup2Go Module](/munkireport/munkireport-php/tree/master/app/modules/backup2go) | |
-| caching | [Caching Module](/munkireport/munkireport-php/tree/master/app/modules/caching) | OS X Server specific caching stats |
+| caching | [Caching Module](/munkireport/munkireport-php/tree/master/app/modules/caching) | |
 | certificate | [Certificate Module](/munkireport/munkireport-php/tree/master/app/modules/certificate) | OS X Server specific |
 | crashplan | [Crashplan Module](/munkireport/munkireport-php/tree/master/app/modules/crashplan) | |
 | deploystudio | [DeployStudio Module](/munkireport/munkireport-php/tree/master/app/modules/deploystudio) | |
