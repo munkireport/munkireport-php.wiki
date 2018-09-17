@@ -12,7 +12,7 @@ composer require onelogin/php-saml --update-no-dev --optimize-autoloader
 
 ## Configuration
 
-To configure MunkiReport for SAML authentication, you need at least add the following to ``$config.php`:
+To configure MunkiReport for SAML authentication, you need at least add the following to `$config.php`:
 
 ```php
 $conf['auth']['auth_saml'] = [
