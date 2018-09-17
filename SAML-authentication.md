@@ -36,10 +36,10 @@ $conf['auth']['auth_saml'] = [
 Replace the values with the correct values for your env.
 
 * sp - This is the Service Provider array. You should at least add the `NameIDFormat` here. MunkiReport will automatically fill in the correct endpoints (metadata, acs and sls). You can also override `entityId` here which may be preferable over the default SP entityID.
-* idp - This is the Identity Provider array. You need to add the proper connection details for your IDp.
-* entityId - URI to the IDp metadata
-* singleSignOnService - Array containing one or more URIs to the Single Sign On endpoints of the IDp.
-* singleLogoutService - Array containing one or more URIs to the Single Sign Out endpoints of the IDp.
+* idp - This is the Identity Provider array. You need to add the proper connection details for your IdP.
+* entityId - URI to the IdP metadata
+* singleSignOnService - Array containing one or more URIs to the Single Sign On endpoints of the IdP.
+* singleLogoutService - Array containing one or more URIs to the Single Sign Out endpoints of the IdP.
 * x509cert - Public x509 certificate of the IdP
 * disable_sso - boolean Force authentication allows you to force re-authentication of users even if the user has a SSO session at the IdP.
 
@@ -64,7 +64,7 @@ $conf['auth']['auth_saml']['attr_mapping'] = [
 
 ## Authorization
 
-You can handle authorization in the IDp by only allowing users and or groups to authenticate for MunkiReport. But you can also handle authorization in the SAML configuration:
+You can handle authorization in the IdP by only allowing users and or groups to authenticate for MunkiReport. But you can also handle authorization in the SAML configuration:
 
 ```php
 $conf['auth']['auth_saml']['mr_allowed_users'] = ['your_username', 'another_user'];
@@ -79,7 +79,7 @@ If you can't use Single Logout, you can specify
 $conf['auth']['auth_saml']['disable_sso'] = true;
 ```
 
-This setting will use the identity provider for authentication, but not via Single Sign On. Logging out will not notify the iDP but just destroy the session.
+This setting will use the identity provider for authentication, but not via Single Sign On. Logging out will not notify the IdP but just destroy the session.
 
 ## More information/settings
 
