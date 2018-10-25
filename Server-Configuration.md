@@ -482,7 +482,12 @@ Default:
 
 ```
 $conf['apps_to_track'] = array('Safari');
+```
 
+The **%** character can be used as a wildcard when matching an application name. Useful for Adobe Creative Cloud apps that contain the year in the name.:
+
+```
+$conf['apps_to_track'] = array('Adobe Illustrator %', 'Adobe InDesign %', Adobe Photoshop %');
 ```
 
 ### Disk Report Widget Thresholds
