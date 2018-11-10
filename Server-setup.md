@@ -23,7 +23,7 @@ git clone https://github.com/munkireport/munkireport-php.git
 ```
  3. Install dependencies using [composer](https://getcomposer.org): 
 ```
-composer install --no-dev --no-suggest --optimize-autoloader
+composer install --no-dev --no-suggest
 ```
 
 Document root
