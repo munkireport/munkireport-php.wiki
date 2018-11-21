@@ -24,14 +24,22 @@ _If your database does get deleted, you can also just wait until your clients fi
 
 Make a copy of ```config.php``` and store it in a safe place.
 
+### Backup your local composer file
+
+Make a copy of `composer.local.json` (if you created that file) and store it in a safe place.
+
 ### Use GIT
 
-The easiest and safest way to upgrade is using ```git```. When you use git, the SQLite database does not get overwritten and your config.php file stays intact. With git it is easy to revert the update if things don't work out so well. The following assumes that you set up munkireport with git (```git clone https://github.com/munkireport/munkireport-php.git```)
+The easiest and safest way to upgrade is using ```git```. When you use git, the SQLite database does not get overwritten and your `config.php` and `composer.local.json` files stay intact. With git it is easy to revert the update if things don't work out so well. The following assumes that you set up munkireport with git (```git clone https://github.com/munkireport/munkireport-php.git```)
 
 To checkout the latest master:
 ```git
 git checkout master
 git pull
+```
+Then make sure all dependencies are up-to-date:
+```
+composer update --no-dev
 ```
 
 ### Copy files
