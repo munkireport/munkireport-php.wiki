@@ -24,6 +24,8 @@ Apart from munki clients doing reporting, Munkireport relies on:
 
 * A webserver (runs fine with Apache, IIS and nginx)
 * php version 5.6 or higher with pdo-sqlite3 or pdo-mysql and libxml
+* Starting with MunkiReport version 3, PHP > version 7.0.27 is required.
+* If using MySQL, version 5.7 or higher is recommended.
 
 #### Clientside
 
