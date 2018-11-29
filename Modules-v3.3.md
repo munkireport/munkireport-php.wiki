@@ -4,7 +4,7 @@ Munkireport is built around modules. You should consider a module as a self cont
 
 By default munkireport will only install 3 basic reporting modules: `munkireport`, `managed installs` and `disk_report`. If you want the client to report on more items, visit:
 
-`http://example.com/index.php?/install/dump_modules/config`
+`http://example.com/index.php?/install/dump_modules/env`
 
 Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. Remove items that you don't need reporting on from the array (e.g. `servermetrics`, `certificate` and `service` only make sense when installed on a client that runs Mac OS X server).
 
