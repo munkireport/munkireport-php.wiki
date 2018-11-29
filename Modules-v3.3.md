@@ -6,7 +6,7 @@ By default munkireport will only install 3 basic reporting modules: `munkireport
 
 `http://example.com/index.php?/install/dump_modules/env`
 
-Paste the resulting `$conf['modules'] = array(...);` in your `config.php` file. Remove items that you don't need reporting on from the array (e.g. `servermetrics`, `certificate` and `service` only make sense when installed on a client that runs Mac OS X server).
+Paste the resulting `MODULES="..."` in your `.env` file. Remove items that you don't need reporting on from the array (e.g. `servermetrics`, `certificate` and `service` only make sense when installed on a client that runs Mac OS X server).
 
 Then you can create a package as described here https://github.com/munkireport/munkireport-php/wiki/Client-setup and distribute that to your clients.
 
