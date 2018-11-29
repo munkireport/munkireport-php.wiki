@@ -27,12 +27,12 @@ Default is `index.php?` which is the most compatible form. You can leave it blan
 Default:
 
 ```
-$conf['index_page'] = 'index.php?';
+index.php?
 ```
 
 `.env` example:
 ```
-INDEX_PAGE="index.php?"
+INDEX_PAGE=""
 ```
 
 ### Uri protocol
