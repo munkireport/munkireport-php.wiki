@@ -17,6 +17,7 @@
 ### MunkiReport configuration
 
 * [[Server Configuration]]
+* [[Server Configuration-v3.3]]
 * [[Modules]]
 * [[Modules-v3.3]]
 * [[Authentication]]
