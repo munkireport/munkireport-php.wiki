@@ -2,6 +2,13 @@ Slightly modified from the original source: `config_default.php`
 
 Don't edit `config_default.php` file directly, it will get overwritten when a new version gets out. Just add the items you want to change to `config.php` and change them there.
 
+### Notes about 3.3.*
+
+Ensure that you update your config.php first line from:
+`<?php if ( ! defined( 'KISS' ) ) exit;` to `<?php`
+and that you remove the line:
+`$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
+
 ### Index page
 
 Default is `index.php?` which is the most compatible form. You can leave it blank if you want nicer looking urls. You will need a server which honors `.htaccess` (Apache) or figure out how to rewrite urls in the server of your choice.
