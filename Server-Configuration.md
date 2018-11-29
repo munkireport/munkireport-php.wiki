@@ -9,6 +9,15 @@ Ensure that you update your config.php first line from:
 and that you remove the line:
 `$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
 
+It is recommended that configuration be moved into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`. You can also check the `config_default.php` for the variable names.
+
+Example:
+```sh
+# Modules
+# -------- 
+MODULES='munkireport,managedinstalls,disk_report,inventory'
+```
+
 ### Index page
 
 Default is `index.php?` which is the most compatible form. You can leave it blank if you want nicer looking urls. You will need a server which honors `.htaccess` (Apache) or figure out how to rewrite urls in the server of your choice.
