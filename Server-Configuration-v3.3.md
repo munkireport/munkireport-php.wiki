@@ -1,4 +1,4 @@
-It is recommended that configuration be moved into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`. You can also check the `config_default.php` for the variable names.
+It is recommended that configuration be moved into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`.
 
 Example:
 ```sh
