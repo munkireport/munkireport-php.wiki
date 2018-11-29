@@ -13,9 +13,10 @@ Don't edit `config_default.php` file directly, it will get overwritten when a ne
 
 ### Notes about upgrading from older versions
 
-If you have copied `config_default.php` previously, ensure that you update your config.php first line from:
+If you have copied `config_default.php` previously, ensure that you 
+* update your config.php first line from:
 `<?php if ( ! defined( 'KISS' ) ) exit;` to `<?php`
-and that you remove the line:
+* remove the line:
 `$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
 
 
