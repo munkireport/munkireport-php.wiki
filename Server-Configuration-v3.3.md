@@ -7,9 +7,13 @@ Example:
 MODULES='munkireport,managedinstalls,disk_report,inventory'
 ```
 
-Slightly modified from the original source: `config_default.php`
+Not all settings can be set in the `.env` file. 
+A `config.php` is currently still required for the following settings:
+* local auth
+* encryption key
+* dashboard layout
 
-Don't edit `config_default.php` file directly, it will get overwritten when a new version gets out. Just add the items you want to change to `config.php` and change them there.
+Do not modify the config_default.php values. Your config.php should only contain changes you want to override from the default. 
 
 ### Notes about upgrading from older versions
 
@@ -24,26 +28,14 @@ If you have copied `config_default.php` previously, ensure that you
 
 Default is `index.php?` which is the most compatible form. You can leave it blank if you want nicer looking urls. You will need a server which honors `.htaccess` (Apache) or figure out how to rewrite urls in the server of your choice.
 
-Default:
-
-```
-index.php?
-```
-
 `.env` example:
 ```
-INDEX_PAGE=""
+INDEX_PAGE="index.php?"
 ```
 
 ### Uri protocol
 
 `$_SERVER` variable that contains the correct request path, e.g. `REQUEST_URI`, `QUERY_STRING`, `PATH_INFO`, etc. Defaults to `AUTO`.
-
-Default:
-
-```
-$conf['uri_protocol'] = 'AUTO';
-```
 
 `.env` example:
 ```
@@ -54,13 +46,6 @@ URI_PROTOCOL="AUTO"
 
 The hostname of the webserver, default automatically determined. No trailing slash.
 
-Default:
-
-```
-$conf['webhost'] = (empty($_SERVER['HTTPS']) ? 'http' : 'https')
-		. '://'.$_SERVER[ 'HTTP_HOST' ];
-```
-
 `.env` example:
 ```
 WEBHOST="https://munkireport"
@@ -70,17 +55,7 @@ WEBHOST="https://munkireport"
 
 Relative to the webroot, with trailing slash. If you're running munkireport from a subdirectory of a website, enter subdir path here. E.g. if munkireport is accessible here: `http://mysite/munkireport/` you should set subdirectory to `'/munkireport/'`
 
-If you're using `.htaccess` to rewrite urls, you should change that too. The code below is for automagically deterimining your subdirectory, if it fails, just add `$conf['subdirectory'] = '/your_sub_dir/'` in `config.php`
-
-Default:
-
-```
-$conf['subdirectory'] = substr(
-					    $_SERVER['PHP_SELF'],
-					    0,
-					    strpos($_SERVER['PHP_SELF'], basename(FC))
-				    );
-```
+If you're using `.htaccess` to rewrite urls, you should change that too. The code below is for automagically determining your subdirectory, if it fails, just add `$conf['subdirectory'] = '/your_sub_dir/'` in `config.php`
 
 `.env` example:
 ```
@@ -90,12 +65,6 @@ WEBHOST="https://munkireport"
 ### Sitename
 
 Will appear in the title bar of your browser and as heading on each webpage.
-
-Default:
-
-```
-$conf['sitename'] = 'MunkiReport';
-```
 
 `.env` example:
 ```
@@ -108,13 +77,7 @@ Currently four authentication methods are supported.
 
 #### 1. Don't require any authentication
 
-Paste the following line in your `config.php`:
-
-```
-$conf['auth']['auth_noauth'] = array();
-```
-
-`.env` example:
+Paste the following line in your `.env`:
 ```
 AUTH_METHODS="NOAUTH"
 ```
@@ -125,48 +88,18 @@ Visit `/index.php?/auth/generate` and paste the result in your `config.php`.
 
 #### 3. LDAP
 
-At least fill in these items:
+At least fill in these items in `.env`:
 
 ```
-$conf['auth']['auth_ldap']['server']      = 'ldap.server.local'; // One or more servers separated by commas.
-$conf['auth']['auth_ldap']['usertree']    = 'uid=%{user},cn=users,dc=server,dc=local'; // Where to find the user accounts.
-$conf['auth']['auth_ldap']['grouptree']   = 'cn=groups,dc=server,dc=local'; // Where to find the groups.
-$conf['auth']['auth_ldap']['mr_allowed_users'] = array('user1','user2'); // For user based access, fill in users.
-$conf['auth']['auth_ldap']['mr_allowed_groups'] = array('group1','group2'); // For group based access, fill in groups.
+AUTH_LDAP_SERVER="ldap.server.local"
+# The search base for user objects (formerly usertree)
+AUTH_LDAP_USER_BASE="cn=users,dc=server,dc=local"
+AUTH_LDAP_GROUP_BASE="cn=groups,dc=server,dc=local"
+AUTH_LDAP_ALLOWED_USERS="user1,user2"
+AUTH_LDAP_ALLOWED_GROUPS="group1,group2"
 ```
 
-Optional items:
-
-```
-$default_conf['userfilter']  = '(&(uid=%{user})(objectClass=posixAccount))'; // LDAP filter to search for user accounts.
-$default_conf['groupfilter'] = '(&(objectClass=posixGroup)(memberUID=%{uid}))'; // LDAP filter to search for groups.
-$conf['auth']['auth_ldap']['port']        = 389; // LDAP port.
-$conf['auth']['auth_ldap']['version']     = 3; // Use LDAP version 1, 2 or 3.
-$conf['auth']['auth_ldap']['starttls']    = FALSE; // Set to TRUE to use TLS.
-$conf['auth']['auth_ldap']['referrals']   = FALSE; // Set to TRUE to follow referrals.
-$conf['auth']['auth_ldap']['deref']       = LDAP_DEREF_NEVER; // How to dereference aliases. See http://php.net/ldap_search
-$conf['auth']['auth_ldap']['binddn']      = ''; // Optional bind DN
-$conf['auth']['auth_ldap']['bindpw']      = ''; // Optional bind password
-$conf['auth']['auth_ldap']['userscope']   = 'sub'; // Limit search scope to sub, one or base.
-$conf['auth']['auth_ldap']['groupscope']  = 'sub'; // Limit search scope to sub, one or base.
-$conf['auth']['auth_ldap']['groupkey']    = 'cn'; // The key that is used to determine group membership
-$conf['auth']['auth_ldap']['debug']       = 0; // Set to TRUE to debug LDAP.
-```
-
-Example of LDAP Authentication Against Active Directory:
-
-```
-$conf['auth']['auth_ldap']['server']      = 'ldap.ad.myorg.com'; // One or more servers separated by commas.
-$conf['auth']['auth_ldap']['usertree']    = 'ou=PersonOU,dc=ad,dc=myorg,dc=com'; // Where to find the user accounts.
-$conf['auth']['auth_ldap']['grouptree']   = 'ou=GroupOU,dc=ad,dc=myorg,dc=com'; // Where to find the groups.
-$conf['auth']['auth_ldap']['mr_allowed_users'] = array('user1','user2'); // For user based access, fill in users.
-$conf['auth']['auth_ldap']['mr_allowed_groups'] = array('group1','group2'); // For group based access, fill in groups.
-$conf['auth']['auth_ldap']['userfilter']  = '(&(cn=%{user})(objectClass=user))'; // LDAP filter to search for user accounts.
-$conf['auth']['auth_ldap']['groupfilter'] = '(&(objectClass=group)(member=%{dn}))';
-$conf['auth']['auth_ldap']['starttls']    = TRUE; // Set to TRUE to use TLS.
-$conf['auth']['auth_ldap']['binddn']      = 'MYDOMAIN\mysecretbindusername'; // Optional bind DN
-$conf['auth']['auth_ldap']['bindpw']      = 'mysecretbindpwd'; // Optional bind password
-```
+Optional items: see `.env.example`
 
 #### 4. Active Directory
 
