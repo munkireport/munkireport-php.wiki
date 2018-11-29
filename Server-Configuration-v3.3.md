@@ -1,14 +1,3 @@
-Slightly modified from the original source: `config_default.php`
-
-Don't edit `config_default.php` file directly, it will get overwritten when a new version gets out. Just add the items you want to change to `config.php` and change them there.
-
-### Notes about 3.3.*
-
-If you have copied `config_default.php` previously, ensure that you update your config.php first line from:
-`<?php if ( ! defined( 'KISS' ) ) exit;` to `<?php`
-and that you remove the line:
-`$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
-
 It is recommended that configuration be moved into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`. You can also check the `config_default.php` for the variable names.
 
 Example:
@@ -17,6 +6,18 @@ Example:
 # -------- 
 MODULES='munkireport,managedinstalls,disk_report,inventory'
 ```
+
+Slightly modified from the original source: `config_default.php`
+
+Don't edit `config_default.php` file directly, it will get overwritten when a new version gets out. Just add the items you want to change to `config.php` and change them there.
+
+### Notes about upgrading from older versions
+
+If you have copied `config_default.php` previously, ensure that you update your config.php first line from:
+`<?php if ( ! defined( 'KISS' ) ) exit;` to `<?php`
+and that you remove the line:
+`$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
+
 
 ### Index page
 
