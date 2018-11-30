@@ -115,17 +115,36 @@ HIDE_INACTIVE_MODULES=TRUE
 
 ### Authentication
 
-Currently four authentication methods are supported.
+Currently five authentication methods are supported.
+- Local Authentication (setup in `config.php`)
 - "NOAUTH": No authentication
+- "SAML": SAML Authentication
 - "LDAP": LDAP Authentication
 - "AD": Active Directory Authentication
-- Any combination of the above, comma separated.
 
-Authentication providers are checked in this order:
-- Noauth
-- Generated local user
-- LDAP
-- Active Directory
+#### Installing adldap (required for AD, LDAP and SAML)
+`adldap` is an optional composer package that must be installed. Add it to `composer.local.json` or create a `composer.local.json` with the following command:
+```
+COMPOSER=composer.local.json composer require adldap2/adldap2:^8.0
+```
+##### Notes about versions
+Some have reported issues with adldap v8.x and have moved to v9.x, but this move does require editing the option names in `config/auth_ad.php`
+- domain_controllers -> hosts
+- admin_username -> username
+- admin_password -> password
+
+#### Enabling authentication methods
+Authentication providers are checked by specifying the type in the `AUTH_METHODS` array
+```
+AUTH_METHODS="SAML,LDAP,AD"
+```
+_You must specify an option with `AUTH_METHODS` to enable it!_
+
+### Configuring Authentication Methods
+
+#### (default) Local Authentication accounts
+
+Visit `/index.php?/auth/generate` and paste the result in your `config.php`.
 
 #### 1. Don't require any authentication
 
@@ -134,9 +153,36 @@ Paste the following line in your `.env`:
 AUTH_METHODS="NOAUTH"
 ```
 
-#### 2. (default) Local accounts
-
-Visit `/index.php?/auth/generate` and paste the result in your `config.php`.
+#### 2. SAML
+```
+AUTH_SAML_SP_NAME_ID_FORMAT
+AUTH_SAML_IDP_ENTITY_ID
+AUTH_SAML_IDP_SSO_URL
+AUTH_SAML_IDP_SLO_URL
+AUTH_SAML_IDP_X509CERT
+AUTH_SAML_GROUP_ATTR
+AUTH_SAML_USER_ATTR
+AUTH_SAML_ALLOWED_USERS
+AUTH_SAML_ALLOWED_GROUPS
+AUTH_SAML_DISABLE_SSO
+AUTH_SAML_DEBUG
+AUTH_SAML_SECURITY_NAME_ID_ENCRYPTED
+AUTH_SAML_SECURITY_AUTHN_REQUESTS_SIGNED
+AUTH_SAML_SECURITY_LOGOUT_REQUEST_SIGNED 
+AUTH_SAML_SECURITY_LOGOUT_RESPONSE_SIGNED
+AUTH_SAML_SECURITY_SIGN_METADATA
+AUTH_SAML_SECURITY_WANT_MESSAGES_SIGNED
+AUTH_SAML_SECURITY_WANT_ASSERTIONS_ENCRYPTED
+AUTH_SAML_SECURITY_WANT_ASSERTIONS_SIGNED
+AUTH_SAML_SECURITY_WANT_NAME_ID
+AUTH_SAML_SECURITY_WANT_NAME_ID_ENCRYPTED
+AUTH_SAML_SECURITY_REQUESTED_AUTHN_CONTEXT
+AUTH_SAML_SECURITY_WANT_XML_VALIDATION
+AUTH_SAML_SECURITY_RELAX_DESTINATION_VALIDATION
+AUTH_SAML_SECURITY_SIGNATURE_ALGORITHM
+AUTH_SAML_SECURITY_DIGEST_ALGORITHM
+AUTH_SAML_SECURITY_LOWERCASE_URLENCODING
+```
 
 #### 3. LDAP
 
@@ -153,10 +199,8 @@ AUTH_LDAP_ALLOWED_USERS="user1,user2"
 AUTH_LDAP_ALLOWED_GROUPS="group1,group2"
 ```
 
-Optional items: see `.env.example`
+Optional items:
 ```
-# The LDAP server hostname or IP address
-AUTH_LDAP_SERVER="ldap.server.local"
 AUTH_LDAP_PORT=389
 AUTH_LDAP_VERSION=3
 AUTH_LDAP_USE_STARTTLS=FALSE
