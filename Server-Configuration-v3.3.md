@@ -16,6 +16,33 @@ If you have copied `config_default.php` previously, ensure that you
 * remove the line:
 `$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
 
+### How to convert to `.env`
+Munkireport is using [phpdotenv](https://github.com/vlucas/phpdotenv) to load environment variables. The `config_default.php` file is currently loading variables from `.env` if they are available, or falling back to the default value referenced in `config_default.php`.
+An item in the v3.3 `config_default.php` looks something like this:
+```
+$conf['sitename'] = env('SITENAME', 'MunkiReport');
+```
+where `SITENAME ` is the item that will be loaded from the `.env` file:
+```
+SITENAME="My Awesome MunkiReport Site"
+```
+The second argument of env (`'MunkiReport'` in this case) is the default value.
+
+#### Using `.env` with Modules
+Because the items in the `.env` file are global variables, developers can specify any variable in their module
+and recall the same way that the `config_default.php` file does. It is recommended when creating modules that require sensitive credentials to utilize this method
+
+Example in `module_model.php`:
+```
+$micromdmapi_key = env('MICROMDMAPI_KEY');
+```
+Example in `.env`:
+```
+MICROMDMAPI_KEY='super secret passcode'
+```
+
+## Variables Defined in `config_default.php`
+
 ### Database
 
 ```
