@@ -122,11 +122,18 @@ Currently five authentication methods are supported.
 - "LDAP": LDAP Authentication
 - "AD": Active Directory Authentication
 
-#### Installing adldap (required for AD, LDAP and SAML)
+#### Installing adldap (required for AD and LDAP)
 `adldap` is an optional composer package that must be installed. Add it to `composer.local.json` or create a `composer.local.json` with the following command:
 ```
 COMPOSER=composer.local.json composer require adldap2/adldap2:^8.0
 ```
+
+#### Installing onelogin/php-saml (required for SAML)
+`php-same` is an optional composer package that must be installed. Add it to `composer.local.json` or create a `composer.local.json` with the following command:
+```
+COMPOSER=composer.local.json composer require onelogin/php-saml:^2.14
+```
+
 ##### Notes about versions
 Some have reported issues with adldap v8.x and have moved to v9.x, but this move does require editing the option names in `config/auth_ad.php`
 - domain_controllers -> hosts
