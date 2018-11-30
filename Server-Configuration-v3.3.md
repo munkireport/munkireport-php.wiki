@@ -129,7 +129,7 @@ COMPOSER=composer.local.json composer require adldap2/adldap2:^8.0
 ```
 
 #### Installing onelogin/php-saml (required for SAML)
-`php-same` is an optional composer package that must be installed. Add it to `composer.local.json` or create a `composer.local.json` with the following command:
+`php-saml` is an optional composer package that must be installed. Add it to `composer.local.json` or create a `composer.local.json` with the following command:
 ```
 COMPOSER=composer.local.json composer require onelogin/php-saml:^2.14
 ```
