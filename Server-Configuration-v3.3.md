@@ -1,12 +1,5 @@
 It is recommended that configuration be moved into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`.
 
-Example:
-```sh
-# Modules
-# -------- 
-MODULES='munkireport,managedinstalls,disk_report,inventory'
-```
-
 Not all settings can be set in the `.env` file. 
 A `config.php` is currently still required for the following settings:
 * local auth
@@ -23,12 +16,29 @@ If you have copied `config_default.php` previously, ensure that you
 * remove the line:
 `$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
 
+### Database
+
+```
+# SQLite
+CONNECTION_DRIVER="sqlite"
+CONNECTION_DATABASE="db/db.sqlite"
+# MySQL
+CONNECTION_DRIVER="mysql"
+CONNECTION_HOST="127.0.0.1"
+CONNECTION_PORT=3306
+CONNECTION_DATABASE="munkireport"
+CONNECTION_USERNAME="root"
+CONNECTION_PASSWORD=""
+CONNECTION_CHARSET="utf8mb4"
+CONNECTION_COLLATION="utf8mb4_unicode_ci"
+CONNECTION_STRICT=TRUE
+CONNECTION_ENGINE="InnoDB"
+```
 
 ### Index page
 
 Default is `index.php?` which is the most compatible form. You can leave it blank if you want nicer looking urls. You will need a server which honors `.htaccess` (Apache) or figure out how to rewrite urls in the server of your choice.
 
-`.env` example:
 ```
 INDEX_PAGE="index.php?"
 ```
@@ -37,7 +47,6 @@ INDEX_PAGE="index.php?"
 
 `$_SERVER` variable that contains the correct request path, e.g. `REQUEST_URI`, `QUERY_STRING`, `PATH_INFO`, etc. Defaults to `AUTO`.
 
-`.env` example:
 ```
 URI_PROTOCOL="AUTO"
 ```
@@ -46,7 +55,6 @@ URI_PROTOCOL="AUTO"
 
 The hostname of the webserver, default automatically determined. No trailing slash.
 
-`.env` example:
 ```
 WEBHOST="https://munkireport"
 ```
@@ -57,7 +65,6 @@ Relative to the webroot, with trailing slash. If you're running munkireport from
 
 If you're using `.htaccess` to rewrite urls, you should change that too. The code below is for automagically determining your subdirectory, if it fails, just add `$conf['subdirectory'] = '/your_sub_dir/'` in `config.php`
 
-`.env` example:
 ```
 WEBHOST="https://munkireport"
 ```
@@ -66,14 +73,32 @@ WEBHOST="https://munkireport"
 
 Will appear in the title bar of your browser and as heading on each webpage.
 
-`.env` example:
 ```
 SITENAME="MunkiReport"
+```
+
+### Hide Non-active Modules
+
+When false, all modules will be shown in the interface like
+	in the 'Listings' menu.
+
+```
+HIDE_INACTIVE_MODULES=TRUE
 ```
 
 ### Authentication
 
 Currently four authentication methods are supported.
+- "NOAUTH": No authentication
+- "LDAP": LDAP Authentication
+- "AD": Active Directory Authentication
+- Any combination of the above, comma separated.
+
+Authentication providers are checked in this order:
+- Noauth
+- Generated local user
+- LDAP
+- Active Directory
 
 #### 1. Don't require any authentication
 
@@ -94,179 +119,190 @@ At least fill in these items in `.env`:
 AUTH_LDAP_SERVER="ldap.server.local"
 # The search base for user objects (formerly usertree)
 AUTH_LDAP_USER_BASE="cn=users,dc=server,dc=local"
+# The search base for group objects
 AUTH_LDAP_GROUP_BASE="cn=groups,dc=server,dc=local"
+# LDAP Users and Groups that are allowed to access MunkiReport
 AUTH_LDAP_ALLOWED_USERS="user1,user2"
 AUTH_LDAP_ALLOWED_GROUPS="group1,group2"
 ```
 
 Optional items: see `.env.example`
+```
+# The LDAP server hostname or IP address
+AUTH_LDAP_SERVER="ldap.server.local"
+AUTH_LDAP_PORT=389
+AUTH_LDAP_VERSION=3
+AUTH_LDAP_USE_STARTTLS=FALSE
+AUTH_LDAP_FOLLOW_REFERRALS=FALSE
+AUTH_LDAP_BIND_DN=""
+AUTH_LDAP_BIND_PASSWORD=""
+AUTH_LDAP_DEREF=0
+# Use Debugging
+AUTH_LDAP_DEBUG=FALSE
+# The LDAP filter to use for user objects
+AUTH_LDAP_USER_FILTER="(&(uid=%{user})(objectClass=posixAccount))"
+AUTH_LDAP_USER_SCOPE="sub"
+# The LDAP filter to use for group objects
+AUTH_LDAP_GROUP_FILTER="(&(objectClass=posixGroup)(memberUID=%{uid}))"
+AUTH_LDAP_GROUP_SCOPE="sub"
+AUTH_LDAP_GROUP_KEY="cn"
+```
 
 #### 4. Active Directory
 
-Fill the needed and include the lines in your `config.php`, e.g:
+Fill the needed and include the lines in your `.env`, e.g:
 
 ```
-$conf['auth']['auth_AD']['account_suffix'] = '@mydomain.local';
-$conf['auth']['auth_AD']['base_dn'] = 'DC=mydomain,DC=local'; //set to NULL to auto-detect
-$conf['auth']['auth_AD']['domain_controllers'] = array('dc01.mydomain.local'); //can be an array of servers
-$conf['auth']['auth_AD']['admin_username'] = NULL; //if needed to perform the search
-$conf['auth']['auth_AD']['admin_password'] = NULL; //if needed to perform the search
-$conf['auth']['auth_AD']['mr_allowed_users'] = array('macadmin','bossman');
-$conf['auth']['auth_AD']['mr_allowed_groups'] = array('AD Group 1','AD Group 2'); //case sensitive
+AUTH_AD_ACCOUNT_SUFFIX="@mydomain.local"
+AUTH_AD_BASE_DN="dc=mydomain,dc=local"
+AUTH_AD_DOMAIN_CONTROLLERS="dc01.mydomain.local,dc02.mydomain.local"
+AUTH_AD_ADMIN_USERNAME=""
+AUTH_AD_ADMIN_PASSWORD=""
+AUTH_AD_ALLOWED_USERS="user1,user2"
+AUTH_AD_ALLOWED_GROUPS="group1,group2"
+AUTH_AD_RECURSIVE_GROUPSEARCH=FALSE
 ```
 
-Authentication methods are checked in the order that they appear above. Not in the order of your `config.php`! You can combine methods 2, 3 and 4.
+### reCaptcha
+
+Enable reCaptcha Support on the Authentication Form
+Request API keys from https://www.google.com/recaptcha
+
+```
+RECAPTCHA_LOGIN_PUBLIC_KEY=""
+RECAPTCHA_LOGIN_PRIVATE_KEY=""
+```
 
 ### Role Based Authorization
 
 Authorize actions by listing roles appropriate array. Don't change these unless you know what you're doing, these roles are also used by the Business Units.
 
-Default:
-
 ```
-$conf['authorization']['delete_machine'] = array('admin', 'manager');
-$conf['authorization']['global'] = array('admin');
+AUTHORIZATION_DELETE_MACHINE="user1,user2"
+AUTHORIZATION_GLOBAL="admin1,admin2"
 ```
 
 ### Roles
 
 Add users or groups to the appropriate roles array.
 
-Default:
-
 ```
-$conf['roles']['admin'] = array('*');
+ROLES_ADMIN="*"
 ```
 
 ### Local groups
 
 Create local groups, add users to groups.
 
-Example:
-
 ```
-$conf['groups']['admin_users'] = array();
+GROUPS_ADMIN_USERS="user1,user2"
 ```
 
 ### Business Units
 
 Set to `TRUE` to enable Business Units. For more information, see `docs/business_units.md`.
 
-Default:
-
 ```
-$conf['enable_business_units'] = FALSE;
+ENABLE_BUSINESS_UNITS=TRUE
 ```
 
 ### Force secure connection when authenticating
 
 Set this value to `TRUE` to force https when logging in. This is useful for sites that serve MR both via http and https.
 
-Default:
-
 ```
-$conf['auth_secure'] = FALSE;
+AUTH_SECURE=TRUE
 ```
 
 ### VNC and SSH links, optional links in the client detail view
 
-If you want to have link that opens a screensharing or SSH connection to a client, enable these settings. If you don't want the links, set either to an empty string, e.g:
-
-`$conf['vnc_link'] = "";`
-
-Default:
+If you want to have link that opens a screensharing or SSH connection to a client, enable these settings. If you don't want the links, set either to an empty string.
 
 ```
-$conf['vnc_link'] = "vnc://%s:5900";
-$conf['ssh_link'] = "ssh://adminuser@%s";
+VNC_LINK="vnc://%s:5900"
+SSH_LINK="ssh://adminuser@%s"
 ```
 
-### Inventory - bundle ignore list
+### Google Maps
 
-List of bundle-id's to be ignored when processing inventory. The list is processed using regex, examples:
+To plot the location, you need to use the google maps API. To use the API you should obtain an API key. Without it, you may get blank maps and js errors.
 
-Skip  all virtual windows apps created by parallels and VMware:
-
-```
-$conf['bundleid_ignorelist'][] = array('com.parallels.winapp.*', 'com.vmware.proxyApp.*');
-```
-
-Skip all Apple apps, except iLife, iWork and Server:
+Obtain an API Key at the google site:
+https://console.developers.google.com/flows/enableapi?apiid=maps_backend&keyType=CLIENT_SIDE&reusekey=true
+And choose - Create browser API key
 
 ```
-'com.apple.(?!iPhoto)(?!iWork)(?!Aperture)(?!iDVD)(?!garageband)(?!iMovieApp)(?!Server).*'
+GOOGLE_MAPS_API_KEY=""
 ```
 
-Skip all apps with empty bundle-id's:
+### Curl
+
+Define path to the curl binary and add options
+this is used by the installer script.
+Override to use custom path and add or remove options, some environments
+may need to add "--insecure" if the servercertificate is not to be
+checked.
 
 ```
-'^$'
-```
-
-Default:
-
-```
-$conf['bundleid_ignorelist'][] = 'com.parallels.winapp.*';
-$conf['bundleid_ignorelist'][] = 'com.vmware.proxyApp.*';
-```
-
-### Inventory - path ignore list
-
-List of bundle-paths to be ignored when processing inventory.
-The list is processed using regex, examples:
-
-Skip all apps in `/System/Library`:
-
-```
-$conf['bundlepath_ignorelist'][] = '/System/Library/.*';
-```
-
-Skip all apps that are contained in an app bundle:
-
-```
-$conf['bundlepath_ignorelist'][] = '.*\.app\/.*\.app'
-```
-
-Default:
-
-```
-$conf['bundlepath_ignorelist'] = array('/System/Library/.*');
+CURL_CMD_FLAGS="--fail --silent --show-error"
+CURL_CMD="/usr/bin/curl"
 ```
 
 ### Modules
 
-List of modules that have to be installed on the client.
+By default munkireport will only install 3 basic reporting modules: munkireport, managed installs and disk_report. If you want the client to report on more items, visit:
 
-See for possible values the names of the directories in `app/modules/`
-e.g. `$conf['modules'] = array('disk_report', 'inventory');`
+http://example.com/index.php?/install/dump_modules/env
+
+Paste the resulting MODULES="..." in your .env file. Remove items that you don't need reporting on from the array (e.g. servermetrics, certificate and service only make sense when installed on a client that runs Mac OS X server).
 
 An empty list installs only the basic reporting modules, Machine and Reportdata.
 
-Default:
-
 ```
-$conf['modules'] = array('munkireport');
+MODULES='disk_report,munkireport,displays_info,network'
 ```
 
-### Displays module history option
+#### deploystudio
+```
+DEPLOYSTUDIO_ENABLE=FALSE
+DEPLOYSTUDIO_SERVER="https://deploystudio.apple.com:60443" # no trailing slash
+DEPLOYSTUDIO_USERNAME=deploystudio_user
+DEPLOYSTUDIO_PASSWORD=deploystudio_password
+```
+
+#### disk_report
+
+Thresholds for disk report widget. There are two settings: 
+- free gigabytes below which the level is set to 'danger'
+- free gigabytes below which the level is set as 'warning'
+If there are more free bytes, the level is set to 'success'
+
+```
+DISK_REPORT_THRESHOLD_WARNING=10
+DISK_REPORT_THRESHOLD_DANGER=5
+```
+
+#### displays_info history option
 
 By default this module overrides the information of a client computer on each client's report submission.
 
 If you would like to keep displays information until the display is seen again on a different computer use:
 
 ```
-$conf['keep_previous_displays'] = TRUE;
+DISPLAYS_INFO_KEEP_PREVIOUS=TRUE
 ```
-
 When not configured, or if set to `FALSE`, the default behaviour applies.
 
-Example:
+#### fonts
+
+By default the fonts module will collect information on all fonts.
+Setting fonts_system to FALSE will skip all system fonts in /System/Library/Fonts.
 
 ```
-$conf['keep_previous_displays'] = TRUE;
+FONTS_SYSTEM=TRUE
 ```
 
-### Unit of temperature °C or °F
+#### Unit of temperature °C or °F
 
 Unit of temperature, possible values: F for Fahrenheit, C for Celsius
 
@@ -370,85 +406,6 @@ $conf['ipv4routers']['Private range'] = array('10.%', '192.168.%',
 $conf['ipv4routers']['Link-local'] = array('169.254.%');
 ```
 
-### Dashboard - Layout
-
-Dashboard layout is an array of rows that contain an array of widgets. Omit the `_widget` postfix
-
-Up to three small horizontal widgets will show on one line
-
-Up to two medium horizontal widgets will show on one line
-
-Responsive horizontal widgets will change depending on window size
-
-Be aware of medium / dynamic vertical widgets as it may skew the responsive design
-
-This is a list of the current dashboard widgets
-
-Small horizontal widgets:
-
-* bound_to_ds
-* client (two items)
-* external_displays_count
-* hardware_model
-* smart_status
-* disk_report
-* uptime
-* installed_memory
-* munki
-* power_battery_condition
-* power_battery_health
-
-Small horizontal / medium vertical widgets:
-
-* network_location
-
-Small horizontal / dynamic vertical widgets:
-
-* app
-* duplicated_computernames
-* filevault
-* hardware_model
-* manifests
-* modified_computernames
-* munkiinfo_munkiprotocol
-* munki_versions
-* new_clients
-* pending
-* pending_munki
-* pending_apple
-* warranty
-* wifi_networks
-* wifi_state
-
-Medium horizontal widgets:
-
-Medium horizontal / dynamic vertical widgets:
-
-* hardware_age
-* hardware_model
-* memory
-* os
-* printer
-* messages
-
-Responsive horizontal widgets:
-
-* network_vlan
-* registered_clients
-
-Default:
-
-```
-$conf['dashboard_layout'] = array(
-	array('client', 'munki'), /*client is actually two widgets*/
-	array('disk_report', 'installed_memory', 'bound_to_ds'),
-	array('uptime', 'pending_apple', 'pending_munki'),
-	array('new_clients', 'munki_versions', 'filevault'),
-	array('warranty','power_battery_condition','power_battery_health'),
-	array('bluetooth_battery')
-);
-```
-
 ### Apps Version Report
 
 List of applications, by name, that you want to see in the apps version report. If this is not set the report page will appear empty. This is case insensitive but must be an array.
@@ -511,40 +468,6 @@ $conf['module_path'] = $conf['application_path'] . "modules/";
 // Routes
 $conf['routes'] = array();
 $conf['routes']['module(/.*)?']	= "module/load$1";
-```
-
-### PDO Datasource
-
-Specify dsn, username, password and options.
-
-Supported engines: sqlite and mysql.
-
-MySQL example:
-
-```
-$conf['pdo_dsn'] = 'mysql:host=localhost;dbname=munkireport';
-$conf['pdo_user'] = 'munki';
-$conf['pdo_pass'] = 'munki';
-$conf['pdo_opts'] = array(PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8');
-```
-
-Default:
-
-```
-$conf['pdo_dsn'] = 'sqlite:'.$conf['application_path'].'db/db.sqlite';
-$conf['pdo_user'] = '';
-$conf['pdo_pass'] = '';
-$conf['pdo_opts'] = array();
-```
-
-### Create table options
-
-For MySQL, define the default table and charset.
-
-Default:
-
-```
-$conf['mysql_create_tbl_opts'] = 'ENGINE=InnoDB DEFAULT CHARSET=utf8';
 ```
 
 ### Timezone
