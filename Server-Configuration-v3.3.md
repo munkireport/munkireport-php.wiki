@@ -19,11 +19,7 @@ If you have copied `config_default.php` previously, ensure that you
 `$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
 ---
 #### _Notes about Docker_
-Docker can handle the environment variables from within the `Dockerfile`. Variables that are set in the `Dockerfile` will override `.env`. Example:
-```
-ENV SITENAME MunkiReport
-ENV MODULES ard, bluetooth, disk_report, munkireport, managedinstalls, munkiinfo, network, security, warranty
-```
+Just start the container with the proper env vars by using the `-e` flag.
 ---
 
 ### How to convert to `.env`
