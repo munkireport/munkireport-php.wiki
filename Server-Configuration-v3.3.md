@@ -1,5 +1,6 @@
 ## Configuration Settings (formerly set in `config.php`)
-It is recommended that configuration be moved into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`.
+
+You have to move your configuration into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`.
 
 Not all settings can be set in the `.env` file. 
 A `config.php` is currently still required for managing the following settings:
@@ -7,9 +8,8 @@ A `config.php` is currently still required for managing the following settings:
 * encryption key
 * dashboard layout
 
-Do not modify the `config_default.php` values. Your `config.php` should only contain changes you want to override from the default. 
-
 ---
+
 #### _Notes about upgrading from older versions_
 
 If you have copied `config_default.php` previously, ensure that you 
