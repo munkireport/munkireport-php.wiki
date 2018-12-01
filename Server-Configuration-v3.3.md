@@ -1,20 +1,30 @@
+# Configuration Settings (formerly set in `config.php`)
 It is recommended that configuration be moved into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`.
 
 Not all settings can be set in the `.env` file. 
-A `config.php` is currently still required for the following settings:
+A `config.php` is currently still required for managing the following settings:
 * local auth
 * encryption key
 * dashboard layout
 
-Do not modify the config_default.php values. Your config.php should only contain changes you want to override from the default. 
+Do not modify the `config_default.php` values. Your `config.php` should only contain changes you want to override from the default. 
 
-### Notes about upgrading from older versions
+---
+#### _Notes about upgrading from older versions_
 
 If you have copied `config_default.php` previously, ensure that you 
 * update your config.php first line from:
 `<?php if ( ! defined( 'KISS' ) ) exit;` to `<?php`
 * remove the line:
 `$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
+---
+#### _Notes about Docker_
+Docker can handle the environment variables from within the `Dockerfile`. Variables that are set in the `Dockerfile` will override `.env`. Example:
+```
+ENV SITENAME MunkiReport
+ENV MODULES ard, bluetooth, disk_report, munkireport, managedinstalls, munkiinfo, network, security, warranty
+```
+---
 
 ### How to convert to `.env`
 Munkireport is using [phpdotenv](https://github.com/vlucas/phpdotenv) to load environment variables. The `config_default.php` file is currently loading variables from `.env` if they are available, or falling back to the default value referenced in `config_default.php`.
@@ -379,5 +389,35 @@ Setting fonts_system to FALSE will skip all system fonts in /System/Library/Font
 ```
 FONTS_SYSTEM=TRUE
 ```
-
 More to come.
+
+# Composer Settings
+Starting with version 3, a composer file was created to manage the dependencies of the project. With 3.3, the modules are now a part of the dependencies which makes managing the composer file more important. 
+
+`composer.json` should now be considered the default values of the project and any alterations should begin to be placed in `composer.local.json`. 
+
+### `composer.local.json` example:
+```json
+{
+    "require": {
+        "adldap2/adldap2": "^8.0"
+    }
+}
+```
+
+To create this file and load into project, simply run the following command:
+```sh
+COMPOSER=composer.local.json composer require adldap2/adldap2:^8.0
+composer dumpautoload --no-dev
+```
+
+### Module installation overview:
+A module creator can now create modules in a dedicated repo. To make them available with composer a packagist account must be created and linked to their GitHub account. Once linked, creating releases in the module will automatically create a package that can be installed in `composer.local.json`.
+
+Example: https://packagist.org/packages/joncrain/mr-manifests
+```sh
+COMPOSER=composer.local.json composer require joncrain/mr-manifests:^1.0
+composer dumpautoload --no-dev
+```
+
+To include packages in the [munkireport project](https://packagist.org/packages/munkireport/) submit a request to @bochoven.
