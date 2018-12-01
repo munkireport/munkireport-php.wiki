@@ -1,4 +1,4 @@
-# Configuration Settings (formerly set in `config.php`)
+## Configuration Settings (formerly set in `config.php`)
 It is recommended that configuration be moved into a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`.
 
 Not all settings can be set in the `.env` file. 
@@ -391,7 +391,7 @@ FONTS_SYSTEM=TRUE
 ```
 More to come.
 
-# Composer Settings
+## Composer Settings
 Starting with version 3, a composer file was created to manage the dependencies of the project. With 3.3, the modules are now a part of the dependencies which makes managing the composer file more important. 
 
 `composer.json` should now be considered the default values of the project and any alterations should begin to be placed in `composer.local.json`. 
