@@ -19,6 +19,7 @@ If you have copied `config_default.php` previously, ensure that you
 `$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
 ---
 #### _Notes about Docker_
+
 Just start the container with the proper env vars by using the `-e` flag.
 ---
 
