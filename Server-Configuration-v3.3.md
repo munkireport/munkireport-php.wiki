@@ -21,6 +21,7 @@ If you have copied `config_default.php` previously, ensure that you
 #### _Notes about Docker_
 
 Just start the container with the proper env vars by using the `-e` flag.
+
 ---
 
 ### How to convert to `.env`
