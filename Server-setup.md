@@ -3,9 +3,9 @@
 * [Server Setup](#server-setup)
     * [Requirements](#requirements)
     * [Installing MunkiReport](#installing-munkireport)
-        * [Option 1 - git clone](#option-1---git-clone)
+        * [Option 1 - Download Zip Archive](#option-1---download-zip-archive)
+        * [Option 2 - git clone](#option-2---git-clone)
             * [Install and Run Composer](#install-and-run-composer)
-        * [Option 2 - Download Zip Archive](#option-2---download-zip-archive)
     * [Document root](#document-root)
         * [Method 1: set the right document root folder](#method-1-set-the-right-document-root-folder)
         * [Method 2: create a symbolic link](#method-2-create-a-symbolic-link)
@@ -24,7 +24,11 @@ MunkiReport is a PHP web application, it needs a server that can execute PHP scr
 
 * Pick or create a directory **outside** the webroot of the server to install the MunkiReport source files. You don't want the source files to be accessible via the webserver. A common location for these files would be `/usr/local/munkireport`
 
-### Option 1 - git clone
+### Option 1 - Download Zip Archive
+
+* Visit <https://github.com/munkireport/munkireport-php/releases/latest> to download the latest release in zip format. Unzip to the chosen source file directory.
+
+### Option 2 - git clone
 
 * Clone the MunkiReport repo into the chosen source file directory:
 
@@ -39,10 +43,6 @@ For MunkiReport to install the needed dependencies, composer must be installed. 
 ```sh
 composer install --no-dev --no-suggest
 ```
-
-### Option 2 - Download Zip Archive
-
-* Visit <https://github.com/munkireport/munkireport-php/releases/latest> to download the latest release in zip format. Unzip to the chosen source file directory.
 
 ## Document root
 
