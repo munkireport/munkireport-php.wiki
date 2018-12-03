@@ -4,8 +4,8 @@
     * [Requirements](#requirements)
     * [Installing MunkiReport](#installing-munkireport)
         * [Option 1 - git clone](#option-1---git-clone)
+            * [Install and Run Composer](#install-and-run-composer)
         * [Option 2 - Download Zip Archive](#option-2---download-zip-archive)
-    * [Install and Run Composer](#install-and-run-composer)
     * [Document root](#document-root)
         * [Method 1: set the right document root folder](#method-1-set-the-right-document-root-folder)
         * [Method 2: create a symbolic link](#method-2-create-a-symbolic-link)
@@ -18,7 +18,7 @@ MunkiReport is a PHP web application, it needs a server that can execute PHP scr
 
 * Starting with MunkiReport version 3, PHP > version 7.0.27 is required.
 * If using MySQL, version 5.7 or higher is recommended.
-* [Composer](https://getcomposer.org/download/)
+* (if installing via git) - [Composer](https://getcomposer.org/download/)
 
 ## Installing MunkiReport
 
@@ -32,17 +32,17 @@ MunkiReport is a PHP web application, it needs a server that can execute PHP scr
 git clone https://github.com/munkireport/munkireport-php.git
 ```
 
-### Option 2 - Download Zip Archive
-
-* Visit <https://github.com/munkireport/munkireport-php/releases/latest> to download the latest release in zip format. Unzip to the chosen source file directory.
-
-## Install and Run Composer
+#### Install and Run Composer
 
 For MunkiReport to install the needed dependencies, composer must be installed. To install, follow the [composer installation instructions](https://getcomposer.org/download/). Once installed, run:
 
 ```sh
 composer install --no-dev --no-suggest
 ```
+
+### Option 2 - Download Zip Archive
+
+* Visit <https://github.com/munkireport/munkireport-php/releases/latest> to download the latest release in zip format. Unzip to the chosen source file directory.
 
 ## Document root
 
