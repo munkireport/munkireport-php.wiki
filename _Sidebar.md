@@ -3,21 +3,22 @@
 * [[Home]]
 * [[Quick demo]]
 
-### Server setup
+### Setup
 
-* [[Server setup]]
-* [[macOS Server]]
-* [[Docker]]
+* [[Server Setup]]
+  * [[Apache]]
+  * [[NGINX]]
+  * [[IIS]]
+  * [[macOS Server]]
+  * [[Docker]]
+* [[Client Setup]]
+  * [[AutoPkg]]
 
-### Client Setup
-
-* [[Client setup]]
-* [[Client Configuration]]
-
-### MunkiReport configuration
+### Configuration
 
 * [[Server Configuration]]
 * [[Server Configuration-v3.3]]
+* [[Client Configuration]]
 * [[Modules]]
 * [[Modules-v3.3]]
 * [[Authentication]]
@@ -30,7 +31,6 @@
 
 * [[How to Upgrade]]
 * [[How to Upgrade to v3]]
-* [[AutoPkg for MunkiReport]]
 * [[Upgrading PHP for Server.app]]
 
 ### Database
@@ -68,7 +68,6 @@
 * [[Hotkeys]]
 * [[Performance]]
 * [[Troubleshooting]]
-* [[ Populating GSX information ]]
 
 ### Legacy (v2.x)
 
