@@ -1,4 +1,14 @@
-Munkireport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
+# Client Setup
+
+* [Client Setup](#client-setup)
+  * [Examples](#examples)
+    * [Command Line (Manual) Install](#command-line-manual-install)
+    * [Generate an Installer Package (pkg)](#generate-an-installer-package-pkg)
+    * [Version override](#version-override)
+    * [AutoPkg](#autopkg)
+    * [Advanced Client Setup](#advanced-client-setup)
+
+MunkiReport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
 
 The installation script is generated on the server and takes the following options:
 
@@ -21,39 +31,46 @@ Usage: munkireport_client_installer [OPTIONS]
 
 ## Examples
 
-### Commandline (Manual) install
+### Command Line (Manual) Install
 
-The simplest form to install the client scripts is to run the following line on the client:
+The simplest form to install the client scripts is to run the following lines on the client:
 
-1. Open Terminal.app
-2. Type: `sudo /bin/bash -c "$(curl -s https://example.com/index.php?/install)"`
+```sh
+munkireport_url="https://example.com/index.php?"
+
+sudo /bin/bash -c "$(curl -s $munkireport_url/install)"
+```
 
 This will download the installscript with curl and run it with root privileges. The install script will download all additional reporting scripts and configure the client to report back to your munkireport server.
 
 **Note:** Use only for testing purposes.
 
-### Generate an installer package (pkg)
+### Generate an Installer Package (pkg)
 
-When the manual test above goes well, you can create an installer package and add it to your munki repo:
+When the manual test above goes well, you can create an installer package by running the following package:
 
-1. Open Terminal.app
-2. Create the installer package: `bash -c "$(curl http://example.com/index.php?/install)" bash -i ~/Desktop`
+```sh
+munkireport_url="https://example.com/index.php?"
+installer_output_dir="~/Desktop"
 
-You will end up with a munkireport installer package on your desktop (~/Desktop/munkireport-x.x.x.pkg)
-You can then distribute this package with your favourite distribution mechanism. But why not import this package into munki?
+bash -c "$(curl $munkireport_url/install)" bash -i $installer_output_dir`
+```
 
-1. Run `/usr/local/munki/munkiimport ~/Desktop/munkireport-x.x.x.pkg` (changing the version number as needed).
-2. Run `makecatalogs`, and be sure to add the newly imported package to a manifest.
+You will end up with a munkireport installer package on your desktop (`~/Desktop/munkireport-x.x.x.pkg`) You can then distribute this package with your favorite distribution mechanism.
 
 ### Version override
 
-If you need to push out a new version to your clients (maybe you changed some client side options in the config.php), but the version of munkireport has not changed, you can override the version using the `-v` flag: 
+If you need to push out a new version to your clients (maybe you changed some client side options in the configuration), but the version of munkireport has not changed, you can override the version using the `-v` flag:
 
 ```sh
-bash -c "$(curl http://example.com/index.php?/install)" bash -v 2.9.2.20161005 -i ~/Desktop
+munkireport_url="https://example.com/index.php?"
+installer_output_dir="~/Desktop"
+version="3.3.1.20181201"
+
+bash -c "$(curl $munkireport_url/install)" bash -v $version -i $installer_output_dir`
 ```
 
-This will result in ~/Desktop/munkireport-2.9.2.20161005.pkg
+This will result in `~/Desktop/munkireport-3.3.1.20181201.pkg`
 
 You can import this package into munki which will pick up the new version number.
 
@@ -61,13 +78,12 @@ You can import this package into munki which will pick up the new version number
 
 There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [[AutoPkg for MunkiReport]].
 
+### Advanced Client Setup
 
-### Advanced client setup
+When MunkiReport is installed on the client, 3 directories are generated:
 
-When Munkireport is installed on the client, 3 directories are generated:
-
-1. `preflight.d` - this directory is used by munkireport to run scripts on preflight, it contains at least `submit.preflight`. Scripts that exit with a non-zero status will not abort the run.
-3. `preflight_abort.d` - this directory is empty and can be used for additional scripts that check if managedsoftwareupdate should run. Scripts that exit with a non-zero status will abort the run.
-4. `postflight.d` - this directory is empty and can be used for additional scripts that should run on postflight.
+1. `preflight.d` - this directory is used by MunkiReport to run scripts on preflight, it contains at least `submit.preflight`. Scripts that exit with a non-zero status will not abort the run.
+2. `preflight_abort.d` - this directory is empty and can be used for additional scripts that check if managedsoftwareupdate should run. Scripts that exit with a non-zero status will abort the run.
+3. `postflight.d` - this directory is empty and can be used for additional scripts that should run on postflight.
 
 All scripts have a timeout limit of 10 seconds, after that they're killed.
