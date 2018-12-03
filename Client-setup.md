@@ -1,12 +1,12 @@
 # Client Setup
 
 * [Client Setup](#client-setup)
-  * [Examples](#examples)
-    * [Command Line (Manual) Install](#command-line-manual-install)
-    * [Generate an Installer Package (pkg)](#generate-an-installer-package-pkg)
-    * [Version override](#version-override)
-    * [AutoPkg](#autopkg)
-    * [Advanced Client Setup](#advanced-client-setup)
+  * [Command Line (Manual) Install](#command-line-manual-install)
+  * [Generate an Installer Package (pkg)](#generate-an-installer-package-pkg)
+  * [Generate an Installer Package with Version Override](#generate-an-installer-package-with-version-override)
+  * [AutoPkg](#autopkg)
+  * [Advanced Client Setup](#advanced-client-setup)
+  * [Uninstall MunkiReport](#uninstall-munkireport)
 
 MunkiReport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
 
@@ -29,9 +29,7 @@ Usage: munkireport_client_installer [OPTIONS]
   -v VERS   Override version number
 ```
 
-## Examples
-
-### Command Line (Manual) Install
+## Command Line (Manual) Install
 
 The simplest form to install the client scripts is to run the following lines on the client:
 
@@ -45,7 +43,7 @@ This will download the installscript with curl and run it with root privileges. 
 
 **Note:** Use only for testing purposes.
 
-### Generate an Installer Package (pkg)
+## Generate an Installer Package (pkg)
 
 When the manual test above goes well, you can create an installer package by running the following package:
 
@@ -58,7 +56,7 @@ bash -c "$(curl $munkireport_url/install)" bash -i $installer_output_dir`
 
 You will end up with a munkireport installer package on your desktop (`~/Desktop/munkireport-x.x.x.pkg`) You can then distribute this package with your favorite distribution mechanism.
 
-### Version override
+## Generate an Installer Package with Version Override
 
 If you need to push out a new version to your clients (maybe you changed some client side options in the configuration), but the version of munkireport has not changed, you can override the version using the `-v` flag:
 
@@ -74,11 +72,11 @@ This will result in `~/Desktop/munkireport-3.3.1.20181201.pkg`
 
 You can import this package into munki which will pick up the new version number.
 
-### AutoPkg
+## AutoPkg
 
-There is also an AutoPkg recipe for creating MunkiReport packages, you can read more on how to setup those on the [[AutoPkg]] page.
+There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [[AutoPkg for MunkiReport]].
 
-### Advanced Client Setup
+## Advanced Client Setup
 
 When MunkiReport is installed on the client, 3 directories are generated:
 
@@ -87,3 +85,20 @@ When MunkiReport is installed on the client, 3 directories are generated:
 3. `postflight.d` - this directory is empty and can be used for additional scripts that should run on postflight.
 
 All scripts have a timeout limit of 10 seconds, after that they're killed.
+
+## Uninstall MunkiReport
+
+To uninstall MunkiReport just remove the installed files:
+
+```sh
+sudo rm /usr/local/munki/munkilib/reportcommon.*
+sudo rm /usr/local/munki/munkilib/purl.*
+sudo rm /usr/local/munki/munkilib/phpserialize.* 
+sudo rm -r /usr/local/munki/preflight*
+sudo rm -r /usr/local/munki/postflight*
+sudo rm /usr/local/munki/report_broken_client
+sudo rm -f /usr/local/munki/smckit
+sudo rm -rf /usr/local/munki/munkireport*
+sudo rm /Library/Preferences/MunkiReport.plist
+sudo pkgutil --forget com.github.munkireport
+```
