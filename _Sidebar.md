@@ -42,7 +42,7 @@
 
 ### Database
 
-* [Database](MunkiReport Database)
+* [Database](MunkiReport-Database)
   * [[SQLite]]
   * [[MySQL]]
 
