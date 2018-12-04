@@ -6,3 +6,19 @@ All tables in Munkireport are created using a model. Models live either in /app/
 ## Combining tables
 
 Sometimes you need information that is stored in different tables. You can use JOIN to concatenate information from different tables.
+
+## SQLite
+
+### Setup
+
+### Configuration
+
+### Troubleshooting
+
+## MySQL
+
+### Setup
+
+### Configuration
+
+### Troubleshooting
