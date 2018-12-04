@@ -1,6 +1,6 @@
 ### Introduction
 
-* [[Home]]
+* [Getting Started](Home)
 * [[Quick demo]]
 
 ### Setup
