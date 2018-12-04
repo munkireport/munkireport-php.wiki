@@ -19,13 +19,20 @@
 * [[Server Configuration]]
 * [[Server Configuration-v3.3]]
 * [[Client Configuration]]
-* [[Modules]]
-* [[Modules-v3.3]]
 * [[Authentication]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
 * [[Machine Groups]]
+
+### Modules
+
+* [[Modules]]
+* [[Modules-v3.3]]
 * [[Models, Views, Controllers]]
+* [[How to Create a Module]]
+* [[How to Create a Module (advanced)]]
+* [[How to Create a Widget]]
+* [[How to Create a Migration]]
 
 ### Upgrade
 
@@ -51,10 +58,6 @@
 * [[Graphs]]
 * [[Custom Widgets]]
 * [[Customize the interface]]
-* [[How to create a module]]
-* [[How to create a module (advanced)]]
-* [[How to create a widget]]
-* [[How to create a migration]]
 * [[Hacking]]
 
 ### Development
