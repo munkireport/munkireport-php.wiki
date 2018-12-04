@@ -1,5 +1,7 @@
 # Getting Started
 
+A reporting system for [munki](https://github.com/munki/munki/).
+
 * [Getting Started](#getting-started)
     * [Features](#features)
     * [Searching the wiki](#searching-the-wiki)
@@ -12,8 +14,6 @@
     * [Customization](#customization)
     * [Extend Munkireport](#extend-munkireport)
     * [Screenshots](#screenshots)
-
-A reporting system for [munki](https://github.com/munki/munki/).
 
 ## Features
 
