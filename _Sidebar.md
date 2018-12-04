@@ -43,8 +43,8 @@
 ### Database
 
 * [[MunkiReport Database]]
-* MySQL setup
-* PostgreSQL setup
+  * [[SQLite]]
+  * [[MySQL]]
 
 ### Securing MunkiReport
 
