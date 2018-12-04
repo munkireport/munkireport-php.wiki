@@ -1,7 +1,0 @@
-# MySQL
-
-## Setup
-
-## Configuration
-
-## Troubleshooting
