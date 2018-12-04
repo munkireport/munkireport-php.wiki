@@ -1,7 +1,0 @@
-# SQLite
-
-## Setup
-
-## Configuration
-
-## Troubleshooting
