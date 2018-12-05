@@ -30,13 +30,7 @@
         * [Business Units](#business-units)
         * [Force secure connection when authenticating](#force-secure-connection-when-authenticating)
         * [VNC and SSH links, optional links in the client detail view](#vnc-and-ssh-links-optional-links-in-the-client-detail-view)
-        * [Google Maps](#google-maps)
         * [Curl](#curl)
-        * [Modules](#modules)
-            * [deploystudio](#deploystudio)
-            * [disk_report](#diskreport)
-            * [displays_info history option](#displaysinfo-history-option)
-            * [fonts](#fonts)
     * [Composer Settings](#composer-settings)
         * [`composer.local.json` example:](#composerlocaljson-example)
         * [Module installation overview:](#module-installation-overview)
@@ -372,18 +366,6 @@ VNC_LINK="vnc://%s:5900"
 SSH_LINK="ssh://adminuser@%s"
 ```
 
-### Google Maps
-
-To plot the location, you need to use the google maps API. To use the API you should obtain an API key. Without it, you may get blank maps and js errors.
-
-Obtain an API Key at the google site:
-https://console.developers.google.com/flows/enableapi?apiid=maps_backend&keyType=CLIENT_SIDE&reusekey=true
-And choose - Create browser API key
-
-```sh
-GOOGLE_MAPS_API_KEY=""
-```
-
 ### Curl
 
 Define path to the curl binary and add options this is used by the installer script. Override to use custom path and add or remove options, some environments may need to add "--insecure" if the servercertificate is not to be checked.
@@ -406,52 +388,6 @@ An empty list installs only the basic reporting modules, Machine and Reportdata.
 ```sh
 MODULES='disk_report,munkireport,displays_info,network'
 ```
-
-#### deploystudio
-
-```sh
-DEPLOYSTUDIO_ENABLE=FALSE
-DEPLOYSTUDIO_SERVER="https://deploystudio.apple.com:60443" # no trailing slash
-DEPLOYSTUDIO_USERNAME=deploystudio_user
-DEPLOYSTUDIO_PASSWORD=deploystudio_password
-```
-
-#### disk_report
-
-Thresholds for disk report widget. There are two settings: 
-
-* free gigabytes below which the level is set to 'danger'
-* free gigabytes below which the level is set as 'warning'
-
-If there are more free bytes, the level is set to 'success'
-
-```sh
-DISK_REPORT_THRESHOLD_WARNING=10
-DISK_REPORT_THRESHOLD_DANGER=5
-```
-
-#### displays_info history option
-
-By default this module overrides the information of a client computer on each client's report submission.
-
-If you would like to keep displays information until the display is seen again on a different computer use:
-
-```sh
-DISPLAYS_INFO_KEEP_PREVIOUS=TRUE
-```
-
-When not configured, or if set to `FALSE`, the default behavior applies.
-
-#### fonts
-
-By default the fonts module will collect information on all fonts.
-Setting fonts_system to FALSE will skip all system fonts in /System/Library/Fonts.
-
-```sh
-FONTS_SYSTEM=TRUE
-```
-
-More to come.
 
 ## Composer Settings
 
