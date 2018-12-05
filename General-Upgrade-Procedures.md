@@ -101,6 +101,10 @@ composer update --no-dev
 
 If you can't use git, then you can copy the new files to the proper location. If you're running MunkiReport from a subdirectory called 'munkireport', you can rename that directory to 'munkireport.old'. Then you put the new version up under 'munkireport' and copy your database and settings files to 'munkireport'. See also [Download Zip Archive](Server-Setup#option-2---download-zip-archive)
 
+```sh
+touch /path/to/munkireport/storage/framework/down
+```
+
 ## Run migrations
 
 The admin must manually trigger a database migration. That can be done two ways:
