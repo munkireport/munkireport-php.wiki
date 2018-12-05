@@ -26,6 +26,15 @@ Notable changes:
 * Modules are split off into separate repos
 * Added composer-merge plugin (allows for local `composer.json` file)
 
+If you have copied config_default.php previously, ensure that you at least update your config.php first line from: 
+
+```sh
+<?php if ( ! defined( 'KISS' ) ) exit; to <?php
+remove the line: $conf['module_path'] = APP_ROOT . "/vendor/munkireport/";
+```
+
+It has been common practice to copy `config_default.php` to `config.php` and to edit those things that need changed. This is no longer the case and can cause unintended consequences because of the changes to the way MunkiReport manages settings. Clear out any old default settings from config.php.
+
 ### Module Directory Location
 
 While the upgrade procedure for 3.3 remains the same, the location of all modules has moved from `app/modules` to `vendor/munkireport`. This directory is updated when the `composer.json` or `composer.local.json` files are updated and `composer update` is run.
