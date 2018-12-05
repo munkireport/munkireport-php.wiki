@@ -20,8 +20,9 @@
 ### Configuration
 
 * [[Server Configuration]]
+  * [Authentication](Server-Configuration#Authentication)
+  * [[SAML Authentication]]
 * [[Client Configuration]]
-* [[Authentication]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
 * [[Machine Groups]]
