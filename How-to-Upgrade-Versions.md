@@ -1,0 +1,189 @@
+# How to Upgrade Versions
+
+* [How to Upgrade Versions](#how-to-upgrade-versions)
+  * [Version 3.2.x -> 3.3](#version-32x---33)
+    * [Module Directory Location](#module-directory-location)
+    * [Local Composer Settings](#local-composer-settings)
+      * [`composer.local.json` example:](#composerlocaljson-example)
+      * [Module installation overview:](#module-installation-overview)
+  * [Version 2.x -> 3.x](#version-2x---3x)
+    * [Apache on macOS](#apache-on-macos)
+      * [In-Place Upgrade](#in-place-upgrade)
+    * [Install dependencies](#install-dependencies)
+    * [Database configuration](#database-configuration)
+      * [SQLite](#sqlite)
+      * [MySQL](#mysql)
+    * [Migrate the database](#migrate-the-database)
+    * [Custom CSS and Javascript Overrides](#custom-css-and-javascript-overrides)
+
+## Version 3.2.x -> 3.3
+
+MunkiReport version 3.3 brings some major changes to module configuration.
+
+Notable changes:
+
+* Add module search path
+* Modules are split off into separate repos
+* Added composer-merge plugin (allows for local `composer.json` file)
+
+### Module Directory Location
+
+While the upgrade procedure for 3.3 remains the same, the location of all modules has moved from `app/modules` to `vendor/munkireport`. This directory is updated when the `composer.json` or `composer.local.json` files are updated and `composer update` is run.
+
+Custom module location has also changed. There is no longer a `custom` folder by default and a module search path can be configured in the `.env` file to facilitate custom modules. Example:
+
+```sh
+MODULE_SEARCH_PATHS=/full/path/to/munkireport/custom-modules
+```
+
+### Local Composer Settings
+
+Starting with version 3, a composer file was created to manage the dependencies of the project. With 3.3, the modules are now a part of the dependencies which makes managing the composer file more important.
+
+`composer.json` should now be considered the default values of the project and any alterations should begin to be placed in `composer.local.json`.
+
+#### `composer.local.json` example:
+
+```json
+{
+    "require": {
+        "adldap2/adldap2": "^8.0"
+    }
+}
+```
+
+To create this file and load into project, simply run the following command:
+
+```sh
+COMPOSER=composer.local.json composer require adldap2/adldap2:^8.0
+composer dumpautoload --no-dev
+```
+
+#### Module installation overview:
+
+A module creator can now create modules in a dedicated repo. To make them available with composer a packagist account must be created and linked to their GitHub account. Once linked, creating releases in the module will automatically create a package that can be installed in `composer.local.json`.
+
+Example: https://packagist.org/packages/joncrain/mr-manifests
+
+```sh
+COMPOSER=composer.local.json composer require joncrain/mr-manifests:^1.0
+composer dumpautoload --no-dev
+```
+
+## Version 2.x -> 3.x
+
+MunkiReport version 3 attempts to solve a couple of longstanding issues concerning security, dependency management and database management. We're moving slowly to using eloquent as replacement for the KISS database abstraction. A ton of work has been done by @mosen to make this all work.
+
+Most notable changes are:
+
+* Minimum PHP version is 7.0.27
+* Document root is now in a directory called `/public`. The best practice is to serve your munkireport instance from this directory or make a symlink to this directory.
+* If you install MunkiReport via the command line, you need to install all dependencies first via `composer`
+* There is a new database configuration format `$conf['connection']`. See config_default.php on how to use it.
+* Database migrations (also the initial ones) are not running automatically. You need to run migrations via the command line tool `php database/migrate.php`
+
+To take advantage of these security changes see the following common scenarios when updating:
+
+### Apache on macOS
+
+#### In-Place Upgrade
+
+An In-Place upgrade will allow you to keep the existing URL structure you have today but incorporate the security changes. There is no need to adjust apache config changes with this method. Note: this method relies on `.htaccess` URL rewrites provided in the updated code to redirect traffic accordingly.
+
+After following the instructions on [[General Upgrade Procedures]] to update the code, you can do the following:
+
+1. Move the existing MunkiReport folder to a directory outside of the hosted webroot.
+
+```sh
+mv /var/www/webroot/munkireport-php /Volumes/SecureConnectedStorage/munkireport-php
+```
+
+2. Create a symlink of the munkireport-php public folder from the new location to the webroot location. Name the link the same as the folder name of munkireport-php when it was in the webroot.
+
+```sh
+ln -s /Volumes/SecureConnectedStorage/munkireport-php/public /var/www/webroot/munkireport-php
+```
+
+### Install dependencies
+
+MunkiReport version 3 uses a dependency manager called `composer`. Make sure you have composer installed in the munkireport-php directory before you proceed. Instructions on how to install composer can be found on the [Composer Website](https://getcomposer.org/doc/00-intro.md). After you have installed composer on your system, run the following from the munkireport-php directory:
+
+```sh
+php composer install --no-dev --no-suggest --optimize-autoloader
+```
+
+This will download and install all the dependencies for MunkiReport in a `vendor` directory in munkireport-php and generate the autoload files.
+
+### Database configuration
+
+MunkiReport V3 switches to the eloquent database framework. This framework needs a different db configuration than the previous PDO config. See `config_default.php` for examples like below:
+
+#### SQLite
+
+SQLite is configured by default. You can override the path to the database file:
+
+```php
+$conf['connection'] = [
+    'driver'    => 'sqlite',
+    'database'  => 'path/to/db.sqlite',
+];
+```
+
+#### MySQL
+
+```php
+$conf['connection'] = [
+    'driver'    => 'mysql',
+    'host'      => 'your.mysql.hostname',
+    'port'      => 3306,
+    'database'  => 'munkireport',
+    'username'  => 'munkireport_user',
+    'password'  => 'munkireport_pass',
+    'charset' => 'utf8mb4',
+    'collation' => 'utf8mb4_unicode_ci',
+    'strict' => true,
+    'engine' => 'InnoDB',
+];
+```
+
+### Migrate the database
+
+The database migration method has changed in version 3.  Previously, database changes would happen automatically when a client would upload new data or when accessing a view that needed changes in the web interface. That is no longer the case.
+
+The config.php value to allow migrations (`$conf['allow_migrations'] = TRUE;`) is no longer respected and can be removed as of v3.
+
+The admin must manually trigger a database migration. That can be done two ways:
+
+* Run the migration script from the munkireport-php folder on the server via CLI
+
+```sh
+php database/migrate.php
+```
+
+* In the web console access the `Admin->Database` menu and click the `Update` button.
+
+### Custom CSS and Javascript Overrides
+
+If you have custom CSS or Javascript overrides in use there may be some configuration changes to make in config.php and the file structure.  There are two options:
+
+1. Place your custom files in a web accessible location, outside of the munkireport-php folder structure and change your configuration settings to access it directly:
+
+```sh
+$conf['custom_css'] = 'https://server.com/some/accessible/url/custom.css';
+$conf['custom_js'] = 'https://server.com/some/accessible/url/custom.js';
+```
+
+2. Store the custom files in their current location or somewhere accessible the server and add a symlink to the files in the `public` folder. For this example say your custom files are stored in the directory `munkireport-php/custom/`
+
+```sh
+cd munkireport-php/public
+ln -s ../custom/custom.css custom.css
+ln -s ../custom/custom.js custom.js
+```
+
+The `config.php` setting in this instance would be the following since the symlinks are in the root of the public folder:
+
+```sh
+$conf['custom_css'] = '/custom.css';
+$conf['custom_js'] = '/custom.js';
+```
