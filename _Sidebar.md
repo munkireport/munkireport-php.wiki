@@ -13,6 +13,9 @@
   * [[Docker]]
 * [[Client Setup]]
   * [[AutoPkg]]
+* [Database](MunkiReport-Database)
+  * [SQLite](MunkiReport-Database#SQLite)
+  * [MySQL](MunkiReport-Database#MySQL)
 
 ### Configuration
 
@@ -37,12 +40,6 @@
 
 * [[General Upgrade Procedures]]
 * [[How to Upgrade Versions]]
-
-### Database
-
-* [Database](MunkiReport-Database)
-  * [SQLite](MunkiReport-Database#SQLite)
-  * [MySQL](MunkiReport-Database#MySQL)
 
 ### Securing MunkiReport
 
