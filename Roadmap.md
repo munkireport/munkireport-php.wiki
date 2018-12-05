@@ -1,5 +1,9 @@
 What's coming in 3.4
 
-- No more config.php - all configuration via environment variables
-- New Local user method - YAML files in a directory
-- New dashboard configuration - YAML files in a directory
+ - [x] No more config.php - all configuration via environment variables
+ - [x] New Local user method - YAML files in a directory
+ - [x] New dashboard configuration - YAML files in a directory
+
+Wish list
+
+- use `artisan` or `please` commandline tool for maintenance tasks
