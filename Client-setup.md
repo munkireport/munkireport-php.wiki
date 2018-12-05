@@ -49,7 +49,7 @@ When the manual test above goes well, you can create an installer package by run
 
 ```sh
 munkireport_url="https://example.com/index.php?"
-installer_output_dir="~/Desktop"
+installer_output_dir=~/Desktop
 
 bash -c "$(curl $munkireport_url/install)" bash -i $installer_output_dir
 ```
@@ -62,7 +62,7 @@ If you need to push out a new version to your clients (maybe you changed some cl
 
 ```sh
 munkireport_url="https://example.com/index.php?"
-installer_output_dir="~/Desktop"
+installer_output_dir=~/Desktop
 version="3.3.1.20181201"
 
 bash -c "$(curl $munkireport_url/install)" bash -v $version -i $installer_output_dir
