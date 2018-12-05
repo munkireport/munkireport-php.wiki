@@ -1,6 +1,6 @@
-# Server COnfiguration
+# Server Configuration
 
-* [Server COnfiguration](#server-configuration)
+* [Server Configuration](#server-configuration)
     * [Configuration Settings (formerly set in `config.php`)](#configuration-settings-formerly-set-in-configphp)
         * [How to Convert to `.env`](#how-to-convert-to-env)
             * [Using `.env` with Modules](#using-env-with-modules)
