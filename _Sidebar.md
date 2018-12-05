@@ -35,9 +35,8 @@
 
 ### Upgrade
 
-* [[How to Upgrade]]
-* [[How to Upgrade to v3]]
-* [Upgrading PHP for Server.app](macOS-Server#upgrading-php-for-serverapp-on-macos)
+* [[General Upgrade Procedures]]
+* [[How to Upgrade Versions]]
 
 ### Database
 
