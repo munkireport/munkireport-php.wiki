@@ -45,7 +45,6 @@
 
 * [[Client passphrase]]
 * [[Secure the database]]
-* [[Secure config.php]]
 
 ### Customization
 
@@ -73,3 +72,4 @@
 * [[How to upgrade to v2.x]]
 * [[Modules 2.x]]
 * [[Server Configuration-v2.x-v3.x]]
+* [[Secure config.php]]
