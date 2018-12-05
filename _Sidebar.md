@@ -1,7 +1,7 @@
 ### Introduction
 
 * [Getting Started](Home)
-* [[Quick demo]]
+* [Demonstration Setup](Quick demo)
 
 ### Setup
 
