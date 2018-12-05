@@ -55,7 +55,10 @@ A Client running munki and Mac OS X 10.6 and up
 
 ### Upgrading
 
-If you're coming from an older version of MunkiReport, here's some instructions on how to do a safe upgrade: [[How-to-upgrade]]
+If you're coming from an older version of MunkiReport, here's some instructions on how to do a safe upgrade: 
+
+* [[General Upgrade Procedures]]
+* [[How to Upgrade Versions]]
 
 ## Customization
 
