@@ -20,7 +20,6 @@
 ### Configuration
 
 * [[Server Configuration]]
-* [[Server Configuration-v3.3]]
 * [[Client Configuration]]
 * [[Authentication]]
 * [[Authorization, Roles and Groups]]
@@ -72,3 +71,4 @@
 * [[Quick demo v2]]
 * [[How to upgrade to v2.x]]
 * [[Modules 2.x]]
+* [[Server Configuration-v2.x-v3.x]]
