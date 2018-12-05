@@ -51,7 +51,7 @@ When the manual test above goes well, you can create an installer package by run
 munkireport_url="https://example.com/index.php?"
 installer_output_dir="~/Desktop"
 
-bash -c "$(curl $munkireport_url/install)" bash -i $installer_output_dir`
+bash -c "$(curl $munkireport_url/install)" bash -i $installer_output_dir
 ```
 
 You will end up with a munkireport installer package on your desktop (`~/Desktop/munkireport-x.x.x.pkg`) You can then distribute this package with your favorite distribution mechanism.
