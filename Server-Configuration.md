@@ -54,13 +54,14 @@ A `config.php` is currently still required for managing the following settings:
 
 ---
 
-**Note about upgrading from older versions:** If you have copied `config_default.php` previously, ensure that you at least
+**Note about upgrading from older versions:** If you have copied `config_default.php` previously, ensure that you _at least_
 
 * update your `config.php` first line from:
 `<?php if ( ! defined( 'KISS' ) ) exit;` to `<?php`
 * remove the line:
 `$conf['module_path'] = APP_ROOT . "/vendor/munkireport/";`
 
+It has been common practice to copy `config_default.php` to `config.php` and to edit those things that need changed. **_This is no longer the case and can cause unintended consequences_** because of the changes to the way MunkiReport manages settings. **Clear out any old default settings from `config.php`.**
 
 ---
 **Note about Docker:** Start the container with the proper env vars by using the `-e` flag.
