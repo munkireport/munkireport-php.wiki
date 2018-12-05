@@ -1,3 +1,5 @@
+# SAML Authentication
+
 Available in MunkiReport version 3.0
 
 MunkiReport uses OneLogin's SAML PHP Toolkit. This is a straightforward, modern library that is easy to integrate with MunkiReport.
@@ -47,9 +49,7 @@ Replace the values with the correct values for your env.
 
 The Identity Provider needs some information from the MunkiReport SAML Service. You can generate this via this endpoint:
 
-```
 https://your-munkireport-server/index.php?/auth/saml/metadata
-```
 
 ## Attribute Mapping
 
