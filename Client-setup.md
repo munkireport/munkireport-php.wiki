@@ -65,7 +65,7 @@ munkireport_url="https://example.com/index.php?"
 installer_output_dir="~/Desktop"
 version="3.3.1.20181201"
 
-bash -c "$(curl $munkireport_url/install)" bash -v $version -i $installer_output_dir`
+bash -c "$(curl $munkireport_url/install)" bash -v $version -i $installer_output_dir
 ```
 
 This will result in `~/Desktop/munkireport-3.3.1.20181201.pkg`
