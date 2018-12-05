@@ -27,7 +27,6 @@
 ### Modules
 
 * [[Modules]]
-* [[Modules-v3.3]]
 * [[Models, Views, Controllers]]
 * [[How to Create a Module]]
 * [[How to Create a Module (advanced)]]
@@ -75,4 +74,5 @@
 ### Legacy (v2.x)
 
 * [[Quick demo v2]]
-* [[How-to-upgrade-to-v2.x]]
+* [[How to upgrade to v2.x]]
+* [[Modules 2.x]]
