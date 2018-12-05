@@ -48,6 +48,7 @@
 
 ### Customization
 
+* [[Dashboards]]
 * [[Themes]]
 * [[Graphs]]
 * [[Custom Widgets]]
