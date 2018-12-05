@@ -1,0 +1,137 @@
+# General Upgrade Procedures
+
+* [General Upgrade Procedures](#general-upgrade-procedures)
+    * [Maintenance Mode](#maintenance-mode)
+        * [Down](#down)
+        * [Up](#up)
+    * [Back Up Database and Settings](#back-up-database-and-settings)
+        * [SQLite](#sqlite)
+        * [MySQL](#mysql)
+        * [Backup Your Settings](#backup-your-settings)
+    * [Upgrade](#upgrade)
+        * [Use git](#use-git)
+            * [Composer Update](#composer-update)
+        * [Download Zip Archive](#download-zip-archive)
+    * [Run migrations](#run-migrations)
+    * [Maintenance Mode Up](#maintenance-mode-up)
+    * [Clear your cache and HTML5 local storage](#clear-your-cache-and-html5-local-storage)
+
+If you are upgrading MunkiReport, there are some things to keep in mind.
+
+## Maintenance Mode
+
+If you need to do some work on the MunkiReport application, e.g. do some database migrations, it is often advised to put the application into maintenance mode. When in this mode, MunkiReport does not accept client requests anymore and most web views will show that the application is not available.
+
+### Down
+To put MunkiReport into maintenance mode, simply create a file called `down` into the `storage/framework` directory. On the command line:
+
+```sh
+touch /path/to/munkireport/storage/framework/down
+```
+
+### Up
+After maintenance is done, remove the file and MunkiReport will operate as normal again. 
+On the command line:
+
+```sh
+rm /path/to/munkireport/storage/framework/down
+```
+
+In the future you will be able to do this with a command line tool.
+
+## Back Up Database and Settings
+
+Although we try to make upgrading as smooth as possible, there may be cases where the upgrade (or the one who makes the upgrade) does bad things to your database. Use a backup strategy that fits the database back end you are using.
+
+### SQLite
+
+The standard location of the SQLite database is in the app/db directory, if you're upgrading by downloading the new version of Munkireport and copying the files over the previous version, this database is going to be lost. To backup your SQLite database safely, navigate to the directory in which your database is located and run:
+
+```sh
+sqlite3 db.sqlite '.backup db.backup.sqlite'
+```
+
+Now move db.backup.sqlite out of the way for safe keeping.
+
+### MySQL
+
+You can backup a MySQL database using different methods:
+
+* via the command line using `mysqldump`
+
+```sh
+mysqldump -u root -p --databases munkireport > /tmp/munkireport_20181216.bak
+```
+
+* with phpMyAdmin if you have that installed
+* with a fat client like [Sequel Pro](http://www.sequelpro.com)
+
+_If your database does get deleted, you can also just wait until your clients fill it up again_
+
+### Backup Your Settings
+
+Make a copy of `config.php`, `.env` and `composer.local.json` and store them in a safe place.
+
+```sh
+cp {config.php,.env,composer.local.json} /tmp
+```
+
+## Upgrade
+
+### Use git
+
+The easiest and safest way to upgrade is using `git`. When you use git, the SQLite database does not get overwritten and your `config.php`, `.env` and `composer.local.json` files stay intact. With git it is easy to revert the update if things don't work out so well. The following assumes that you set up munkireport with [git](Server-Setup#option-1---git-clone)
+
+To checkout the latest master:
+
+```sh
+git checkout master
+git pull
+```
+
+#### Composer Update
+
+Starting with version 3, after an upgrade, the dependencies must be updated by running the following command:
+
+```sh
+composer update --no-dev
+```
+
+### Download Zip Archive
+
+If you can't use git, then you can copy the new files to the proper location. If you're running MunkiReport from a subdirectory called 'munkireport', you can rename that directory to 'munkireport.old'. Then you put the new version up under 'munkireport' and copy your database and settings files to 'munkireport'. See also [Download Zip Archive](Server-Setup#option-2---download-zip-archive)
+
+## Run migrations
+
+The admin must manually trigger a database migration. That can be done two ways:
+
+* Run the migration script from the munkireport-php folder on the server via CLI
+
+```sh
+php database/migrate.php
+```
+
+* In the web console access the `Admin->Database` menu and click the `Update` button.
+
+## [Maintenance Mode Up](#up)
+
+If you have put your site in maintenance mode, you must turn it off.
+
+```sh
+rm /path/to/munkireport/storage/framework/down
+```
+
+## Clear your cache and HTML5 local storage
+
+After a successful upgrade, you might find that pages don't load properly. This is common, and is usually related to your browser caching the GUI elements from the old version.
+
+To confirm this is the case, try loading your site from another web browser.  If that loads fine, clear your primary browser's cache and HTML5 local storage.
+
+For Safari:
+
+1. Hold Command and Option, then press C.
+2. Enter the following code into the window that pops up: `localStorage.clear()`
+3. Press Enter to submit.
+4. In the Safari menu, select Clear History.
+
+Another option is to hold ⇧ (Shift) and click reload.
