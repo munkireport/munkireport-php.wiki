@@ -6,6 +6,7 @@
         * [Option 1 - Download Zip Archive](#option-1---download-zip-archive)
         * [Option 2 - git clone](#option-2---git-clone)
             * [Install and Run Composer](#install-and-run-composer)
+    * [Run migrations](#run-migrations)
     * [Document root](#document-root)
         * [Method 1: set the right document root folder](#method-1-set-the-right-document-root-folder)
         * [Method 2: create a symbolic link](#method-2-create-a-symbolic-link)
@@ -43,6 +44,20 @@ For MunkiReport to install the needed dependencies, composer must be installed. 
 ```sh
 composer install --no-dev --no-suggest
 ```
+
+## Run migrations
+
+The admin must manually trigger a database migration. That can be done two ways:
+
+**_Note: the first method does not currently work with 3.3.1. Simply continue on to serve the site and run migrations from the Admin panel_**
+
+* Run the migration script from the munkireport-php folder on the server via CLI
+
+```sh
+php database/migrate.php
+```
+
+* In the web console access the `Admin->Database` menu and click the `Update` button.
 
 ## Document root
 
