@@ -7,3 +7,5 @@ What's coming in 3.4
 Wish list
 
 - use `artisan` or `please` commandline tool for maintenance tasks
+- add the Monolog logging framework to do some actual logging
+- use Monolog to send events to email or Slack or Mattermost or..
