@@ -1,8 +1,10 @@
-Munkireport is built around modules. You should consider a module as a self contained unit that is responsible for collecting data, processing data and storing data in the database. Modules have an API to retrieve the collected data to and present it.
+MunkiReport is built around modules. You should consider a module as a self contained unit that is responsible for collecting data, processing data and storing data in the database. Modules have an API to retrieve the collected data to and present it.
 
 ### Client side setup
 
-By default munkireport will only install 3 basic reporting modules: `munkireport`, `managed installs` and `disk_report`. If you want the client to report on more items, visit:
+MunkiReport includes 3 example reporting modules: `munkireport`, `managed installs` and `disk_report`. _If you wish to continue using these modules, you will need to include them in your `.env` file._
+
+If you want the client to report on more items, visit:
 
 `http://example.com/index.php?/install/dump_modules/env`
 
@@ -22,12 +24,13 @@ $conf['hide_inactive_modules'] = true;
 
 ### Default modules
 
-There are a couple of modules that are always used:
+There are a few modules that are always installed regardless of the `MODULES` setting:
 
 | Module name | Description |
 | ----------- | ----------- |
 | machine | collects basic facts about the machine that don't change often |
 | report data | collects basic facts about the machine that do change often |
+| event | Dashboard widget showing client messages |
 | tag | module to add tags to a machine in the GUI |
 | comment | module to add comments to a machine in the GUI |
 
