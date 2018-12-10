@@ -2,7 +2,7 @@ MunkiReport is built around modules. You should consider a module as a self cont
 
 ### Client side setup
 
-MunkiReport includes 3 example reporting modules: `munkireport`, `managed installs` and `disk_report`. _If you wish to continue using these modules, you will need to include them in your `.env` file._
+MunkiReport includes 3 example reporting modules: `munkireport`, `managed installs` and `disk_report`. _If you add other modules and wish to continue using these modules, you will need to include them in your `.env` file as well._
 
 If you want the client to report on more items, visit:
 
