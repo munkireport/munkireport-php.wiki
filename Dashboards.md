@@ -4,6 +4,8 @@ To change the dashboard, simply add a file called `default.yml` to the `dashboar
 The names of the dictionary items are arbitrary but have to be unique (we're using row[n]).
 
 ```yaml
+display_name: My Awesome Dashboard
+hotkey: q
 row1:
     - client
     - messages
