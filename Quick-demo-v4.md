@@ -21,7 +21,7 @@ cd ~/Downloads/munkireport-3/
 MunkiReport uses a configuration file that contains all your settings. The filename is `.env`. For the demo we're creating a minimal configuration. Type:
 
 ```sh
-echo "AUTH_METHODS="NOAUTH" > .env
+echo 'AUTH_METHODS="NOAUTH"' > .env
 ```
 to create a basic config file with no authentication
 
