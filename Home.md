@@ -86,6 +86,3 @@ One of the goals of this version of MunkiReport is to make it easier to extend t
 
 ![Reports view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/munki_list.png)
 
-**Warranty list view**
-
-![Reports view](https://github.com/munkireport/munkireport-php/wiki/assets/pics/warranty_list.png)
