@@ -1,17 +1,18 @@
 * [Maintenance Mode](#maintenance-mode)
-    * [Down](#down)
-    * [Up](#up)
+  * [Down](#down)
+  * [Up](#up)
 * [Back Up Database and Settings](#back-up-database-and-settings)
-    * [SQLite](#sqlite)
-    * [MySQL](#mysql)
-    * [Backup Your Settings](#backup-your-settings)
+  * [SQLite](#sqlite)
+  * [MySQL](#mysql)
+  * [Backup Your Settings](#backup-your-settings)
 * [Upgrade](#upgrade)
-    * [Use git](#use-git)
-        * [Composer Update](#composer-update)
-    * [Download Zip Archive](#download-zip-archive)
+  * [Use git](#use-git)
+    * [Composer Update](#composer-update)
+  * [Download Zip Archive](#download-zip-archive)
 * [Run migrations](#run-migrations)
 * [Maintenance Mode Up](#maintenance-mode-up)
 * [Clear your cache and HTML5 local storage](#clear-your-cache-and-html5-local-storage)
+* [Create Client Installer Package](#create-client-installer-package)
 
 If you are upgrading MunkiReport, there are some things to keep in mind.
 
@@ -136,3 +137,7 @@ For Safari:
 4. In the Safari menu, select Clear History.
 
 Another option is to hold ⇧ (Shift) and click reload.
+
+## Create Client Installer Package
+
+Once you update the server, the clients will need a new update package as well. Make sure to enable any new modules that you want to include before doing this step. Instructions are available on the [Client Setup](https://github.com/munkireport/munkireport-php/wiki/Client-setup) wiki page.
