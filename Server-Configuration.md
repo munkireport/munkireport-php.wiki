@@ -135,7 +135,7 @@ HIDE_INACTIVE_MODULES=TRUE
 
 Currently five authentication methods are supported.
 
-* "LOCAL" Local Authentication (setup via .yml files in local/users)
+* "LOCAL": Local Authentication (setup via .yml files in local/users)
 * "NOAUTH": No authentication
 * "SAML": SAML Authentication
 * "LDAP": LDAP Authentication
