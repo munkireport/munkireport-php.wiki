@@ -7,14 +7,14 @@ cd /your/munkireport/directory
 mkdir -p custom/views/widgets
 ```
 
-Second, edit config.php and add the path to the folder (which can be a relative or absolute path)
+Second, edit`.env` and add the path to the folder (which can be a relative or absolute path)
 
-```php
-$conf['custom_folder'] = '/path/to/munkireport/custom/';
+```sh
+CUSTOM_FOLDER="/path/to/munkireport/local/"
 ```
 or
 ```php
-$conf['custom_folder'] = '../custom/';
+CUSTOM_FOLDER="../local/"
 ```
 
 Done!
@@ -26,7 +26,7 @@ Every dashboard needs a clock, there is no clock widget yet, so we're going to c
 First, create the widget file (widgets need to end with `_widget.php` so munkireport can find them).
 
 ```sh
-touch custom/views/widgets/clock_widget.php
+touch local/views/widgets/clock_widget.php
 ```
 
 With your favourite text editor, paste the following code into the file:
