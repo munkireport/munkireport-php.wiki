@@ -27,7 +27,7 @@ You can configure as many dashboards as you want! Just name the files `some_name
 If you need to, you can tell MunkiReport to use multiple locations to search for dashboard files:
 
 ```
-DASHBOARD_SEARCH_PATHS=/path/to/dashboard/directory1, /path/to/dashboard/directory2
+DASHBOARD_SEARCH_PATHS="/path/to/dashboard/directory1, /path/to/dashboard/directory2"
 ```
 
 ## Alternative Dashboard template [UNTESTED]
