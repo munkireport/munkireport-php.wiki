@@ -34,22 +34,22 @@ User/manager can view only first assigned Business Unit. Currently it is not pos
 
 ## Add role to a user
 
-By default all users have the admin role, due to a setting in config_default.php. To override this setting, create the following in config.php:
+By default all users have the admin role, due to a setting in config_default.php. To override this setting, create the following in `.env`:
 
-```php
-$conf['roles']['admin'] = array('your_username');
+```sh
+ROLES_ADMIN="your_username"
 ```
 
 This will give 'your_username' the role of admin.
 You can also add groups to a role array:
 
 ```php
-$conf['roles']['admin'] = array('your_username', '@admin_group');
+ROLES_ADMIN="your_username, @admin_group"
 ```
 
 This will give all users in the group 'admin_group' the role of admin. Groups can be local groups, LDAP groups or AD groups, make sure you prefix the groupname with @.
 
-## Local groups
+## Local groups - THIS NEEDS UPDATING
 
 To make a local group, add the following to config.php:
 
