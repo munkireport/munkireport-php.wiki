@@ -162,11 +162,11 @@ _You must specify an option with `AUTH_METHODS` to enable it!_
 
 ### Configuring Authentication Methods
 
-#### LOCAL Local Authentication accounts
+#### 1. LOCAL Local Authentication accounts
 
-Visit `/index.php?/auth/generate` and put the downloaded .yml File into local/users
+Visit `/index.php?/auth/generate` and put the downloaded .yml-file into local/users/
 
-#### 1. Don't require any authentication
+#### 2. Don't require any authentication
 
 Paste the following line in your `.env`:
 
@@ -174,7 +174,7 @@ Paste the following line in your `.env`:
 AUTH_METHODS="NOAUTH"
 ```
 
-#### 2. SAML
+#### 3. SAML
 
 ```sh
 AUTH_SAML_SP_NAME_ID_FORMAT
@@ -206,7 +206,7 @@ AUTH_SAML_SECURITY_DIGEST_ALGORITHM
 AUTH_SAML_SECURITY_LOWERCASE_URLENCODING
 ```
 
-#### 3. LDAP
+#### 4. LDAP
 
 At least fill in these items in `.env`:
 
@@ -242,7 +242,7 @@ AUTH_LDAP_GROUP_SCOPE="sub"
 AUTH_LDAP_GROUP_KEY="cn"
 ```
 
-#### 4. Active Directory
+#### 5. Active Directory
 
 Fill the needed and include the lines in your `.env`, e.g:
 
