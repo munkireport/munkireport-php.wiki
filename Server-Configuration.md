@@ -135,7 +135,7 @@ HIDE_INACTIVE_MODULES=TRUE
 
 Currently five authentication methods are supported.
 
-* Local Authentication (setup in `config.php`)
+* "LOCAL" Local Authentication (setup via .yml files in local/users)
 * "NOAUTH": No authentication
 * "SAML": SAML Authentication
 * "LDAP": LDAP Authentication
@@ -162,9 +162,9 @@ _You must specify an option with `AUTH_METHODS` to enable it!_
 
 ### Configuring Authentication Methods
 
-#### (default) Local Authentication accounts
+#### LOCAL Local Authentication accounts
 
-Visit `/index.php?/auth/generate` and paste the result in your `config.php`.
+Visit `/index.php?/auth/generate` and put the downloaded .yml File into local/users
 
 #### 1. Don't require any authentication
 
