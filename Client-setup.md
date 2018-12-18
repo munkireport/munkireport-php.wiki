@@ -1,104 +1,143 @@
-# Client Setup
+* [Maintenance Mode](#maintenance-mode)
+  * [Down](#down)
+  * [Up](#up)
+* [Back Up Database and Settings](#back-up-database-and-settings)
+  * [SQLite](#sqlite)
+  * [MySQL](#mysql)
+  * [Backup Your Settings](#backup-your-settings)
+* [Upgrade](#upgrade)
+  * [Use git](#use-git)
+    * [Composer Update](#composer-update)
+  * [Download Zip Archive](#download-zip-archive)
+* [Run migrations](#run-migrations)
+* [Maintenance Mode Up](#maintenance-mode-up)
+* [Clear your cache and HTML5 local storage](#clear-your-cache-and-html5-local-storage)
+* [Create Client Installer Package](#create-client-installer-package)
 
-* [Client Setup](#client-setup)
-  * [Command Line (Manual) Install](#command-line-manual-install)
-  * [Generate an Installer Package (pkg)](#generate-an-installer-package-pkg)
-  * [Generate an Installer Package with Version Override](#generate-an-installer-package-with-version-override)
-  * [AutoPkg](#autopkg)
-  * [Advanced Client Setup](#advanced-client-setup)
-  * [Uninstall MunkiReport](#uninstall-munkireport)
+If you are upgrading MunkiReport, there are some things to keep in mind.
 
-MunkiReport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
+## Maintenance Mode
 
-The installation script is generated on the server and takes the following options:
+If you need to do some work on the MunkiReport application, e.g. do some database migrations, it is often advised to put the application into maintenance mode. When in this mode, MunkiReport does not accept client requests anymore and most web views will show that the application is not available.
 
-```sh
-Usage: munkireport_client_installer [OPTIONS]
-
-  -b URL    Base url to munki report server
-            Current value: https://YOUR.MUNKIREPORT.SERVER/
-  -m PATH   Path to installation directory
-            Current value: /usr/local/munki/
-  -p PATH   Path to preferences file (without the .plist extension)
-            Current value: /Library/Preferences/MunkiReport
-  -n        Do not run preflight script after the installation
-  -i PATH   Create a full installer at PATH
-  -c ID     Change pkg id to ID
-  -h        Display this help message
-  -r PATH   Path to installer result plist
-  -v VERS   Override version number
-```
-
-## Command Line (Manual) Install
-
-The simplest form to install the client scripts is to run the following lines on the client:
+### Down
+To put MunkiReport into maintenance mode, simply create a file called `down` into the `storage/framework` directory. On the command line:
 
 ```sh
-munkireport_url="https://example.com/index.php?"
-
-sudo /bin/bash -c "$(curl -s $munkireport_url/install)"
+touch /path/to/munkireport/storage/framework/down
 ```
 
-This will download the installscript with curl and run it with root privileges. The install script will download all additional reporting scripts and configure the client to report back to your munkireport server.
-
-**Note:** Use only for testing purposes.
-
-## Generate an Installer Package (pkg)
-
-When the manual test above goes well, you can create an installer package by running the following package:
+### Up
+After maintenance is done, remove the file and MunkiReport will operate as normal again. 
+On the command line:
 
 ```sh
-munkireport_url="https://example.com/index.php?"
-installer_output_dir=~/Desktop
-
-bash -c "$(curl $munkireport_url/install)" bash -i $installer_output_dir
+rm /path/to/munkireport/storage/framework/down
 ```
 
-You will end up with a munkireport installer package on your desktop (`~/Desktop/munkireport-x.x.x.pkg`) You can then distribute this package with your favorite distribution mechanism.
+In the future you will be able to do this with a command line tool.
 
-## Generate an Installer Package with Version Override
+## Back Up Database and Settings
 
-If you need to push out a new version to your clients (maybe you changed some client side options in the configuration), but the version of munkireport has not changed, you can override the version using the `-v` flag:
+Although we try to make upgrading as smooth as possible, there may be cases where the upgrade (or the one who makes the upgrade) does bad things to your database. Use a backup strategy that fits the database back end you are using.
+
+### SQLite
+
+The standard location of the SQLite database is in the app/db directory, if you're upgrading by downloading the new version of Munkireport and copying the files over the previous version, this database is going to be lost. To backup your SQLite database safely, navigate to the directory in which your database is located and run:
 
 ```sh
-munkireport_url="https://example.com/index.php?"
-installer_output_dir=~/Desktop
-version="3.3.1.20181201"
-
-bash -c "$(curl $munkireport_url/install)" bash -v $version -i $installer_output_dir
+sqlite3 db.sqlite '.backup db.backup.sqlite'
 ```
 
-This will result in `~/Desktop/munkireport-3.3.1.20181201.pkg`
+Now move db.backup.sqlite out of the way for safe keeping.
 
-You can import this package into munki which will pick up the new version number.
+### MySQL
 
-## AutoPkg
+You can backup a MySQL database using different methods:
 
-There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [[AutoPkg for MunkiReport]].
-
-## Advanced Client Setup
-
-When MunkiReport is installed on the client, 3 directories are generated:
-
-1. `preflight.d` - this directory is used by MunkiReport to run scripts on preflight, it contains at least `submit.preflight`. Scripts that exit with a non-zero status will not abort the run.
-2. `preflight_abort.d` - this directory is empty and can be used for additional scripts that check if managedsoftwareupdate should run. Scripts that exit with a non-zero status will abort the run.
-3. `postflight.d` - this directory is empty and can be used for additional scripts that should run on postflight.
-
-All scripts have a timeout limit of 10 seconds, after that they're killed.
-
-## Uninstall MunkiReport
-
-To uninstall MunkiReport just remove the installed files:
+* via the command line using `mysqldump`
 
 ```sh
-sudo rm /usr/local/munki/munkilib/reportcommon.*
-sudo rm /usr/local/munki/munkilib/purl.*
-sudo rm /usr/local/munki/munkilib/phpserialize.* 
-sudo rm -r /usr/local/munki/preflight*
-sudo rm -r /usr/local/munki/postflight*
-sudo rm /usr/local/munki/report_broken_client
-sudo rm -f /usr/local/munki/smckit
-sudo rm -rf /usr/local/munki/munkireport*
-sudo rm /Library/Preferences/MunkiReport.plist
-sudo pkgutil --forget com.github.munkireport
+mysqldump -u root -p --databases munkireport > /tmp/munkireport_20181216.bak
 ```
+
+* with phpMyAdmin if you have that installed
+* with a fat client like [Sequel Pro](http://www.sequelpro.com)
+
+_If your database does get deleted, you can also just wait until your clients fill it up again_
+
+### Backup Your Settings
+
+Make a copy of `config.php`, `.env` and `composer.local.json` and store them in a safe place.
+
+```sh
+cp {config.php,.env,composer.local.json} /tmp
+```
+
+## Upgrade
+
+### Use git
+
+The easiest and safest way to upgrade is using `git`. When you use git, the SQLite database does not get overwritten and your `config.php`, `.env` and `composer.local.json` files stay intact. With git it is easy to revert the update if things don't work out so well. The following assumes that you set up munkireport with [git](Server-Setup#option-1---git-clone)
+
+To checkout the latest master:
+
+```sh
+git checkout master
+git pull
+```
+
+#### Composer Update
+
+Starting with version 3, after an upgrade, the dependencies must be updated by running the following command:
+
+```sh
+composer update --no-dev
+```
+
+### Download Zip Archive
+
+If you can't use git, then you can copy the new files to the proper location. If you're running MunkiReport from a subdirectory called 'munkireport', you can rename that directory to 'munkireport.old'. Then you put the new version up under 'munkireport' and copy your database and settings files to 'munkireport'. See also [Download Zip Archive](Server-Setup#option-2---download-zip-archive)
+
+```sh
+touch /path/to/munkireport/storage/framework/down
+```
+
+## Run migrations
+
+The admin must manually trigger a database migration. That can be done two ways:
+
+* Run the migration script from the munkireport-php folder on the server via CLI
+
+```sh
+php database/migrate.php
+```
+
+* In the web console access the `Admin->Database` menu and click the `Update` button.
+
+## [Maintenance Mode Up](#up)
+
+If you have put your site in maintenance mode, you must turn it off.
+
+```sh
+rm /path/to/munkireport/storage/framework/down
+```
+
+## Clear your cache and HTML5 local storage
+
+After a successful upgrade, you might find that pages don't load properly. This is common, and is usually related to your browser caching the GUI elements from the old version.
+
+To confirm this is the case, try loading your site from another web browser.  If that loads fine, clear your primary browser's cache and HTML5 local storage.
+
+For Safari:
+
+1. Hold Command and Option, then press C.
+2. Enter the following code into the window that pops up: `localStorage.clear()`
+3. Press Enter to submit.
+4. In the Safari menu, select Clear History.
+
+Another option is to hold ⇧ (Shift) and click reload.
+
+## Create Client Installer Package
+
+Once you update the server, the clients will need a new update package as well. Make sure to enable any new modules that you want to include before doing this step. Instructions are available on the [Client Setup](https://github.com/munkireport/munkireport-php/wiki/Client-setup) wiki page.
