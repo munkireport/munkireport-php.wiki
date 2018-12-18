@@ -22,7 +22,7 @@ row3:
 You can configure as many dashboards as you want! Just name the files `some_name.yml` and put them in the `local/dashboards` directory.
 
 
-## `DASHBOARD_SEARCH_PATHS`
+## Dashboard search paths
 
 If you need to, you can tell MunkiReport to use multiple locations to search for dashboard files:
 
