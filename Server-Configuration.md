@@ -35,48 +35,29 @@
         * [`composer.local.json` example:](#composerlocaljson-example)
         * [Module installation overview:](#module-installation-overview)
 
-## Configuration Settings (formerly set in `config.php`)
+## Configuration Settings
 
-Starting with MunkiReport v3.4.0 you have to configure the application using environment variables set in the web server or in a `.env` file in the root of the munkireport directory. There is an example configuration included at `.env.example`.
+Starting with MunkiReport v4.0.0 you have to configure the application using environment variables set in the web server or in a `.env` file in the root of the MunkiReport directory. There is an example configuration included at `.env.example`.
+
+--- 
+
+**Note: Some configurations need to be set using a `YAML` file. Most notable are user accounts, dashboard layouts and module configurations.
 
 ---
 
-**Note about upgrading from older versions:** `config.php` is not used anymore, you need to convert your settings to `.env`
+**Note: When upgrading from older versions:** `config.php` is not used anymore, you need to convert your settings to `.env`
 
 ---
 **Note about Docker:** Start the container with the proper env vars by using the `-e` flag.
 
 ---
 
-### How to Convert to `.env`
+### How to use `.env`
 
-MunkiReport is using [phpdotenv](https://github.com/vlucas/phpdotenv) to load environment variables. The MunkiReport configuration files load variables from `.env` if they are available, or falling back to a default value.
-
-```php
-'sitename' => env('SITENAME', 'MunkiReport') \\ Default value is 'MunkiReport'
-```
-
-where `SITENAME ` is the item that will be loaded from the `.env` file:
+You can set the variables in `.env` by adding them line by line:
 
 ```sh
 SITENAME="My Awesome MunkiReport Site"
-```
-
-#### Using `.env` with Modules
-
-Because the items in the `.env` file are global variables, developers can specify any variable in their module
-and recall the same way that the `config_default.php` file does. It is recommended when creating modules that require sensitive credentials to utilize this method.
-
-Example in `module_model.php`:
-
-```sh
-$micromdm_api_key = env('MICROMDMAPI_KEY');
-```
-
-Example in `.env`:
-
-```sh
-MICROMDM_API_KEY='super secret passcode'
 ```
 
 ## Variables
@@ -160,21 +141,6 @@ Currently five authentication methods are supported.
 * "LDAP": LDAP Authentication
 * "AD": Active Directory Authentication
 
-#### Installing adldap (required for AD and LDAP)
-
-`adldap` is an optional composer package that must be installed. Add it to `composer.local.json` or create a `composer.local.json` with the following command:
-
-```sh
-COMPOSER=composer.local.json composer require adldap2/adldap2:^8.0
-```
-
-#### Installing onelogin/php-saml (required for SAML)
-
-`php-saml` is an optional composer package that must be installed. Add it to `composer.local.json` or create a `composer.local.json` with the following command:
-
-```sh
-COMPOSER=composer.local.json composer require onelogin/php-saml:^2.14
-```
 
 ##### Notes about versions
 
