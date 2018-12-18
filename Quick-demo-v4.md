@@ -13,7 +13,7 @@ Click on the 'munkireport-4.x.x.zip' Download to get the latest version. Unpack 
 Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal window, we need to step inside the downloaded munkireport folder. Type
 
 ```sh
-cd ~/Downloads/munkireport-3/
+cd ~/Downloads/munkireport-php-v4/
 ```
 
 ## Create the config file
