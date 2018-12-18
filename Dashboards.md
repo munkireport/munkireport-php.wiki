@@ -1,7 +1,6 @@
-Munkireport [v3.4.0 and up] comes with a default dashboard that can be overridden with a custom layout using a yaml file.
+Munkireport [v4.0.0 and up] comes with a default dashboard that can be overridden with a custom layout using a `YAML` file. You can also add more dashboards with different layouts, names and keyboard shortcuts (hotkey).
 
-To change the dashboard, simply add a file called `default.yml` to the `dashboards` directory in the root of the project. The YAML file should consist of dictionaries containing lists of widgets.
-The names of the dictionary items are arbitrary but have to be unique (we're using row[n]).
+To change the default dashboard, simply add a file called `default.yml` to the `local/dashboards` directory. You can use the following `YAML` template as starting point:
 
 ```yaml
 display_name: My Awesome Dashboard
@@ -18,18 +17,18 @@ row3:
     - disk_report
     - uptime
 ```
+## More Dashboards
 
-## External dashboards
+You can configure as many dashboards as you want! Just name the files `some_name.yml` and put them in the `local/dashboards` directory.
 
-If you want to store your dashboards outside the project, you can set the `DASHBOARD_SEARCH_PATHS` environment variable to point to one or more directories containing the dashboard YAML files:
+
+## `DASHBOARD_SEARCH_PATHS`
+
+If you need to, you can tell MunkiReport to use multiple locations to search for dashboard files:
 
 ```
 DASHBOARD_SEARCH_PATHS=/path/to/dashboard/directory1, /path/to/dashboard/directory2
 ```
-
-## More Dashboards
-
-You can configure as many dashboards as you want!
 
 ## Alternative Dashboard template [UNTESTED]
 
