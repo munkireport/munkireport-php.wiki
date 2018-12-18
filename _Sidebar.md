@@ -27,6 +27,11 @@
 * [[Business Units]]
 * [[Machine Groups]]
 
+### Upgrade
+
+* [[General Upgrade Procedures]]
+* [[How to Upgrade Versions]]
+
 ### Modules
 
 * [[Modules]]
@@ -35,11 +40,6 @@
 * [[How to Create a Module (advanced)]]
 * [[How to Create a Widget]]
 * [[How to Create a Migration]]
-
-### Upgrade
-
-* [[General Upgrade Procedures]]
-* [[How to Upgrade Versions]]
 
 ### Securing MunkiReport
 
