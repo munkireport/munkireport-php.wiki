@@ -16,6 +16,17 @@
     * [Migrate the database](#migrate-the-database)
     * [Custom CSS and Javascript Overrides](#custom-css-and-javascript-overrides)
 
+## Version 3.x -> 4.x
+
+This release changes the entire configuration system to `.env`. This means that `config.php` and `config_default.php` are no longer in use. To aid in moving the old configuration to the new one, a migration script is available. To run the migration script use the terminal:
+
+```bash
+cd /path/to/munkireport
+./build/config_to_env
+```
+
+There is a new directory called `local` that is used for user accounts, dashboards, certificates and module specific yaml files. The migration script will use those directories to store some of the converted items (users, certs, dashboard layouts).
+
 ## Version 3.2.x -> 3.3
 
 MunkiReport version 3.3 brings some major changes to module configuration.
