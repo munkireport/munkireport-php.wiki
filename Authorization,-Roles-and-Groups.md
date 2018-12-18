@@ -49,12 +49,12 @@ ROLES_ADMIN="your_username, @admin_group"
 
 This will give all users in the group 'admin_group' the role of admin. Groups can be local groups, LDAP groups or AD groups, make sure you prefix the groupname with @.
 
-## Local groups - THIS NEEDS UPDATING
+## Local admin group
 
-To make a local group, add the following to config.php:
+To make a local admin group, add the following to `.env`:
 
 ```php
-$conf['groups']['admin_group'] = array('your_username');
+GROUPS_ADMIN_USERS=your_username, another username
 ```
 
 To reference this group in the roles array, prefix the name with @. You can also use this group in Business Units. At the moment, it is not possible to nest groups
