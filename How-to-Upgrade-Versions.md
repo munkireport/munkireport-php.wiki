@@ -1,21 +1,3 @@
-# How to Upgrade Versions
-
-* [How to Upgrade Versions](#how-to-upgrade-versions)
-  * [Version 3.2.x -> 3.3](#version-32x---33)
-    * [Module Directory Location](#module-directory-location)
-    * [Local Composer Settings](#local-composer-settings)
-      * [`composer.local.json` example:](#composerlocaljson-example)
-      * [Module installation overview:](#module-installation-overview)
-  * [Version 2.x -> 3.x](#version-2x---3x)
-    * [Apache on macOS](#apache-on-macos)
-      * [In-Place Upgrade](#in-place-upgrade)
-    * [Install dependencies](#install-dependencies)
-    * [Database configuration](#database-configuration)
-      * [SQLite](#sqlite)
-      * [MySQL](#mysql)
-    * [Migrate the database](#migrate-the-database)
-    * [Custom CSS and Javascript Overrides](#custom-css-and-javascript-overrides)
-
 ## Version 3.x -> 4.x
 
 This release changes the entire configuration system to `.env`. This means that `config.php` and `config_default.php` are no longer in use. To aid in moving the old configuration to the new one, a migration script is available. To run the migration script use the terminal:
@@ -26,6 +8,11 @@ cd /path/to/munkireport
 ```
 
 There is a new directory called `local` that is used for user accounts, dashboards, certificates and module specific yaml files. The migration script will use those directories to store some of the converted items (users, certs, dashboard layouts).
+You can override the `local` directory location by setting 
+```sh
+LOCAL_DIRECTORY_PATH="/path/to/local/directory/"
+```
+in your `.env` file. This allows you to keep your local configs separate from the MunkiReport files and optionally store them in your own versioning system.
 
 ## Version 3.2.x -> 3.3
 
