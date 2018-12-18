@@ -29,7 +29,7 @@ DASHBOARD_SEARCH_PATHS=/path/to/dashboard/directory1, /path/to/dashboard/directo
 
 ## More Dashboards
 
-In the future you will be able to configure multiple dashboards.
+You can configure as many dashboards as you want!
 
 ## Alternative Dashboard template [UNTESTED]
 
