@@ -65,14 +65,22 @@ $(document).on('appReady', function(e, lang) {
 </script>
 ```
 
-Now, we just need to add the clock to the dashboard. Again in `config.php` paste the following:
+Now, we just need to add the clock to the dashboard. Create a file called `default.yml` and place it in `local/dashboards`. Then add the following content:
 
-```php
-	$conf['dashboard_layout'] = array(
-		array('client', 'messages'),
-		array('new_clients', 'pending_apple', 'pending_munki'),
-		array('munki', 'disk_report', 'clock')
-	);
+```yaml
+display_name: My Awesome Dashboard
+hotkey: d
+row1:
+    client:
+    messages:
+row2:
+    new_clients:
+    pending_apple:
+    pending_munki:
+row3:
+    munki:
+    disk_report:
+    clock:
 ```
 
 And we should see a nice clock in the bottom right corner.
