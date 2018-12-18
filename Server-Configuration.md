@@ -1,40 +1,3 @@
-# Server Configuration
-
-* [Server Configuration](#server-configuration)
-    * [Configuration Settings (formerly set in `config.php`)](#configuration-settings-formerly-set-in-configphp)
-        * [How to Convert to `.env`](#how-to-convert-to-env)
-            * [Using `.env` with Modules](#using-env-with-modules)
-    * [Variables](#variables)
-        * [Database](#database)
-        * [Index page](#index-page)
-        * [Uri protocol](#uri-protocol)
-        * [HTTP host](#http-host)
-        * [Subdirectory](#subdirectory)
-        * [Sitename](#sitename)
-        * [Hide Non-active Modules](#hide-non-active-modules)
-        * [Authentication](#authentication)
-            * [Installing adldap (required for AD and LDAP)](#installing-adldap-required-for-ad-and-ldap)
-            * [Installing onelogin/php-saml (required for SAML)](#installing-oneloginphp-saml-required-for-saml)
-                * [Notes about versions](#notes-about-versions)
-            * [Enabling authentication methods](#enabling-authentication-methods)
-        * [Configuring Authentication Methods](#configuring-authentication-methods)
-            * [(default) Local Authentication accounts](#default-local-authentication-accounts)
-            * [1. Don't require any authentication](#1-dont-require-any-authentication)
-            * [2. SAML](#2-saml)
-            * [3. LDAP](#3-ldap)
-            * [4. Active Directory](#4-active-directory)
-        * [reCaptcha](#recaptcha)
-        * [Role Based Authorization](#role-based-authorization)
-        * [Roles](#roles)
-        * [Local groups](#local-groups)
-        * [Business Units](#business-units)
-        * [Force secure connection when authenticating](#force-secure-connection-when-authenticating)
-        * [VNC and SSH links, optional links in the client detail view](#vnc-and-ssh-links-optional-links-in-the-client-detail-view)
-        * [Curl](#curl)
-    * [Composer Settings](#composer-settings)
-        * [`composer.local.json` example:](#composerlocaljson-example)
-        * [Module installation overview:](#module-installation-overview)
-
 ## Configuration Settings
 
 Starting with MunkiReport v4.0.0 you have to configure the application using environment variables set in the web server or in a `.env` file in the root of the MunkiReport directory. There is an example configuration included at `.env.example`.
@@ -140,15 +103,6 @@ Currently five authentication methods are supported.
 * "SAML": SAML Authentication
 * "LDAP": LDAP Authentication
 * "AD": Active Directory Authentication
-
-
-##### Notes about versions
-
-Some have reported issues with adldap v8.x and have moved to v9.x, but this move does require editing the option names in `config/auth_ad.php`
-
-* domain_controllers -> hosts
-* admin_username -> username
-* admin_password -> password
 
 #### Enabling authentication methods
 
@@ -266,6 +220,14 @@ Request API keys from https://www.google.com/recaptcha
 RECAPTCHA_LOGIN_PUBLIC_KEY=""
 RECAPTCHA_LOGIN_PRIVATE_KEY=""
 ```
+
+### Local directory
+
+You can override the `local` directory location by setting 
+```sh
+LOCAL_DIRECTORY_PATH="/path/to/local/directory/"
+```
+in your `.env` file. This allows you to keep your local configs separate from the MunkiReport files and optionally store them in your own versioning system.
 
 ### Role Based Authorization
 
