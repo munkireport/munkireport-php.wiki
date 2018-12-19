@@ -4,7 +4,7 @@ Starting with MunkiReport v4.0.0 you have to configure the application using env
 
 --- 
 
-**Note: Some configurations need to be set using a `YAML` file. Most notable are user accounts, dashboard layouts and module configurations.
+**Note: Some configurations need to be set using a** `YAML` **file**. Most notable are user accounts, dashboard layouts and module configurations.
 
 ---
 
