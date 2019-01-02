@@ -85,7 +85,7 @@ Most notable changes are:
 
 * Minimum PHP version is 7.0.27
 * Document root is now in a directory called `/public`. The best practice is to serve your munkireport instance from this directory or make a symlink to this directory.
-* If you install MunkiReport via the command line, you need to install all dependencies first via `composer`
+* If you install MunkiReport via git pull, you need to install all dependencies first via `composer`
 * There is a new database configuration format `$conf['connection']`. See config_default.php on how to use it.
 * Database migrations (also the initial ones) are not running automatically. You need to run migrations via the command line tool `php database/migrate.php`
 
