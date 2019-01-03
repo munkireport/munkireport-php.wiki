@@ -128,7 +128,7 @@ echo 'AUTH_METHODS="NOAUTH"' > .env
 
 ### Install and Run Composer
 
-It using the git clone method for installation, for MunkiReport to install the needed dependencies, composer must be installed. To install, follow the [composer installation instructions](https://getcomposer.org/download/). Once installed, run:
+If you are using the git clone method for installation, for MunkiReport to install the needed dependencies, composer must be installed. To install, follow the [composer installation instructions](https://getcomposer.org/download/). Once installed, run:
 
 ```sh
 composer install --no-dev --no-suggest --optimize-autoloader
