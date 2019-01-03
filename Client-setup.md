@@ -74,7 +74,7 @@ You can import this package into munki which will pick up the new version number
 
 ## AutoPkg
 
-There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [[AutoPkg for MunkiReport]].
+There is also an AutoPkg recipe for creating munkireport packages, you can read more on how to setup those on [AutoPkg for MunkiReport](AutoPkg).
 
 ## Advanced Client Setup
 
