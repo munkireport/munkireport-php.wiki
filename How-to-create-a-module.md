@@ -1,3 +1,7 @@
+# NOTE: The way modules work has changed - this guide needs updating!
+
+
+
 For this howto, we're going to create a module that collects the ARD info fields as requested in [issue #3](https://github.com/munkireport/munkireport-php/issues/3). Make sure you have munkireport setup properly on the client you're developing on.
 
 ## The data
