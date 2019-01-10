@@ -35,11 +35,6 @@
 ### Modules
 
 * [[Modules]]
-* [[Models, Views, Controllers]]
-* [[How to Create a Module]]
-* [[How to Create a Module (advanced)]]
-* [[How to Create a Widget]]
-* [[How to Create a Migration]]
 
 ### Securing MunkiReport
 
@@ -55,17 +50,22 @@
 * [[Customize the interface]]
 * [[Hacking]]
 
-### Development
-
-* [[Localizing]]
-* [[API]]
-
 ### Misc
 
 * [[Common Issues]]
 * [[Hotkeys]]
 * [[Performance]]
 * [[Troubleshooting]]
+
+### Developers
+
+* [[Localizing]]
+* [[API]]
+* [[Models, Views, Controllers]]
+* [[How to Create a Module]]
+* [[How to Create a Module (advanced)]]
+* [[How to Create a Widget]]
+* [[How to Create a Migration]]
 
 ### Legacy (v2.x)
 
