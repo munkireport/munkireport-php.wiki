@@ -39,7 +39,7 @@ In the future you will be able to do this with a command line tool.
 
 ## Back Up Database and Settings
 
-Although we try to make upgrading as smooth as possible, there may be cases where the upgrade (or the one who makes the upgrade) does bad things to your database. Use a backup strategy that fits the database back end you are using.
+Although we try to make upgrading as smooth as possible, there may be cases where the upgrade does bad things to your database. Use a backup strategy that fits the database back end you are using.
 
 ### SQLite
 
