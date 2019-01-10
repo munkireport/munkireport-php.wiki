@@ -2,7 +2,7 @@ There are three main ways to install MunkiReport: Download the release, using gi
 
 # Download the Release
 
-The most common and recommended way to install MunkiReport is to download the zip file from the [releases page](https://github.com/munkireport/munkireport-php/releases). This method includes all dependencies and is the most straight forward way of installing MunkiReport. There is no requirement to learn Composer and the releases are tagged from the master branch.
+The most common and recommended way to install MunkiReport is to download the zip file from the [releases page](https://github.com/munkireport/munkireport-php/releases). This method includes all dependencies and is the most straight forward way of installing MunkiReport.
 
 In order to update, follow the instructions on the [[General Upgrade Procedures]] page.
 
