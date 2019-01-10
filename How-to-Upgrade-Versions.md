@@ -70,7 +70,7 @@ composer dumpautoload --no-dev
 
 A module creator can now create modules in a dedicated repo. To make them available with composer a packagist account must be created and linked to their GitHub account. Once linked, creating releases in the module will automatically create a package that can be installed in `composer.local.json`.
 
-Example: https://packagist.org/packages/joncrain/mr-manifests
+Example: https://packagist.org/packages/joncrain/manifests
 
 ```sh
 COMPOSER=composer.local.json composer require joncrain/mr-manifests:^1.0
