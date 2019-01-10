@@ -73,7 +73,7 @@ A module creator can now create modules in a dedicated repo. To make them availa
 Example: https://packagist.org/packages/joncrain/manifests
 
 ```sh
-COMPOSER=composer.local.json composer require joncrain/mr-manifests:^1.0
+COMPOSER=composer.local.json composer require joncrain/manifests:^1.0
 composer dumpautoload --no-dev
 ```
 
