@@ -1,23 +1,8 @@
-# Server Setup
-
-* [Server Setup](#server-setup)
-    * [Requirements](#requirements)
-    * [Installing MunkiReport](#installing-munkireport)
-        * [Option 1 - Download Zip Archive](#option-1---download-zip-archive)
-        * [Option 2 - git clone](#option-2---git-clone)
-            * [Install and Run Composer](#install-and-run-composer)
-    * [Run migrations](#run-migrations)
-    * [Document root](#document-root)
-        * [Method 1: set the right document root folder](#method-1-set-the-right-document-root-folder)
-        * [Method 2: create a symbolic link](#method-2-create-a-symbolic-link)
-        * [Method 3: copy the public folder](#method-3-copy-the-public-folder)
-    * [Running MunkiReport from a Subdirectory](#running-munkireport-from-a-subdirectory)
-
 MunkiReport is a PHP web application, it needs a server that can execute PHP scripts. Setting up a PHP capable webserver is beyond these instructions.
 
 ## Requirements
 
-* Starting with MunkiReport version 3, PHP > version 7.0.27 is required.
+* Use a [supported version of PHP](http://php.net/supported-versions.php)
 * If using MySQL, version 5.7 or higher is recommended.
 * (if installing via git) - [Composer](https://getcomposer.org/download/)
 
