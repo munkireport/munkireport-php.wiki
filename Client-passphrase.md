@@ -3,10 +3,10 @@ If you set a passphrase on the server, make sure you set the passphrase on the c
 
 ### Example
 
-On the server, add the following string to `config.php`:
+On the server, add the following string to `.env`:
 
-```php
-$conf['client_passphrases'] = array('mysecretpassphrase');
+```bash
+CLIENT_PASSPHRASES="mysecretpassphrase, myotherpassphrase"
 ```
 
 On each client you need to add the passphrase to `MunkiReport.plist`:

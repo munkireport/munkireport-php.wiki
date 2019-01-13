@@ -8,16 +8,16 @@ Business Units are a way to use one munkireport instance for more than one busin
 
 ## Configure Business Units
 
-If you want to enable Business Units, add the following line to config.php:
+If you want to enable Business Units, add the following line to `.env`:
 
 ```php
-$conf['enable_business_units'] = TRUE;
+ENABLE_BUSINESS_UNITS=TRUE
 ```
 
-You also have to override the 'All users are admins' setting from config_default.php by adding the following to config.php:
+You also have to override the 'All users are admins' setting from config_default.php by adding the following to `.env`:
 
 ```php
-$conf['roles']['admin'] = array('your_admin_username');
+ROLES_ADMIN="your_admin_username"
 ```
 
 This will allow you to edit Business Units with your admin account.

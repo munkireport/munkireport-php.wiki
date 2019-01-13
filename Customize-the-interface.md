@@ -1,10 +1,8 @@
-Sometimes you want to change some things about Munkireport so that it better represents your environment. But you don't want to apply that change every time there is an upgrade. For this you can add some customisation settings to `config.php`:
+Sometimes you want to change some things about Munkireport so that it better represents your environment. But you don't want to apply that change every time there is an upgrade. For this you can add some customisation settings to `.env`:
 
-* `$conf['dashboard_layout']` allows for a different layout of the dashboard; add or delete widgets that appear on the dashboard
-* `$conf['custom_css']` allows you to add a relative path to a custom css file to override the default css.
-* `$conf['hide_inactive_modules']` when true, modules that are not in conf['modules'] will not be shown in the 'Listings' menu.
-* `$conf['view_path']` allows you to change the directory that MR uses to search for the view files, you need to have all view files available in the new location. NOTE: If there's an upgrade that affects the view files, you need to take care of that yourself.
-* `$conf['custom_js']` allows you to add a relative path to a custom js file to override the default css.
+* `CUSTOM_CSS="https://url/to/custom.css"` allows you to add an url that points to a custom css file to override the default css.
+* `HIDE_INACTIVE_MODULES=TRUE` when true, modules that are not in conf['modules'] will not be shown in the 'Listings' menu.
+* `CUSTOM_JS="https://url/to/custom.js"` allows you to add an url that points to a custom js file to override the default css.
 
 Sample custom.js file:
 
@@ -38,9 +36,6 @@ Sample custom.js file:
 		.prepend('<a data-toggle="tab" class="btn btn-default" href="#summary">Summary</a>');
 
 	})
-
-There's also a (deprecated) way to use a different dashboard: add `app/views/dashboard/custom_dashboard.php` to your Munkireport installation and it will show `custom_dashboard.php` instead of the default dashboard.
-
 
 ### Extend Munkireport
 

@@ -75,5 +75,5 @@ There are two authorizations enabled:
 * delete_machine - be able to delete a machine from the database
 
 By default, users with the **admin** role have the 'global' and the 'delete_machine' authorization. users with the **manager** role only have the 'delete_machine' authorization.
-You can override the authorizations in config.php, but don't do that unless you know what you are doing!
+You can override the authorizations in `.env`, but don't do that unless you know what you are doing!
 Developers can use the $conf['authorization'] array to create new authorizations based on role.
