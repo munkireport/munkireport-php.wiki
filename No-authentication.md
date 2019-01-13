@@ -1,5 +1,5 @@
-If you want to deploy munkireport without authentication (because you run your own authentication method), add the following line to `config.php`:
+If you want to deploy munkireport without authentication (because you run your own authentication method), add the following line to `.env`:
 
-```php
-$conf['auth']['auth_noauth'] = [];
+```sh
+AUTH_METHODS="NOAUTH"
 ```

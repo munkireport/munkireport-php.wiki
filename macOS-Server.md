@@ -122,7 +122,6 @@ sudo ln -s /Users/Shared/munkireport-3/public /Library/Server/Web/Data/Sites/Def
 MunkiReport needs a configuration file that contains all your local configuration items. To create a basic config file and env file with no authentication, open your terminal app to the root of the downloaded MunkiReport and type:
 
 ```sh
-echo '<?php' > config.php
 echo 'AUTH_METHODS="NOAUTH"' > .env
 ```
 

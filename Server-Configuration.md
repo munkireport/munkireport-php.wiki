@@ -72,10 +72,10 @@ WEBHOST="https://munkireport"
 
 Relative to the web root, with trailing slash. If you're running munkireport from a subdirectory of a website, enter subdir path here. E.g. if munkireport is accessible here: `http://mysite/munkireport/` you should set subdirectory to `'/munkireport/'`
 
-If you're using `.htaccess` to rewrite urls, you should change that too. The code below is for automagically determining your subdirectory, if it fails, just add `$conf['subdirectory'] = '/your_sub_dir/'` in `config.php`
+If you're using `.htaccess` to rewrite urls, you should change that too. The code tries to automagically determine your subdirectory, if it fails, just add the following to `.env`
 
 ```sh
-WEBHOST="https://munkireport"
+SUBDIRECTORY="/your_sub_dir/"
 ```
 
 ### Sitename
