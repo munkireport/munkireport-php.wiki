@@ -66,7 +66,7 @@ There are a few modules that are always installed regardless of the `MODULES` se
 | installhistory | [Installhistory Module](/munkireport/installhistory) | Apple and 3rd party install history |
 | inventory | [Inventory Module](/munkireport/inventory) | |
 | localadmin | [Localadmin Module](/munkireport/localadmin) | Lists local admins configured on the client |
-| location | [Location Module](/munkireport/location) | Requires external [pinpoint](https://github.com/clburlison/pinpoint/) project |
+| location | [Location Module](/munkireport/location) | Requires external [pinpoint](https://github.com/jelockwood/pinpoint) project |
 | managedinstalls | [ManagedInstalls Module](/munkireport/managedinstalls) | munki managed installs info |
 | mbbr_status | [Malwarebytes Module](/munkireport/mbbr_status/) | Provides activation information for clients using Malwarebytes Breach Remediation's CLI tool, MBBR. |
 | munki_facts | [Munki Facts Module](/munkireport/munki_facts) | Provides the results of munki conditions, allowing admins to easily generate their own reportable datapoints without creating custom MunkiReport modules. |
