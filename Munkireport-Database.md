@@ -38,7 +38,7 @@ If you can download the file, your data is publicly available which is a Bad Thi
 
 MySQL version 5.7.7 or higher MariaDB 10.2.2 or higher is required for MunkiReport 2.7 and above. Installation instructions are available for [MySQL](https://dev.mysql.com/doc/refman/8.0/en/installing.html) and [MariaDB](https://mariadb.com/kb/en/library/getting-installing-and-upgrading-mariadb/). The database may be hosted on another server or locally installed.
 
-To use MySQL, in MunkiReport v3.x and above, edit the `.env` file and add the following configuration options for your database server. 
+To use MySQL, in MunkiReport v3.3 and above, edit the `.env` file and add the following configuration options for your database server. (_configuration examples for < v3.3 can be found in the `config_default.php` file_)
 
 ### Configuration
 
