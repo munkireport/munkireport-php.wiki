@@ -1,11 +1,5 @@
-## Where's the data?
-
-Data is stored in a database. Munkireport is database agnostic, which means that you could store the data in a variety of database engines (MySQL or Sqlite). The database consists of tables, each with their own set of data.
-All tables in Munkireport are created using a model. Models live either in /app/models or are available as /module/module_name/module_name_model.php If you inspect the model file, you can figure out what the name of the table is, and which columns are available.
-
-## Combining tables
-
-Sometimes you need information that is stored in different tables. You can use JOIN to concatenate information from different tables.
+MunkiReport is database agnostic, which means that you could store the data in a variety of database engines (MySQL or Sqlite are currently supported). The database consists of tables, each with their own set of data.
+All tables in MunkiReport are created using a model. Models live either in /app/models or are available as /module/module_name/module_name_model.php If you inspect the model file, you can figure out what the name of the table is, and which columns are available.
 
 ## SQLite
 
@@ -42,6 +36,27 @@ If you can download the file, your data is publicly available which is a Bad Thi
 
 ### Setup
 
+MySQL version 5.7.7 or higher MariaDB 10.2.2 or higher is required for MunkiReport 2.7 and above. Installation instructions are available for [MySQL](https://dev.mysql.com/doc/refman/8.0/en/installing.html) and [MariaDB](https://mariadb.com/kb/en/library/getting-installing-and-upgrading-mariadb/). The database may be hosted on another server or locally installed.
+
+To use MySQL, in MunkiReport v3.x and above, edit the `.env` file and add the following configuration options for your database server. 
+
 ### Configuration
 
+Available variables include the following:
+
+```bash
+CONNECTION_DRIVER="mysql"
+CONNECTION_HOST="127.0.0.1"
+CONNECTION_PORT=3306
+CONNECTION_DATABASE="munkireport"
+CONNECTION_USERNAME="root"
+CONNECTION_PASSWORD=""
+CONNECTION_CHARSET="utf8mb4"
+CONNECTION_COLLATION="utf8mb4_unicode_ci"
+CONNECTION_STRICT=TRUE
+CONNECTION_ENGINE="InnoDB"
+```
+
 ### Troubleshooting
+
+If you are having migration errors, it is possible that your database version is below the recommendation. You also may have character set issues with the database itself, with some older versions of MunkiReport/MySQL defaulting to `utf8` or some other version that is not fully compatible. 
