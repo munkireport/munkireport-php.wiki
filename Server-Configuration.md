@@ -300,39 +300,3 @@ An empty list installs only the basic reporting modules, Machine and Reportdata.
 ```sh
 MODULES='disk_report,munkireport,displays_info,network'
 ```
-
-## Composer Settings
-
-Starting with version 3, a composer file was created to manage the dependencies of the project. With 3.3, the modules are now a part of the dependencies which makes managing the composer file more important.
-
-`composer.json` should now be considered the default values of the project and any alterations should begin to be placed in `composer.local.json`. 
-
-### `composer.local.json` example:
-
-```json
-{
-    "require": {
-        "adldap2/adldap2": "^8.0"
-    }
-}
-```
-
-To create this file and load into project, simply run the following command:
-
-```sh
-COMPOSER=composer.local.json composer require adldap2/adldap2:^8.0
-composer dumpautoload --no-dev
-```
-
-### Module installation overview:
-
-A module creator can now create modules in a dedicated repo. To make them available with composer a packagist account must be created and linked to their GitHub account. Once linked, creating releases in the module will automatically create a package that can be installed in `composer.local.json`.
-
-Example: https://packagist.org/packages/joncrain/mr-manifests
-
-```sh
-COMPOSER=composer.local.json composer require joncrain/mr-manifests:^1.0
-composer dumpautoload --no-dev
-```
-
-To include packages in the [munkireport project](https://packagist.org/packages/munkireport/) submit a request to @bochoven.
