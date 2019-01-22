@@ -90,3 +90,16 @@ There are a few modules that are always installed regardless of the `MODULES` se
 | user_sessions | [User Sessions Module](/munkireport/user_sessions/) | Gathers logins, logout, shut downs, and reboots on the client computer. |
 | warranty | [Warranty Module](/munkireport/warranty) | |
 | wifi | [Wifi Module](/munkireport/wifi) | 
+
+### Module installation overview:
+
+A module creator can now create modules in a dedicated repo. To make them available with composer a packagist account must be created and linked to their GitHub account. Once linked, creating releases in the module will automatically create a package that can be installed in `composer.local.json`.
+
+Example: https://packagist.org/packages/joncrain/mr-manifests
+
+```sh
+COMPOSER=composer.local.json composer require joncrain/mr-manifests:^1.0
+composer dumpautoload --no-dev
+```
+
+To include packages in the [munkireport project](https://packagist.org/packages/munkireport/) submit a request to @bochoven.
