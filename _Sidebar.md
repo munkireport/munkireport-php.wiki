@@ -59,6 +59,7 @@
 
 ### Developers
 
+* [[Setting up a dev environment]]
 * [[Localizing]]
 * [[API]]
 * [[Models, Views, Controllers]]
