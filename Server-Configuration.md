@@ -228,6 +228,21 @@ LOCAL_DIRECTORY_PATH="/path/to/local/directory/"
 ```
 in your `.env` file. This allows you to keep your local configs separate from the MunkiReport files and optionally store them in your own versioning system.
 
+### Proxy support
+
+If you are behind a proxy, MunkiReport may be unable to
+retrieve warranty and model information from Apple.
+
+Note that there is only authenticated proxy support for
+basic authentication
+
+```sh
+PROXY_SERVER="proxy.yoursite.org" # Required
+PROXY_USERNAME="proxyuser" # Optional
+PROXY_PASSWORD="proxypassword" # Optional
+PROXY_PORT=8888 # Optional, defaults to 8080
+```
+
 ### Role Based Authorization
 
 Authorize actions by listing roles appropriate array. Don't change these unless you know what you're doing, these roles are also used by the Business Units.
