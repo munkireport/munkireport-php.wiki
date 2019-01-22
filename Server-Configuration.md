@@ -1,6 +1,4 @@
-## Configuration Settings
-
-Starting with MunkiReport v4.0.0 you have to configure the application using environment variables set in the web server or in a `.env` file in the root of the MunkiReport directory. There is an example configuration included at `.env.example`.
+Starting with MunkiReport v4.0.0 you have to configure the application using environment variables set in the web server or in a `.env` file in the root of the MunkiReport directory. Check `.env.example` for the syntax.
 
 --- 
 
@@ -11,11 +9,11 @@ Starting with MunkiReport v4.0.0 you have to configure the application using env
 **Note: When upgrading from older versions:** `config.php` is not used anymore, you need to convert your settings to `.env`
 
 ---
-**Note about Docker:** Start the container with the proper env vars by using the `-e` flag.
+**Note about Docker:** Start the container with the proper env vars by using the `-e` flag or use `--env-file`. Please note that when using `--env-file` that you should not use quotes around the values as they get passed to the container.
 
 ---
 
-### How to use `.env`
+### Get started `.env`
 
 You can set the variables in `.env` by adding them line by line:
 
@@ -62,7 +60,7 @@ URI_PROTOCOL="AUTO"
 
 ### HTTP host
 
-The hostname of the webserver, default automatically determined. No trailing slash.
+The hostname of the webserver, by default automatically determined but if that does not work you can set it. No trailing slash.
 
 ```sh
 WEBHOST="https://munkireport"
@@ -88,21 +86,22 @@ SITENAME="MunkiReport"
 
 ### Hide Non-active Modules
 
-When false, all modules will be shown in the interface.
+When false, all modules will be shown in the interface, this setting defaults to true
 
 ```sh
-HIDE_INACTIVE_MODULES=TRUE
+HIDE_INACTIVE_MODULES=FALSE
 ```
 
 ### Authentication
 
-Currently five authentication methods are supported.
+Currently six authentication methods are supported.
 
 * "LOCAL": Local Authentication (setup via .yml files in local/users)
 * "NOAUTH": No authentication
 * "SAML": SAML Authentication
 * "LDAP": LDAP Authentication
 * "AD": Active Directory Authentication
+* "NETWORK": IP based network Authentication
 
 #### Enabling authentication methods
 
