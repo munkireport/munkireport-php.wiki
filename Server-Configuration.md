@@ -100,7 +100,7 @@ Currently six authentication methods are supported.
 * "NOAUTH": No authentication
 * "SAML": SAML Authentication
 * "LDAP": LDAP Authentication
-* "AD": Active Directory Authentication
+* "AD": Active Directory Authentication also LDAP and FreeIPA
 * "NETWORK": IP based network Authentication
 
 #### Enabling authentication methods
@@ -209,6 +209,21 @@ AUTH_AD_ALLOWED_USERS="user1,user2"
 AUTH_AD_ALLOWED_GROUPS="group1,group2"
 AUTH_AD_RECURSIVE_GROUPSEARCH=FALSE
 ```
+
+#### FreeIPA
+
+AUTH_AD can be used to authenticate to a FreeIPA server. The configuration can be used to authenticate to the FreeIPA demo server as described here: https://www.freeipa.org/page/Demo
+
+```sh
+AUTH_AD_SCHEMA="FreeIPA"
+AUTH_AD_BASE_DN="dc=demo1,dc=freeipa,dc=org"
+AUTH_AD_ACCOUNT_PREFIX="uid="
+AUTH_AD_ACCOUNT_SUFFIX=",cn=users,cn=accounts,dc=demo1,dc=freeipa,dc=org"
+AUTH_AD_HOSTS="ipa.demo1.freeipa.org"
+AUTH_AD_ALLOWED_GROUPS="employees"
+```
+
+The user `employee` should be able to log in. The user `helpdesk` is unauthorised because it's not a member of the group `employees`
 
 ### reCaptcha
 
