@@ -202,7 +202,7 @@ Fill the needed and include the lines in your `.env`, e.g:
 ```sh
 AUTH_AD_ACCOUNT_SUFFIX="@mydomain.local"
 AUTH_AD_BASE_DN="dc=mydomain,dc=local"
-AUTH_AD_DOMAIN_CONTROLLERS="dc01.mydomain.local,dc02.mydomain.local"
+AUTH_AD_HOSTS="dc01.mydomain.local,dc02.mydomain.local"
 AUTH_AD_ADMIN_USERNAME=""
 AUTH_AD_ADMIN_PASSWORD=""
 AUTH_AD_ALLOWED_USERS="user1,user2"
