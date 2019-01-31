@@ -27,6 +27,8 @@ This will allow you to edit Business Units with your admin account.
 To add a user/group to a Business Unit, click on the edit button (next to Managers or Users) and type the username/groupname. Prefix groups with @ (so LDAP group od_munki_managers becomes @od_munki_managers).
 Click on to + button and save when ready.
 
+A user or group can only be granted access to one Business Unit. Alternatively, they can be set up as an administrator and have access to all Business Units.
+
 ## Add Machinegroups
 
 Machinegroups that aren't in any Business Units appear below in a panel called "Unassigned Groups".
