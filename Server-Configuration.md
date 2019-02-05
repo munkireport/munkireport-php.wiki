@@ -159,71 +159,10 @@ AUTH_SAML_SECURITY_DIGEST_ALGORITHM
 AUTH_SAML_SECURITY_LOWERCASE_URLENCODING
 ```
 
-#### 4. LDAP
+#### 4. LDAP (Active Directory, FreeIPA, OpenLDAP)
 
-At least fill in these items in `.env`:
+For all configuration options, check [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
 
-```sh
-AUTH_LDAP_SERVER="ldap.server.local"
-# The search base for user objects (formerly usertree)
-AUTH_LDAP_USER_BASE="cn=users,dc=server,dc=local"
-# The search base for group objects
-AUTH_LDAP_GROUP_BASE="cn=groups,dc=server,dc=local"
-# LDAP Users and Groups that are allowed to access MunkiReport
-AUTH_LDAP_ALLOWED_USERS="user1,user2"
-AUTH_LDAP_ALLOWED_GROUPS="group1,group2"
-```
-
-Optional items:
-
-```sh
-AUTH_LDAP_PORT=389
-AUTH_LDAP_VERSION=3
-AUTH_LDAP_USE_STARTTLS=FALSE
-AUTH_LDAP_FOLLOW_REFERRALS=FALSE
-AUTH_LDAP_BIND_DN=""
-AUTH_LDAP_BIND_PASSWORD=""
-AUTH_LDAP_DEREF=0
-# Use Debugging
-AUTH_LDAP_DEBUG=FALSE
-# The LDAP filter to use for user objects
-AUTH_LDAP_USER_FILTER="(&(uid=%{user})(objectClass=posixAccount))"
-AUTH_LDAP_USER_SCOPE="sub"
-# The LDAP filter to use for group objects
-AUTH_LDAP_GROUP_FILTER="(&(objectClass=posixGroup)(memberUID=%{uid}))"
-AUTH_LDAP_GROUP_SCOPE="sub"
-AUTH_LDAP_GROUP_KEY="cn"
-```
-
-#### 5. Active Directory
-
-Fill the needed and include the lines in your `.env`, e.g:
-
-```sh
-AUTH_AD_ACCOUNT_SUFFIX="@mydomain.local"
-AUTH_AD_BASE_DN="dc=mydomain,dc=local"
-AUTH_AD_HOSTS="dc01.mydomain.local,dc02.mydomain.local"
-AUTH_AD_ADMIN_USERNAME=""
-AUTH_AD_ADMIN_PASSWORD=""
-AUTH_AD_ALLOWED_USERS="user1,user2"
-AUTH_AD_ALLOWED_GROUPS="group1,group2"
-AUTH_AD_RECURSIVE_GROUPSEARCH=FALSE
-```
-
-#### FreeIPA
-
-AUTH_AD can be used to authenticate to a FreeIPA server. The configuration can be used to authenticate to the FreeIPA demo server as described here: https://www.freeipa.org/page/Demo
-
-```sh
-AUTH_AD_SCHEMA="FreeIPA"
-AUTH_AD_BASE_DN="dc=demo1,dc=freeipa,dc=org"
-AUTH_AD_ACCOUNT_PREFIX="uid="
-AUTH_AD_ACCOUNT_SUFFIX=",cn=users,cn=accounts,dc=demo1,dc=freeipa,dc=org"
-AUTH_AD_HOSTS="ipa.demo1.freeipa.org"
-AUTH_AD_ALLOWED_GROUPS="employees"
-```
-
-The user `employee` should be able to log in. The user `helpdesk` is unauthorised because it's not a member of the group `employees`
 
 ### reCaptcha
 
