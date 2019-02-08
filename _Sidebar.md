@@ -17,16 +17,19 @@
   * [SQLite](MunkiReport-Database#SQLite)
   * [MySQL](MunkiReport-Database#MySQL)
 
-### Configuration
+### Server Configuration
 
 * [[Server Configuration]]
-  * [Authentication](Server-Configuration#Authentication)
-    * [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
-    * [[SAML Authentication]]
-* [[Client Configuration]]
+* [Authentication](Server-Configuration#Authentication)
+  * [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
+  * [[SAML Authentication]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
 * [[Machine Groups]]
+
+### Client Configuration
+
+* [[Client Configuration]]
 
 ### Upgrade
 
