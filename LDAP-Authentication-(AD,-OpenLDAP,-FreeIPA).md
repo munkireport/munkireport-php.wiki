@@ -137,8 +137,22 @@ The default is FALSE.
 ```
 AUTH_AD_RECURSIVE_GROUPSEARCH=TRUE
 ```
+# OpenLDAP Demo
 
-# FreeIPA
+The following configuration will use the test LDAP server from [forumsys](https://www.forumsys.com/tutorials/integration-how-to/ldap/online-ldap-test-server/)
+
+```sh
+AUTH_AD_SCHEMA="OpenLDAP"
+AUTH_AD_BASE_DN="dc=example,dc=com"
+AUTH_AD_ACCOUNT_PREFIX="uid="
+AUTH_AD_ACCOUNT_SUFFIX=",dc=example,dc=com"
+AUTH_AD_HOSTS="ldap.forumsys.com"
+AUTH_AD_ALLOWED_USERS="curie, tesla"
+```
+
+You can login with either `curie` or `tesla` with the password `password`
+
+# FreeIPA Demo
 
 AUTH_AD can be used to authenticate to a FreeIPA server. The configuration can be used to authenticate to the FreeIPA demo server as described here: https://www.freeipa.org/page/Demo
 
@@ -151,6 +165,6 @@ AUTH_AD_HOSTS="ipa.demo1.freeipa.org"
 AUTH_AD_ALLOWED_GROUPS="employees"
 ```
 
+You can login as `employee` or as `Helpdesk`, all passwords are `Secret123`
+
 The user `employee` should be able to log in. The user `helpdesk` is unauthorised because it's not a member of the group `employees`
-
-
