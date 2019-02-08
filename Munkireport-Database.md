@@ -57,6 +57,9 @@ CONNECTION_STRICT=TRUE
 CONNECTION_ENGINE="InnoDB"
 ```
 
+Once you have installed MySQL, you will need to add the database named 'munkireport' to MySQL otherwise it won't be able to run the migrations.  To do this open a MySQL Command Line and type:
+`create database munkireport;`
+
 ### Troubleshooting
 
 If you are having migration errors, it is possible that your database version is below the recommendation. You also may have character set issues with the database itself, with some older versions of MunkiReport/MySQL defaulting to `utf8` or some other version that is not fully compatible. 
