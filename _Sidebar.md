@@ -21,7 +21,8 @@
 
 * [[Server Configuration]]
   * [Authentication](Server-Configuration#Authentication)
-  * [[SAML Authentication]]
+    * [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
+    * [[SAML Authentication]]
 * [[Client Configuration]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
