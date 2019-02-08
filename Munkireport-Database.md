@@ -62,4 +62,4 @@ Once you have installed MySQL, you will need to add the database named 'munkirep
 
 ### Troubleshooting
 
-If you are having migration errors, it is possible that your database version is below the recommendation. You also may have character set issues with the database itself, with some older versions of MunkiReport/MySQL defaulting to `utf8` or some other version that is not fully compatible. 
+If you are having migration errors, it is possible that your database version is below the recommendation. You also may have character set issues with the database itself, with some older versions of MunkiReport/MySQL defaulting to `utf8` or some other version that is not fully compatible.  To resolve this, open the MySQL Installer and run through the wizard.  When it asks for the authentication method, make sure to select 'Use Legacy Authentication Method'.
