@@ -240,3 +240,11 @@ An empty list installs only the basic reporting modules, Machine and Reportdata.
 ```sh
 MODULES='disk_report,munkireport,displays_info,network'
 ```
+
+#### Custom Modules
+
+A module search path can be configured to facilitate custom modules. Example:
+
+```sh
+MODULE_SEARCH_PATHS=/full/path/to/custom-modules
+```
