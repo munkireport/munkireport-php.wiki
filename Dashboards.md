@@ -6,17 +6,28 @@ To change the default dashboard, simply add a file called `default.yml` to the `
 display_name: My Awesome Dashboard
 hotkey: q
 row1:
-    - client
-    - messages
+    client:
+    messages:
 row2:
-    - new_clients
-    - pending_apple
-    - pending_munki
+    new_clients:
+    pending_apple:
+    pending_munki:
 row3:
-    - munki
-    - disk_report
-    - uptime
+    munki:
+    disk_report:
+    uptime:
 ```
+
+You can use a widget multiple times on a row by explicitly stating the associated widget.
+This will be useful for (future) widgets that may accept additional data.
+
+```yaml
+row1:
+  uptime1: { widget: uptime }
+  uptime2: { widget: uptime }
+  uptime3: { widget: uptime }
+```
+
 ## More Dashboards
 
 You can configure as many dashboards as you want! Just name the files `some_name.yml` and put them in the `local/dashboards` directory.
