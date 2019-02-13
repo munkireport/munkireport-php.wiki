@@ -38,7 +38,7 @@ Suffix used in the authentication string.
 
 **Example**:
 ```
-AUTH_AD_ACCOUNT_SUFFIX="ou=users,dc=my,dc=org"
+AUTH_AD_ACCOUNT_SUFFIX=",ou=users,dc=my,dc=org"
 ```
 
 ### `AUTH_AD_USERNAME` (optional)
