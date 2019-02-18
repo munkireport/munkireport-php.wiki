@@ -248,3 +248,12 @@ A module search path can be configured to facilitate custom modules. Example:
 ```sh
 MODULE_SEARCH_PATHS=/full/path/to/custom-modules
 ```
+
+#### Help page URL
+
+Display a help button. Example:
+
+```sh
+SHOW_HELP=TRUE
+HELP_URL=https://your.help.url
+```
