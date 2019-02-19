@@ -62,7 +62,7 @@ Then you can create a package as described [here](https://github.com/munkireport
 
 ## Module Creation Overview
 
-A basic module template is included with MunkiReport in the build directory and can create a module by running:
+A script to create a basic module is included with MunkiReport in the `build` directory. A module can be created by running:
 
 ```bash
 ../build/addmodule.sh $module_name
