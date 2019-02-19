@@ -38,6 +38,7 @@
 
 ### Modules
 
+* [[Module Overview]]
 * [[Modules]]
 
 ### Securing MunkiReport
