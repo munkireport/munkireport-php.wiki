@@ -1,14 +1,14 @@
 ## Built in Modules
 
-There are a few modules that are built in and required. These modules do not need to be enabled in the `.env` file.
+There are a few modules that are built in. These modules do not need to be enabled in the `.env` file and are considered core to MunkiReport
 
 | Module name | Description                                    | Comment                                                        | Availability |
 |-------------|------------------------------------------------|----------------------------------------------------------------|--------------|
-| comment     | [Comment Module](/munkireport/comment)         | module to add comments to a machine in the GUI                 | > 2.x        |
-| machine     | [Machine Module](/munkireport/machine)         | collects basic facts about the machine that don't change often | > 2.x        |
-| munkireport | [Munkireport Module](/munkireport/munkireport) |                                                                | > 2.x        |
-| reportdata  | [Report Data Module](/munkireport/reportdata)  | collects basic facts about the machine that do change often    | > 2.x        |
-| tag         | [Tag Module](/munkireport/tag)                 | module to add tags to a machine in the GUI                     | > 2.x        |
+| comment     | [Comment Module](/munkireport/comment)         | module to add comments to a machine in the GUI                 |              |
+| machine     | [Machine Module](/munkireport/machine)         | collects basic facts about the machine that don't change often |              |
+| munkireport | [Munkireport Module](/munkireport/munkireport) |                                                                |              |
+| reportdata  | [Report Data Module](/munkireport/reportdata)  | collects basic facts about the machine that do change often    |              |
+| tag         | [Tag Module](/munkireport/tag)                 | module to add tags to a machine in the GUI                     |              |
 
 ## Available Modules
 
