@@ -223,8 +223,7 @@ SSH_LINK="ssh://adminuser@%s"
 Define path to the curl binary and add options this is used by the installer script. Override to use custom path and add or remove options, some environments may need to add "--insecure" if the servercertificate is not to be checked.
 
 ```sh
-CURL_CMD_FLAGS="--fail --silent --show-error"
-CURL_CMD="/usr/bin/curl"
+CURL_CMD="/usr/bin/curl, --fail, --silent, --show-error, --insecure"
 ```
 
 ### Modules
