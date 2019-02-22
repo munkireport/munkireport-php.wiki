@@ -76,7 +76,7 @@ There are a few modules that are built in. These modules do not need to be enabl
 
 ## Unofficial/Beta Modules
 
-Unofficial modules are modules written by the community that are in need of testing or are in process of being written/updated. Admins are encouraged to install in development environments to test.
+Unofficial modules are modules written by the community that are in need of testing or are in process of being written/updated. Admins are encouraged to install in development environments to test. For more information on installing custom modules, see [Adding Custom Modules](https://github.com/munkireport/munkireport-php/wiki/Module-Overview#adding-custom-modules).
 
 | Module name | Description                                                    | Comment                                                                        | Owner                                    |
 |-------------|----------------------------------------------------------------|--------------------------------------------------------------------------------|------------------------------------------|
@@ -86,3 +86,4 @@ Unofficial modules are modules written by the community that are in need of test
 | memory      | [Memory Module](https://github.com/tuxudo/memory)              | Provides information about installed memory.                                   | [tuxudo](https://github.com/tuxudo/)     |
 | ms_office   | [Microsoft Office Module](https://github.com/tuxudo/ms_office) | Gets data about MS Office applications, licensing, and updates on the clients. | [tuxudo](https://github.com/tuxudo/)     |
 | teamviewer  | [TeamViewer Module](https://github.com/tuxudo/teamviewer)      | Requires TeamViewer 10 or higher to be installed and configured on the client. | [tuxudo](https://github.com/tuxudo/)     |
+
