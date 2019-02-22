@@ -73,3 +73,10 @@ There are a few modules that are built in. These modules do not need to be enabl
 | user_sessions         | [User Sessions Module](/munkireport/user_sessions/)                 | Gathers logins, logout, shut downs, and reboots on the client computer.                                                                                          |              |
 | warranty              | [Warranty Module](/munkireport/warranty)                            |                                                                                                                                                                  |              |
 | wifi                  | [Wifi Module](/munkireport/wifi)                                    |                                                                                                                                                                  |              |
+
+## Unsupported/Beta Modules
+
+| Module name | Description                                                    | Comment | Owner                                    |
+|-------------|----------------------------------------------------------------|---------|------------------------------------------|
+| manifests   | [Manifests Module](https://github.com/joncrain/manifests)      |         | [joncrain](https://github.com/joncrain/) |
+| ms_office   | [Microsoft Office Module](https://github.com/tuxudo/ms_office) |         | [tuxudo](https://github.com/tuxudo/)     |
