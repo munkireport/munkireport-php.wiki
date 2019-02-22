@@ -23,7 +23,19 @@ composer dumpautoload --optimize --no-dev
 
 Modules can be created or sourced from outside of the standard MunkiReport modules.
 
-Once a custom module is on the server, the directory for the folder containing the modules must be included in the `.env` file as `MODULE_SEARCH_PATHS`. Multiple custom modules can be included in this directory. For example, to include custom module 1 and 2 below, `MODULE_SEARCH_PATHS=/custom/modules` must be included in the `.env` file. _Remember that this needs to include the full path, not just the path from the MunkiReport root!_
+If a module is in Packagist, you can add the module with composer either by creating composer.local.json with the required modules and running composer, or by having composer automatically create and update composer.local.json by running `COMPOSER=composer.local.json composer require joncrain/manifests:^1.4` (substituting `joncrain/manifests:^1.4` with the module and version you'd like to add). With either method you should end up with a composer.local.json file that looks similar to the following:
+```json
+{
+    "require": {
+        "joncrain/manifests": "^1.4",
+        "other-repo/other-module": "^1.1"
+    }
+}
+```
+
+Once a custom module is on the server, the directory for the folder containing the modules must be included in the `.env` file as `MODULE_SEARCH_PATHS`. Multiple custom modules can be included in this directory. For example, to include custom module 1 and 2 below, `MODULE_SEARCH_PATHS=/custom/modules` must be included in the `.env` file. You will then need to add any custom modules to the `MODULES` array in your `.env` file.
+
+**Remember** that this needs to include the **full path,** not just the path from the MunkiReport root!
 
 ```bash
 custom
