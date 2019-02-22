@@ -23,7 +23,13 @@ composer dumpautoload --optimize --no-dev
 
 Modules can be created or sourced from outside of the standard MunkiReport modules.
 
-If a module is in Packagist, you can add the module with composer either by creating composer.local.json with the required modules and running composer, or by having composer automatically create and update composer.local.json by running `COMPOSER=composer.local.json composer require joncrain/manifests:^1.4` (substituting `joncrain/manifests:^1.4` with the module and version you'd like to add). With either method you should end up with a composer.local.json file that looks similar to the following:
+If a module is in Packagist, you can add the module with composer either by creating composer.local.json with the required modules and running composer, or by having composer automatically create and update composer.local.json by running:
+
+```bash
+COMPOSER=composer.local.json composer require joncrain/manifests:^1.4
+```
+
+(substituting `joncrain/manifests:^1.4` with the module and version you'd like to add). With either method you should end up with a composer.local.json file that looks similar to the following:
 ```json
 {
     "require": {
