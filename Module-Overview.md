@@ -34,7 +34,7 @@ COMPOSER=composer.local.json composer require joncrain/manifests:^1.4
 {
     "require": {
         "joncrain/manifests": "^1.4",
-        "other-repo/other-module": "^1.1"
+        "tuxudo/icloud": "^1.0"
     }
 }
 ```
