@@ -80,6 +80,7 @@ Unofficial modules are modules written by the community that are in need of test
 
 | Module                                                                       | Type        | Comment                                                                        | Availability                                                     |
 |------------------------------------------------------------------------------|-------------|--------------------------------------------------------------------------------|------------------------------------------------------------------|
+| [geekbench](https://github.com/ofirgalcon/geekbench)                         | New         | Pulls geekbench data about the machine.                                        | [Git](https://github.com/ofirgalcon/geekbench)                   |
 | [icloud](https://github.com/tuxudo/icloud/tree/10_14_support)                | New/Updated | Gets data about iCloud accounts that are on the clients.                       | [Packagist](https://packagist.org/packages/tuxudo/icloud)        |
 | [ios_devices](https://github.com/tuxudo/ios_devices)                         | New         | Gets data about iOS devices that have been connected to the client.            | [Packagist](https://packagist.org/packages/tuxudo/ios_devices)   |
 | [launchdaemon](https://github.com/tuxudo/launchdaemons)                      | New         |                                                                                | [Packagist](https://packagist.org/packages/tuxudo/launchdaemons) |
