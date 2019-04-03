@@ -1,4 +1,4 @@
-What's coming in 3.4
+What's coming in 4.0
 
  - [x] No more config.php - all configuration via environment variables
  - [x] New Local user method - YAML files in a directory
