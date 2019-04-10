@@ -98,9 +98,8 @@ Currently six authentication methods are supported.
 
 * "LOCAL": Local Authentication (setup via .yml files in local/users)
 * "NOAUTH": No authentication
-* "SAML": SAML Authentication
-* "LDAP": LDAP Authentication
-* "AD": Active Directory Authentication also LDAP and FreeIPA
+* "SAML": [[SAML-authentication]]
+* "AD": [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
 * "NETWORK": IP based network Authentication
 
 #### Enabling authentication methods
@@ -126,14 +125,6 @@ Paste the following line in your `.env`:
 ```sh
 AUTH_METHODS="NOAUTH"
 ```
-
-#### 3. SAML
-
-For all configuration options, check [[SAML-authentication]]
-
-#### 4. LDAP (Active Directory, FreeIPA, OpenLDAP)
-
-For all configuration options, check [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
 
 ### reCaptcha
 
