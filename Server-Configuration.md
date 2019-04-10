@@ -109,18 +109,7 @@ Authentication providers are checked by specifying the type in the `AUTH_METHODS
 ```sh
 AUTH_METHODS="SAML,LDAP,AD"
 ```
-
 _You must specify an option with `AUTH_METHODS` to enable it!_
-
-### Configuring Authentication Methods
-
-#### 1. LOCAL Local Authentication accounts
-
-Visit `/index.php?/auth/generate` and put the downloaded .yml-file into local/users/
-
-#### 2. Don't require any authentication
-
-Paste the following line in your `.env`:
 
 ```sh
 AUTH_METHODS="NOAUTH"
