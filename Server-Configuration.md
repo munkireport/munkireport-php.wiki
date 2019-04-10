@@ -100,7 +100,7 @@ Currently six authentication methods are supported.
 * "NOAUTH": [[No authentication]]
 * "SAML": [[SAML authentication]]
 * "AD": [[LDAP authentication (AD, OpenLDAP, FreeIPA)]]
-* "NETWORK": [[Network authentication|IP based network Authentication]]
+* "NETWORK": [[IP based network Authentication|Network authentication]]
 
 #### Enabling authentication methods
 
