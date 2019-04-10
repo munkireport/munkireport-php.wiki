@@ -111,10 +111,6 @@ AUTH_METHODS="SAML,LDAP,AD"
 ```
 _You must specify an option with `AUTH_METHODS` to enable it!_
 
-```sh
-AUTH_METHODS="NOAUTH"
-```
-
 ### reCaptcha
 
 Enable reCaptcha Support on the Authentication Form
