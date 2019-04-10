@@ -96,11 +96,11 @@ HIDE_INACTIVE_MODULES=FALSE
 
 Currently six authentication methods are supported.
 
-* "LOCAL": [[Local-Authentication]]
-* "NOAUTH": No authentication
-* "SAML": [[SAML-authentication]]
-* "AD": [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
-* "NETWORK": IP based network Authentication
+* "LOCAL": [[Local authentication]]
+* "NOAUTH": [[No authentication]]
+* "SAML": [[SAML authentication]]
+* "AD": [[LDAP authentication (AD, OpenLDAP, FreeIPA)]]
+* "NETWORK": [[Network authentication|IP based network Authentication]]
 
 #### Enabling authentication methods
 
