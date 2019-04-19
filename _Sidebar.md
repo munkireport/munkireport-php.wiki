@@ -38,6 +38,7 @@
 
 * [[General Upgrade Procedures]]
 * [[How to Upgrade Versions]]
+* [[Troubleshooting Upgrades]]
 
 ### Modules
 
