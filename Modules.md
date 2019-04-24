@@ -3,7 +3,7 @@
 There are a few modules that are built in. These modules do not need to be enabled in the `.env` file and are considered core to MunkiReport
 
 | Module name | Description                                    | Comment                                                        | Availability |
-| ----------- | ---------------------------------------------- | -------------------------------------------------------------- | ------------ |
+|-------------|------------------------------------------------|----------------------------------------------------------------|--------------|
 | comment     | [Comment Module](/munkireport/comment)         | module to add comments to a machine in the GUI                 |              |
 | machine     | [Machine Module](/munkireport/machine)         | collects basic facts about the machine that don't change often |              |
 | munkireport | [Munkireport Module](/munkireport/munkireport) |                                                                |              |
@@ -13,7 +13,7 @@ There are a few modules that are built in. These modules do not need to be enabl
 ## Available Modules
 
 | Module                                                      | Updated | Comment                                                                                                                                                          | Availability |
-| ----------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+|-------------------------------------------------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
 | [applications](/munkireport/applications)                   |         | Shows information about applications on the client.                                                                                                              | > 3.0.0      |
 | [appusage](/munkireport/appusage)                           |         | Requires [Munki 3](https://github.com/munki/munki/wiki/Munki-3-Information) or [crankd](https://github.com/nigelkersten/pymacadmin) to monitor application usage |              |
 | [ard](/munkireport/ard)                                     | 3/7/19  | Shows ARD text fields and info.                                                                                                                                  |              |
@@ -79,7 +79,7 @@ There are a few modules that are built in. These modules do not need to be enabl
 Unofficial modules are modules written by the community that are in need of testing or are in process of being written/updated. Admins are encouraged to install in development environments to test. For more information on installing custom modules, see [Adding Custom Modules](https://github.com/munkireport/munkireport-php/wiki/Module-Overview#adding-custom-modules).
 
 | Module                                                                        | Type        | Comment                                                                         | Availability                                                      |
-| ----------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+|-------------------------------------------------------------------------------|-------------|---------------------------------------------------------------------------------|-------------------------------------------------------------------|
 | [ard](https://github.com/tuxudo/ard/tree/rewrite)                             | Update      | Collects more information                                                       | [Git](https://github.com/tuxudo/ard/tree/rewrite)                 |
 | [filevault_status](https://github.com/tuxudo/filevault_status/tree/more-info) | Update      | No longer deprecated, collects additional information                           | [Git](https://github.com/tuxudo/filevault_status/tree/more-info)  |
 | [geekbench](https://github.com/ofirgalcon/geekbench)                          | New         | Pulls geekbench data about the machine.                                         | [Git](https://github.com/ofirgalcon/geekbench)                    |
@@ -95,6 +95,7 @@ Unofficial modules are modules written by the community that are in need of test
 | [power](https://github.com/munkireport/power/tree/python-based)               | Update      | Rewrote client script in Python                                                 | [Git](https://github.com/munkireport/power/tree/python-based)     |
 | [printer](https://github.com/tuxudo/printer/tree/rewrite)                     | Update      | Expanded data collection                                                        | [Git](https://github.com/tuxudo/printer/tree/rewrite)             |
 | [smart_stats](https://github.com/tuxudo/smart_stats/tree/python-based)        | Update      | Rewrote module in Python, much faster                                           | [Git](https://github.com/tuxudo/smart_stats/tree/python-based)    |
-| [system_version](https://github.com/tuxudo/system_version)                    | New         | Sends the SystemVersion.plist from /System/Library/CoreServices/ for processing | [Packagist](https://packagist.org/packages/tuxudo/teamviewer)     |
-| [teamviewer](https://github.com/tuxudo/teamviewer)                            | New         | Requires TeamViewer 10 or higher to be installed and configured on the client.  | [Packagist](https://packagist.org/packages/tuxudo/system_version) |
+| [system_version](https://github.com/tuxudo/system_version)                    | New         | Sends the SystemVersion.plist from /System/Library/CoreServices/ for processing | [Packagist](https://packagist.org/packages/tuxudo/system_version) |
+| [teamviewer](https://github.com/tuxudo/teamviewer)                            | New         | Requires TeamViewer 10 or higher to be installed and configured on the client.  | [Packagist](https://packagist.org/packages/tuxudo/teamviewer)     |
+| [thunderbolt](https://github.com/tuxudo/thunderbolt)                          | New         |                                                                                 | [Packagist](https://packagist.org/packages/tuxudo/thunderbolt)    |
 | [wifi](https://github.com/tuxudo/wifi/tree/rewrite)                           | Update      | Rewrote, collects more information                                              | [Git](https://github.com/tuxudo/wifi/tree/rewrite)                |
