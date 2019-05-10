@@ -4,7 +4,7 @@ First create a folder structure:
 
 ```sh
 cd /your/munkireport/directory
-mkdir -p custom/views/widgets
+mkdir -p local/views/widgets
 ```
 
 Second, edit`.env` and add the path to the folder (which can be a relative or absolute path)
