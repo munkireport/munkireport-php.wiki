@@ -1,4 +1,4 @@
-If you want to restrict access to your munkireport server, you can add passphrases to `$conf['client_passphrases']`. If you set these, MunkiReport will only accept client requests that send the correct passphrase.
+If you want to restrict access to your munkireport server, you can add passphrases to `CLIENT_PASSPHRASES`. If you set these, MunkiReport will only accept client requests that send the correct passphrase.
 If you set a passphrase on the server, make sure you set the passphrase on the clients as well.
 
 ### Example
