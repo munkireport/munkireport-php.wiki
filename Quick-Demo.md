@@ -23,6 +23,7 @@ MunkiReport uses a configuration file that contains all your settings. The filen
 ```sh
 echo 'AUTH_METHODS="NOAUTH"' > .env
 ```
+
 to create a basic config file with no authentication
 
 ## Initialize the database
@@ -59,6 +60,12 @@ Now run
 
 ```sh
 sudo managedsoftwareupdate
+```
+
+or
+
+```sh
+sudo /usr/local/munki/preflight && /usr/local/munki/postflight
 ```
 
 to populate your munkireport server with client data
