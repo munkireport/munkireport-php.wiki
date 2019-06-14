@@ -86,3 +86,24 @@ row3:
 And we should see a nice clock in the bottom right corner.
 
 ![Dashboard with Clock](https://github.com/munkireport/munkireport-php/wiki/assets/pics/clock.png)
+
+## Adding variable support to Widgets
+
+Dashboard yml supports adding variables for widgets to be able to use. The `spacer_widget` supports this and adds a good example.
+
+When you add the widget to your dashboard yml file, you can define the variable and configuration. You can then reference that variable in the php for the widget. It is recommended that you also set a default in the widget. This can be done using `isset()`.
+
+```yml
+spacer: { size:4 }
+```
+
+```php
+<div class="col-md-<?php
+if (isset($size)){
+    echo $size;
+    }
+else {
+    echo "2";
+    } php?>">
+</div>
+```
