@@ -43,7 +43,7 @@
 ### Modules
 
 * [[Module Overview]]
-* [Module List](Modules List)
+* [Module List](Modules)
 * [3rd Party/Beta Modules](Modules#unofficialbeta-modules)
 
 ### Securing MunkiReport
