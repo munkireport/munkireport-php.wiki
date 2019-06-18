@@ -2,19 +2,6 @@
 
 A reporting system for [munki](https://github.com/munki/munki/).
 
-* [Getting Started](#getting-started)
-    * [Features](#features)
-    * [Searching the wiki](#searching-the-wiki)
-    * [Details](#details)
-    * [Setup](#setup)
-    * [Requirements](#requirements)
-        * [Server side](#server-side)
-        * [Client side](#client-side)
-        * [Upgrading](#upgrading)
-    * [Customization](#customization)
-    * [Extend Munkireport](#extend-munkireport)
-    * [Screenshots](#screenshots)
-
 ## Features
 
 * Quick overview of your Mac fleet with a dashboard
