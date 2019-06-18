@@ -2,13 +2,13 @@
 
 There are a few modules that are built in. These modules do not need to be enabled in the `.env` file and are considered core to MunkiReport
 
-| Module name | Description                                    | Comment                                                        | Availability |
-|-------------|------------------------------------------------|----------------------------------------------------------------|--------------|
-| comment     | [Comment Module](/munkireport/comment)         | module to add comments to a machine in the GUI                 |              |
-| machine     | [Machine Module](/munkireport/machine)         | collects basic facts about the machine that don't change often |              |
-| munkireport | [Munkireport Module](/munkireport/munkireport) |                                                                |              |
-| reportdata  | [Report Data Module](/munkireport/reportdata)  | collects basic facts about the machine that do change often    |              |
-| tag         | [Tag Module](/munkireport/tag)                 | module to add tags to a machine in the GUI                     |              |
+| Module name | Description                                    | Comment                                                        |
+|-------------|------------------------------------------------|----------------------------------------------------------------|
+| comment     | [Comment Module](/munkireport/comment)         | module to add comments to a machine in the GUI                 |
+| machine     | [Machine Module](/munkireport/machine)         | collects basic facts about the machine that don't change often |
+| munkireport | [MunkiReport Module](/munkireport/munkireport) | Provides info about munki                                      |
+| reportdata  | [Report Data Module](/munkireport/reportdata)  | collects basic facts about the machine that do change often    |
+| tag         | [Tag Module](/munkireport/tag)                 | module to add tags to a machine in the GUI                     |
 
 ## Available Modules
 
@@ -89,7 +89,7 @@ Unofficial modules are modules written by the community that are in need of test
 | [launchdaemon](https://github.com/tuxudo/launchdaemons)                       | New         | Gets data about Launch Daemons and Launch Agents                                | [Packagist](https://packagist.org/packages/tuxudo/launchdaemons)  | Tuxudo   |
 | [jamf](https://github.com/tuxudo/munkireport-php/tree/jamf/app/modules/jamf)  | New         | Jamf integration for MunkiReport.                                               | MR for v3                                                         | Tuxudo   |
 | [kernel_panics](https://github.com/tuxudo/kernel_panics)                      | New         | Collects kernel panic, iBridge crashed, and GPU resets from client devices.     | [Packagist](https://packagist.org/packages/tuxudo/kernel_panics)  | Tuxudo   |
-| [laps](https://github.com/munkireport/laps)                                   | New         | Uses a modified version of Joshua Miller's macOSLAPS script                     | [Packagist](https://packagist.org/packages/munkireport/laps)      | Tuxudo   |
+| [laps](https://github.com/munkireport/laps)                                   | New         | Uses a modified version of Joshua Miller's macOSLAPS script                     | [Packagist](https://packagist.org/packages/munkireport/laps)      | Bochoven |
 | [manifests](https://github.com/joncrain/manifests)                            | New         | Extended info on the Munki manifests for a given machine.                       | [Packagist](https://packagist.org/packages/joncrain/manifests)    | joncrain |
 | [memory](https://github.com/tuxudo/memory)                                    | New         | Provides information about installed memory.                                    | [Packagist](https://packagist.org/packages/tuxudo/memory)         | Tuxudo   |
 | [ms_office](https://github.com/tuxudo/ms_office)                              | New         | Gets data about MS Office applications, licensing, and updates on the clients.  | [Packagist](https://packagist.org/packages/tuxudo/ms_office)      | Tuxudo   |
