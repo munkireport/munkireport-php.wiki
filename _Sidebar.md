@@ -45,6 +45,7 @@
 * [[Module Overview]]
 * [Module List](Modules)
   * [3rd Party/Beta Modules](Modules#unofficialbeta-modules)
+* [[Module Creation]]
 
 ### Securing MunkiReport
 
