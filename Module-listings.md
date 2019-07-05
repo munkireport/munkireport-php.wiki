@@ -124,5 +124,6 @@ var displayTypeFilter = function(colNumber, d){
     }
 }
 ```
+The filter function receives the column number and a reference to the request data object.
 
 There are no built-in filters at the moment.
