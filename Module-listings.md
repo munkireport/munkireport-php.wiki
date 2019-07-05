@@ -48,7 +48,7 @@ Table is a list that contains the fields that you want in your table. Table entr
 |-------------|-----------------------|--------------------------------------------------------------------|
 | column      | machine.computer_name | database column, prefix with table name if it's ambiguous          |
 | i18n_header | listing.computername  | i18n identifier for the column                                     |
-| formatter   | displayTypeFormat     | name of a js function to format the column, see #Formatters.       |
+| formatter   | displayTypeFormat     | name of a js function to format the column, see [[#Formatters]]    |
 | filter      | displayTypeFilter     | name of a js function to filter the column, see #Filters           |
 | tab_link    | displays-tab          | which clienttab to link to when using the `clientDetail` formatter |
 
