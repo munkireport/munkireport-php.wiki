@@ -70,12 +70,59 @@ Optional value that contains a column that should not be `NULL` in the result.
 
 # Formatters
 
+```php
+"formatter" => "timestampToMoment",
+```
+
 There are a couple of built-in formatters:
 
 | formatter         | description                                                                        |
 |-------------------|------------------------------------------------------------------------------------|
 | clientDetail      | uses the `computer_name` and `serial_number` to create a link to the client detail |
-| timestampToMoment | converts unix timestamp to moment                                                  |
+| timestampToMoment | converts UNIX timestamp to moment                                                  |
 | binaryYesNo       | converts a `1` or `0` to a localised `yes` or `no`                                 |
 | fileSize          | converts bytes to human readable file size                                         |
 | upperCase         | changes the column to uppercase                                                    |
+
+## Custom formatters
+
+Custom formatters can be supplied in a separate `.js` file. Here's an example:
+
+```js
+var appNameToLink = function(colNumber, row){
+    var col = $('td:eq('+colNumber+')', row),
+        appName = col.text();
+    col.html($('<a>').attr('href', appUrl+'/module/inventory/items/'+appName).text(appName))
+}
+```
+As you can see, the formatter receives the column number and the row, which can be used to reference the table cell.
+You can then manipulate the data and overwrite the cell contents.
+
+
+# Filters
+
+Filters are used to modify the request for data. Here's an example:
+
+```js
+var displayTypeFilter = function(colNumber, d){
+    // Look for 'external' keyword
+    if(d.search.value.match(/^external$/))
+    {
+        // Add column specific search
+        d.columns[colNumber].search.value = '= 1';
+        // Clear global search
+        d.search.value = '';
+    }
+
+    // Look for 'internal' keyword
+    if(d.search.value.match(/^internal/))
+    {
+        // Add column specific search
+        d.columns[colNumber].search.value = '= 0';
+        // Clear global search
+        d.search.value = '';
+    }
+}
+```
+
+There are no built-in filters at the moment.
