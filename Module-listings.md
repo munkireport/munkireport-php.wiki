@@ -41,7 +41,7 @@ Table is a list that contains the fields that you want in your table. Table entr
       "formatter" => "displayTypeFormat",
       "filter" => "displayTypeFilter"
     ],
-]
+],
 ```
 
 | key         | example               | Comment                                                            |
@@ -56,6 +56,14 @@ Table is a list that contains the fields that you want in your table. Table entr
 
 Optional link to a js file that contains Formatters or Filters.
 
+```php
+"js_link" => "module/appusage/js/format_appusage",
+```
+
 ## `not_null_column`
 
 Optional value that contains a column that should not be `NULL` in the result.
+
+```php
+"not_null_column" => "displays.vendor",
+```
