@@ -75,7 +75,7 @@
 * [[Localizing]]
 * [[API]]
 * [[Models, Views, Controllers]]
-* [[Module-listings]]
+* [[Module listings]]
 
 ### Legacy (v2.x)
 
