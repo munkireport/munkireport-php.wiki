@@ -67,3 +67,15 @@ Optional value that contains a column that should not be `NULL` in the result.
 ```php
 "not_null_column" => "displays.vendor",
 ```
+
+# Formatters
+
+There are a couple of built-in formatters:
+
+| formatter         | description                                                                        |
+|-------------------|------------------------------------------------------------------------------------|
+| clientDetail      | uses the `computer_name` and `serial_number` to create a link to the client detail |
+| timestampToMoment | converts unix timestamp to moment                                                  |
+| binaryYesNo       | converts a `1` or `0` to a localised `yes` or `no`                                 |
+| fileSize          | converts bytes to human readable file size                                         |
+| upperCase         | changes the column to uppercase                                                    |
