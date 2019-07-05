@@ -27,19 +27,35 @@ $this->view('listings/default',
 
 ## `i18n_title`
 
-This is the i18n string that should translate the proper title for the listing.
+This is the i18n string that should translate to the proper title for the listing.
 
 ## `table`
 
 Table is a list that contains the fields that you want in your table. Table entries contain at least `column` and `i18n_header`
 
 ```php
+"table" => [
     [
-      "column" => "machine.computer_name",
-      "i18n_header" => "listing.computername",
-      "formatter" => "clientDetail",
-      "tab_link" => "appusage-tab",
+      "column" => "displays.type",
+      "i18n_header" => "type",
+      "formatter" => "displayTypeFormat",
+      "filter" => "displayTypeFilter"
     ],
+]
 ```
 
+| key         | example               | Comment                                                            |
+|-------------|-----------------------|--------------------------------------------------------------------|
+| column      | machine.computer_name | database column, prefix with table name if it's ambiguous          |
+| i18n_header | listing.computername  | i18n identifier for the column                                     |
+| formatter   | displayTypeFormat     | name of a js function to format the column, see #Formatters.       |
+| filter      | displayTypeFilter     | name of a js function to filter the column, see #Filters           |
+| tab_link    | displays-tab          | which clienttab to link to when using the `clientDetail` formatter |
 
+## `js_link`
+
+Optional link to a js file that contains Formatters or Filters.
+
+## `not_null_column`
+
+Optional value that contains a column that should not be `NULL` in the result.
