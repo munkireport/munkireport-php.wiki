@@ -104,6 +104,24 @@ You can then manipulate the data and overwrite the cell contents.
 
 Filters are used to modify the request for data. Here's an example:
 
+```php
+"filter" => "displayTypeFilter"
+```
+
+
+The filter function receives the column number and a reference to the request data object.
+
+Built-in filters:
+
+| filter            | description                                                                        |
+|-------------------|------------------------------------------------------------------------------------|
+| osFilter          | Converts an OS version string (10.14.4) to a db stored integer (101404)           |
+
+## Custom filters
+
+Custom filters can be supplied in a separate `.js` file. Here's an example:
+
+
 ```js
 var displayTypeFilter = function(colNumber, d){
     // Look for 'external' keyword
@@ -125,10 +143,3 @@ var displayTypeFilter = function(colNumber, d){
     }
 }
 ```
-The filter function receives the column number and a reference to the request data object.
-
-Built-in filters:
-
-| filter            | description                                                                        |
-|-------------------|------------------------------------------------------------------------------------|
-| osFilter          | Converts an OS version string (10.14.4) to a db stored integer (101404)           |
