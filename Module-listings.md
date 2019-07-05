@@ -83,6 +83,7 @@ There are a couple of built-in formatters:
 | binaryYesNo       | converts a `1` or `0` to a localised `yes` or `no`                                 |
 | fileSize          | converts bytes to human readable file size                                         |
 | upperCase         | changes the column to uppercase                                                    |
+| osVersion         | converts OS version integer (101404) to formatted version (10.14.4)                |
 
 ## Custom formatters
 
@@ -126,4 +127,8 @@ var displayTypeFilter = function(colNumber, d){
 ```
 The filter function receives the column number and a reference to the request data object.
 
-There are no built-in filters at the moment.
+Built-in filters:
+
+| filter            | description                                                                        |
+|-------------------|------------------------------------------------------------------------------------|
+| osFilter          | Converts an OS version string (10.14.4) to a db stored integer (101404)           |
