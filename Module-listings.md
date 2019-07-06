@@ -1,5 +1,7 @@
 As of MunkiReport v4.2 there is a new way of creating listings. Instead of creating a page with html snippets, you only provide a data structure and MunkiReport will build the listing view based on that structure.
 
+> **Note:** if you convert the listing of a module to the new format, and you create a new release for the module, make sure the release version is v2.0 or higher.
+
 Below you see a simplified example of a listing view:
 
 ```php
