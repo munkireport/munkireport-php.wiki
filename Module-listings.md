@@ -62,6 +62,14 @@ Optional link to a js file that contains Formatters or Filters.
 "js_link" => "module/appusage/js/format_appusage",
 ```
 
+## `js_init`
+
+Optional call to an init function that is called when loading the page.
+
+```php
+"js_init" => "initializeManagedInstalls('$name', '$version')",
+```
+
 ## `not_null_column`
 
 Optional value that contains a column that should not be `NULL` in the result.
