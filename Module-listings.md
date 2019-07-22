@@ -125,7 +125,8 @@ Built-in filters:
 
 | filter            | description                                                                        |
 |-------------------|------------------------------------------------------------------------------------|
-| osFilter          | Converts an OS version string (10.14.4) to a db stored integer (101404)           |
+| osFilter          | Converts an OS version string (10.14.4) to a db stored integer (101404)            |
+| columnNameFilter  | If the search term matches the column name, do a search for value > 0              |
 
 ## Custom filters
 
