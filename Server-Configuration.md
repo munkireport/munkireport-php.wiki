@@ -9,9 +9,6 @@ Starting with MunkiReport v4.0.0 you have to configure the application using env
 **Note: When upgrading from older versions:** `config.php` is not used anymore, you need to convert your settings to `.env`
 
 ---
-**Note about Docker:** Start the container with the proper env vars by using the `-e` flag or use `--env-file`. Please note that when using `--env-file` that you should not use quotes around the values as they get passed to the container.
-
----
 
 ### Get started `.env`
 
