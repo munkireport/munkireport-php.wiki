@@ -26,9 +26,12 @@ docker run -d --name="munkireport" \
 Most variables are exposed for configuration via environment:
 
 -`SITENAME:` The name of your site, displayed in the title.
+
 -`MODULES:` A comma delimited list of enabled modules.
+
 -`AUTH_METHODS:` A comma delimited list of authentication methods.
-Etc.
+
+See also [MunkiReport Configuration variables](https://github.com/munkireport/munkireport-php/wiki/Server-Configuration)
 
 Example:
 
@@ -40,8 +43,6 @@ docker run -d --name="munkireport" \
   -p 80:80 \
   munkireport/munkireport-php:release-latest
 ```
-
-See also [MunkiReport Configuration variables](https://github.com/munkireport/munkireport-php/wiki/Server-Configuration)
 
 
 **Note about Docker:** Start the container with the proper env vars by using the `-e` flag or use `--env-file`. Please note that when using `--env-file` that you should not use quotes around the values as they get passed to the container.
