@@ -61,7 +61,7 @@ docker run -d --name="munkireport" \
 
 See also [MunkiReport Configuration Variables](https://github.com/munkireport/munkireport-php/wiki/Server-Configuration)
 
-Additionally, you can use `--env-file` flag to reference a file containing a list of environmental variables. This can be useful to reduce the length of the `docker run` command. An example [.env](https://github.com/munkireport/munkireport-php/blob/master/.env.example) file is provided in the main munkireport-php repo. Please note that when using `--env-file` you should not use quotes around the values as the quotes get passed to the container due to a bug in docker. To fix this in the provided example file, run the following command:
+Additionally, you can use `--env-file` flag to reference a file containing a list of environmental variables. This can be useful to reduce the length of the `docker run` command. An example [.env](https://github.com/munkireport/munkireport-php/blob/master/.env.example) file is provided in the main munkireport-php repo. Please note that when using `--env-file` you should not use quotes around values as the quotes get passed to the container due to how Docker CLI [functions](https://github.com/munkireport/munkireport-php/issues/1263). To fix this in the provided example file, run the following command:
 ```
 /usr/bin/sed 's/\"//g' .env.example > .env
 ```
@@ -75,7 +75,7 @@ docker volume create --name munkireport-db
 Next start the MySQL container using the command below. You need to specify version 5 of MySQL due to a [change](https://dev.mysql.com/doc/refman/8.0/en/upgrading-from-previous-series.html#upgrade-caching-sha2-password) in the default authentication plugin that breaks functionality we need:
 ```
 docker run -d \
-  --name="munkireport-mysql" \
+  --name="mysql" \
   -v=munkireport-db:/var/lib/mysql \
   -p 3306:3306 \
   -e "MYSQL_ROOT_PASSWORD=root" \
@@ -84,7 +84,7 @@ docker run -d \
   -e "MYSQL_PASSWORD=admin" \
   mysql:5
 ```
-Next start the MunkReport container as follows, referencing the volume created in the previous step, and passing the environmental variables to use the MySQL database instead of the default SQLite database:
+Next start the MunkReport container as follows, referencing the volume created in the previous step, and passing the environmental variables to use the MySQL database instead of the default SQLite database. Note that you will need to fill in your docker host IP:
 ```
 docker run -d --name="munkireport" \
   -v munkireport-db:/var/munkireport/app/db \
