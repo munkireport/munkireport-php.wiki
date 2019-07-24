@@ -37,21 +37,17 @@ Your database data will be contained in the directory listed by `"Mountpoint":`
 ## Configuring MunkiReport Settings
 MunkiReport is configured using environmental variables. Below are a few examples to start out with:
 
--`SITENAME:` The name of your site, displayed in the title.
--`MODULES:` A comma delimited list of enabled modules.
--`AUTH_METHODS:` A comma delimited list of authentication methods.
+*`SITENAME:` The name of your site, displayed in the title.
+*`MODULES:` A comma delimited list of enabled modules.
+*`AUTH_METHODS:` A comma delimited list of authentication methods.
 
-When running MunkiReport in docker, you can start the container with the environmental variables by using the `-e` flag.
-
-Example:
-```
-docker run -d --name="munkireport" \
+When running MunkiReport in docker, you can start the container with the environmental variables by using the `-e` flag, like in the example below:
+```docker run -d --name="munkireport" \
   -e "SITENAME=I ❤️ MunkiReport" \
   -e "MODULES=applications, ard, bluetooth, certificate, disk_report, displays_info, extensions, filevault_status, fonts, ibridge, installhistory, inventory, localadmin, managedinstalls, munkireport, network, power, printer, profile, security, usb, user_sessions, warranty" \
   -v munkireport-db:/var/munkireport/app/db \
   -p 80:80 \
-  munkireport/munkireport-php:release-latest
-```
+  munkireport/munkireport-php:release-latest```
 
 See also [MunkiReport Configuration Variables](https://github.com/munkireport/munkireport-php/wiki/Server-Configuration)
 
