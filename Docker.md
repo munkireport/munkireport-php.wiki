@@ -1,9 +1,9 @@
-Whether you want to test MunkiReport or run it in a production environment [Docker](https://www.docker.com/what-docker) might be the easiest way to do that. The official Docker image for MunkiReport is available on Docker Hub: [munkireport/munkireport-php](https://hub.docker.com/r/munkireport/munkireport-php/)
-
-Since you will want the data to persist between docker runs, the database will need to reside outside of the MunkiReport Docker container. The directions below provide a way to accomplish that.
+Whether you want to test MunkiReport or run it in a production environment, [Docker](https://www.docker.com/what-docker) might be the easiest way to accomplish this. The official Docker image for MunkiReport is available on Docker Hub: [munkireport/munkireport-php](https://hub.docker.com/r/munkireport/munkireport-php/)
 
 ## Basic Setup
-First create a persistent volume for the database. The command below creates a docker volume that binds to a directory on the host machine. This only has to be done once on the host:
+Since you will want the data to persist between docker runs, the database will need to reside outside of the MunkiReport Docker container.
+
+First create a persistent volume for the database data to be stored in. The command below creates a [docker volume](https://docs.docker.com/storage/volumes/) that binds to a directory on the host machine. This only has to be done once on the host:
 ```
 docker volume create --name munkireport-db
 ```
@@ -14,9 +14,16 @@ docker run -d --name="munkireport" \
   -p 80:80 \
   munkireport/munkireport-php:release-latest
 ```
+Breaking down the command above:
+*`docker run` - Run a command in a new container.
+*`-d` - Starts the container in detached mode.
+*`--name="munkireport"` - Gives the container a friendly name for referencing with other docker commands.
+*`-v munkireport-db:/var/munkireport/app/db` - Bind mount a volume: The docker volume will be bound to the directory `/var/munkireport/app/db` within the container. Database data within the container will be read and written back to the docker volume instead of stored within the container.
+*`-p 80:80` - Binds port 80 on the host to port 80 of the container. This allows for connection to the host on port 80 to reach the MunkiReport container.
+*`munkireport/munkireport-php:release-latest` - Docker will pull and run the munkireport-php docker container that is tagged with `release-latest`. Change this tag to run a different version of the munkireport-php docker container.
 This basic setup with use a SQLite database that is perfect for testing. You should now be able to open a browser and access MunkiReport on port 80 of your host machine.
 
-You can also inspect the docker volume that contains the database by running the following command:
+Additionally, you can inspect the docker volume that contains the database by running the following command:
 ```
 docker volume inspect munkireport-db
 ```
