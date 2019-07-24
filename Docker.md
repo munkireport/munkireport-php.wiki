@@ -15,12 +15,12 @@ docker run -d --name="munkireport" \
   munkireport/munkireport-php:release-latest
 ```
 Breaking down the command above:
-*`docker run` - Run a command in a new container.
-*`-d` - Starts the container in detached mode.
-*`--name="munkireport"` - Gives the container a friendly name for referencing with other docker commands.
-*`-v munkireport-db:/var/munkireport/app/db` - Bind mount a volume: The docker volume will be bound to the directory `/var/munkireport/app/db` within the container. Database data within the container will be read and written back to the docker volume instead of stored within the container.
-*`-p 80:80` - Binds port 80 on the host to port 80 of the container. This allows for connection to the host on port 80 to reach the MunkiReport container.
-*`munkireport/munkireport-php:release-latest` - Docker will pull and run the munkireport-php docker container that is tagged with `release-latest`. Change this tag to run a different version of the munkireport-php docker container.
+* `docker run` - Run a command in a new container.
+* `-d` - Starts the container in detached mode.
+* `--name="munkireport"` - Gives the container a friendly name for referencing with other docker commands.
+* `-v munkireport-db:/var/munkireport/app/db` - Bind mount a volume: The docker volume will be bound to the directory `/var/munkireport/app/db` within the container. Database data within the container will be read and written back to the docker volume instead of stored within the container.
+* `-p 80:80` - Binds port 80 on the host to port 80 of the container. This allows for connection to the host on port 80 to reach the MunkiReport container.
+* `munkireport/munkireport-php:release-latest` - Docker will pull and run the munkireport-php docker container that is tagged with `release-latest`. Change this tag to run a different version of the munkireport-php docker container.
 This basic setup with use a SQLite database that is perfect for testing. You should now be able to open a browser and access MunkiReport on port 80 of your host machine.
 
 Additionally, you can inspect the docker volume that contains the database by running the following command:
@@ -45,9 +45,9 @@ Your database data will be contained in the directory listed by `"Mountpoint":`
 ## Configuring MunkiReport Settings
 MunkiReport is configured using environmental variables. Below are a few examples to start out with:
 
-*`SITENAME:` The name of your site, displayed in the title.
-*`MODULES:` A comma delimited list of enabled modules.
-*`AUTH_METHODS:` A comma delimited list of authentication methods.
+* `SITENAME:` The name of your site, displayed in the title.
+* `MODULES:` A comma delimited list of enabled modules.
+* `AUTH_METHODS:` A comma delimited list of authentication methods.
 
 When running MunkiReport in docker, you can start the container with the environmental variables by using the `-e` flag, like in the example below:
 ```
