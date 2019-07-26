@@ -3,6 +3,7 @@ MunkiReport is a PHP web application, it needs a server that can execute PHP scr
 ## Requirements
 
 * Use a [supported version of PHP](http://php.net/supported-versions.php)
+  * php-mysql and php-ldap are also required if using mysql and adldap2
 * If using MySQL, version 5.7 or higher is recommended.
 * (if installing via git) - [Composer](https://getcomposer.org/download/)
 
