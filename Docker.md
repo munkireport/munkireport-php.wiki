@@ -20,8 +20,9 @@ Breaking down the command above:
 * `--name="munkireport"` - Gives the container a friendly name for referencing with other docker commands.
 * `-v munkireport-db:/var/munkireport/app/db` - Bind mount a volume: The docker volume will be bound to the directory `/var/munkireport/app/db` within the container. Database data within the container will be read and written back to the docker volume instead of stored within the container.
 * `-p 80:80` - Binds port 80 on the host to port 80 of the container. This allows for connection to the host on port 80 to reach the MunkiReport container.
-* `munkireport/munkireport-php:release-latest` - Docker will pull and run the munkireport-php docker container that is tagged with `release-latest`. Change this tag to run a different version of the munkireport-php docker container.
-This basic setup with use a SQLite database that is perfect for testing. You should now be able to open a browser and access MunkiReport on port 80 of your host machine.
+* `munkireport/munkireport-php:release-latest` - Docker will pull and run the munkireport-php docker container that is tagged with `release-latest`. Change this tag to run a different version of the munkireport-php docker container. Once you have a working setup, you may want to change the tag to a specific version (example `release-4.3.4`) to prevent MunkiReport from being updated when the container is restarted, allowing you to plan for upgrades.
+
+This basic setup will use a SQLite database that is perfect for testing. You should now be able to open a browser and access MunkiReport on port 80 of your host machine.
 
 Additionally, you can inspect the docker volume that contains the database by running the following command:
 ```
@@ -72,7 +73,7 @@ As in the previous example, we will start by creating a persistent volume for th
 ```
 docker volume create --name munkireport-db
 ```
-Next start the MySQL container using the command below. You need to specify version 5 of MySQL due to a [change](https://dev.mysql.com/doc/refman/8.0/en/upgrading-from-previous-series.html#upgrade-caching-sha2-password) in the default authentication plugin that breaks functionality we need:
+Next start the MySQL container using the command below. You need to specify version 5 of MySQL due to a [change](https://dev.mysql.com/doc/refman/8.0/en/upgrading-from-previous-series.html#upgrade-caching-sha2-password) in the default authentication plugin that breaks required functionality. Again, once you have a working setup, you may want to change the tag to a specific version (example `mysql:5.7.26`) to prevent MySQL from being updated when the container is restarted, allowing you to plan for upgrades.:
 ```
 docker run -d \
   --name="mysql" \
