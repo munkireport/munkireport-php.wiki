@@ -16,6 +16,8 @@ CONNECTION_DRIVER="sqlite"
 CONNECTION_DATABASE="db/db.sqlite"
 ```
 
+You should only need to change this value if you want to move your db to a non-standard location.
+
 ### Securing the Database
 
 MunkiReport ships with an `.htaccess` file that should protect the app directory on an Apache web server. It also contains a `web.config` file that should do the same on an IIS web server. But web servers are complex beasts and global configurations may interfere with the security settings. And if you're using NGINX you don't have any out-of-the-box protection at all.
