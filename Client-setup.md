@@ -1,17 +1,24 @@
 MunkiReport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
 
-## Command Line (Manual) Install
+## Manual Install
+
+**Note:** Use only for testing purposes.
+
+### Command Line
 
 The simplest form to install the client scripts is to run the following lines on the client:
 
 ```sh
-### curl the install page and runs the resulting text
 sudo /bin/bash -c "$(curl -s https://example.com/index.php?/install)"
 ```
 
 This will download the installscript with curl and run it with root privileges. The install script will download all additional reporting scripts and configure the client to report back to your munkireport server.
 
-**Note:** Use only for testing purposes.
+### GUI
+
+1) Go to MR install page. (https://example.com/index.php?/install)
+2) Copy and paste the install script from the web page. Save as `mr_client_install.sh`
+3) Run it locally. Open Terminal. Type `sh` and drag and drop the script you've saved. 
 
 ## Generate an Installer Package (pkg)
 
