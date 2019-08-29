@@ -104,11 +104,11 @@ sudo rm /Library/Preferences/MunkiReport.plist
 sudo pkgutil --forget com.github.munkireport
 ```
 
-## Troubleshooting client scripts
+## [Troubleshooting client scripts](troubleshooting-clientscripts)
 
 Basic troubleshooting for new client setups: 
 1) Go to MR install page. http://munkireport.your.org/install
-2) Scrape install script. (Copy and paste the install script from the web page). Saved as MR-install.sh
+2) Copy and paste the install script from the web page. Save as MR-install.sh
 3) Run it locally. Open Terminal. Type "sh" and drag and drop the script you've saved. 
 4) Test. 
 
