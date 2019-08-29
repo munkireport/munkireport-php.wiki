@@ -7,7 +7,7 @@
   * [AutoPkg](#autopkg)
   * [Advanced Client Setup](#advanced-client-setup)
   * [Uninstall MunkiReport](#uninstall-munkireport)
-  * [Troubleshooting client scripts](#troubleshooting-clientscripts)
+  * [[Troubleshooting client scripts](troubleshooting-clientscripts)](#troubleshooting-clientscripts)
 
 MunkiReport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
 
@@ -104,7 +104,7 @@ sudo rm /Library/Preferences/MunkiReport.plist
 sudo pkgutil --forget com.github.munkireport
 ```
 
-## [Troubleshooting client scripts](troubleshooting-clientscripts)
+## Troubleshooting client scripts
 
 Basic troubleshooting for new client setups: 
 1) Go to MR install page. http://munkireport.your.org/install
