@@ -7,7 +7,7 @@
   * [AutoPkg](#autopkg)
   * [Advanced Client Setup](#advanced-client-setup)
   * [Uninstall MunkiReport](#uninstall-munkireport)
-  * [Troubleshooting client scripts](#troubleshooting-clientscripts)
+  * [Troubleshooting client scripts](#troubleshooting-client-scripts)
 
 MunkiReport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
 
