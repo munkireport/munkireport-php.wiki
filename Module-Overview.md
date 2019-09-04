@@ -42,7 +42,7 @@ COMPOSER=composer.local.json composer require joncrain/manifests:^1.4
 }
 ```
 
-After you run `composer update no-dev` the module will automatically download into the vendor directory into a directory of the namespace of the module. In the case above, `joncrain` and `tuxudo` are the namespaces. Your vendor directory should now have these folders in them (among other MunkiReport dependencies):
+After you run `composer update --no-dev` the module will automatically download into the vendor directory into a directory of the namespace of the module. In the case above, `joncrain` and `tuxudo` are the namespaces. Your vendor directory should now have these folders in them (among other MunkiReport dependencies):
 
 ```bash
 └──vendor
