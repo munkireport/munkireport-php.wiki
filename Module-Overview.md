@@ -23,6 +23,9 @@ composer dumpautoload --optimize --no-dev
 
 Modules can be created or sourced from outside of the standard MunkiReport modules.
 
+
+#### Using Composer
+
 If a module is in Packagist, you can add the module with composer either by creating composer.local.json with the required modules and running composer, or by having composer automatically create and update composer.local.json by running:
 
 ```bash
@@ -39,7 +42,22 @@ COMPOSER=composer.local.json composer require joncrain/manifests:^1.4
 }
 ```
 
-Once a custom module is on the server, the directory for the folder containing the modules must be included in the `.env` file as `MODULE_SEARCH_PATHS`. Multiple custom modules can be included in this directory. For example, to include custom module 1 and 2 below, `MODULE_SEARCH_PATHS=/custom/modules` must be included in the `.env` file. You will then need to add any custom modules to the `MODULES` array in your `.env` file.
+After you run `composer update no-dev` the module will automatically download into the vendor directory into a directory of the namespace of the module. In the case above, `joncrain` and `tuxudo` are the namespaces. Your vendor directory should now have these folders in them (among other MunkiReport dependencies):
+
+```bash
+└──vendor
+    └── joncrain
+    └── munkireport
+    └── tuxudo
+```
+
+#### Manually
+
+To manually add a custom module, download the files of the module into a directory on the server `/path/to/module_parent_directory` will needed in the next step.
+
+#### Setting Module Search Paths
+
+Once a custom module is on the server, the parent directory for the modules must be included in the `.env` file as `MODULE_SEARCH_PATHS`. Multiple custom modules can be included in this directory. For example, to include custom module 1 and 2 below, `MODULE_SEARCH_PATHS=/custom/modules` must be included in the `.env` file. You will then need to add any custom modules to the `MODULES` array in your `.env` file.
 
 **Remember** that this needs to include the **full path,** not just the path from the MunkiReport root!
 
