@@ -98,16 +98,40 @@ print query_data.json()
 
 ## Convert to CSV
 
-If you need the data in Comma Separated Value format (csv), you could pipe the results of the above script into this little python snippet:
+If you need the data in Comma Separated Value format (csv), you could alter the above script to output in CSV format:
 
 ```python
 #!/usr/bin/python
-# Convert Munkireport Datatables json output to csv
 
+import requests
 import csv, json, sys
 
-input = "".join(sys.stdin.readlines())
-data = json.loads(input)['data']
+base_url='https://munki.cmich.edu/report/index.php?'
+login='tim_apple'
+password=''
+
+columns=[
+    "machine.serial_number",
+    "machine.hostname",
+    "localadmin.users"
+]
+
+# authenticate and get a session cookie
+auth_url ='{0}/auth/login'.format(base_url)
+query_url='{0}/datatables/data'.format(base_url)
+session = requests.Session()
+auth_request = session.post(auth_url, data={'login': login , 'password': password})
+
+if auth_request.status_code != 200:
+    print('Invalid url!')
+    raise SystemExit
+
+def generate_query():
+    q = {'columns[{0}][name]'.format(i): c for i, c in enumerate(columns)}
+    return q
+
+query_data = session.post(query_url, data=generate_query())
+data = query_data.json()['data']
 
 class SKV(csv.excel):
     # like excel, but uses semicolons
@@ -120,3 +144,7 @@ output = csv.writer(sys.stdout, "SKV")
 for row in data:
     output.writerow(row)
 ```
+
+## Postman
+
+There is also a Postman collection available at https://github.com/joncrain/munkireport-postman-collection with some other samples of the API.
