@@ -1,3 +1,15 @@
+## Version 4.x -> 5.x
+
+This release changes the way MunkiReport runs on the client. MunkiReport now has it's own launchDaemon, which means that it will no longer take up time when munki runs it's pre- and postflight scripts.
+The MunkiReport scripts have moved to `/usr/local/munkireport`
+MunkiReport log files are now found in `/Library/MunkiReport/Logs/`
+
+To take advantage of the new scripts, create a new client package and distribute to your munki clients.
+
+### IMPORTANT
+
+MunkiReport does not run scripts in `/usr/local/munki/preflight.d`, `/usr/local/munki/postlight.d` and `/usr/local/munki/preflight_abort.d` anymore! If you depended on these locations, please consider creating your own implementation for these. Also note that MunkiReport will not clean up the legacy directories.
+
 ## Version 3.x -> 4.x
 
 This release changes the entire configuration system to `.env`. This means that `config.php` and `config_default.php` are no longer in use. To aid in moving the old configuration to the new one, a migration script is available. To run the migration script use the terminal:
