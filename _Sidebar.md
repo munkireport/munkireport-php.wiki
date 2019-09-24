@@ -56,6 +56,7 @@
 ### Customization
 
 * [[Dashboards]]
+* [[Client Summary Tab]]
 * [[Themes]]
 * [[Graphs]]
 * [[Custom Widgets]]
