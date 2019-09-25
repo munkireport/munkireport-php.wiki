@@ -28,9 +28,9 @@ When the manual test above goes well, you can create an installer package by run
 /bin/bash -c "$(curl https://example.com/index.php?/install)" bash -i ~/Desktop
 ```
 
-### Installer package from macOS Server
-
 You will end up with a MunkiReport installer package on your desktop (`~/Desktop/munkireport-x.x.x.pkg`) You can then distribute this package with your favorite distribution mechanism.
+
+### Installer package from macOS Server
 
 When the MunkiReport server is on macOS Server you may get errors and failures with the above cURL command.
 
