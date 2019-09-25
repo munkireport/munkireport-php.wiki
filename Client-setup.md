@@ -30,6 +30,17 @@ When the manual test above goes well, you can create an installer package by run
 
 You will end up with a MunkiReport installer package on your desktop (`~/Desktop/munkireport-x.x.x.pkg`) You can then distribute this package with your favorite distribution mechanism.
 
+When the MunkiReport server is on macOS Server you may get errors and failures with the above cURL command.
+
+You will need to edit the file: /Library/Server/Web/Config/apache2/httpd_server_app_conf
+and change:
+
+```AddHandler cgi-script .cgi .pl .rb .py```
+to
+```AddHandler cgi-script .cgi .pl .rb```
+
+Then restart the Web Services in the macOS Server GUI by turning it OFF and then ON again.
+
 ## Generate an Installer Package with Version Override
 
 If you need to push out a new version to your clients (maybe you changed some client side options in the configuration), but the version of munkireport has not changed, you can override the version using the `-v` flag:
