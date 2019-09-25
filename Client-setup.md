@@ -32,7 +32,7 @@ You will end up with a MunkiReport installer package on your desktop (`~/Desktop
 
 ### Installer package from macOS Server
 
-When the MunkiReport server is on macOS Server you may get errors and failures with the above cURL command.
+When the MunkiReport server is on macOS Server you may get 403 errors and failures with the above cURL command.
 
 You will need to edit the file: /Library/Server/Web/Config/apache2/httpd_server_app_conf
 and change:
