@@ -38,7 +38,9 @@ You will need to edit the file: /Library/Server/Web/Config/apache2/httpd_server_
 and change:
 
 ```AddHandler cgi-script .cgi .pl .rb .py```
+
 to
+
 ```AddHandler cgi-script .cgi .pl .rb```
 
 Then restart the Web Services in the macOS Server GUI by turning it OFF and then ON again.
