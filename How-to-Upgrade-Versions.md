@@ -206,3 +206,7 @@ The `config.php` setting in this instance would be the following since the symli
 $conf['custom_css'] = '/custom.css';
 $conf['custom_js'] = '/custom.js';
 ```
+
+### Known Errors
+
+When updating from v2.x, there is a change of the ARD table column names. The migration currently does not seem to fix the issue. The old column names are "Text1" (through h4) and the new column names are "text1". We have seen issues with the newer MunkiReport versions not pulling in these columns correctly.
