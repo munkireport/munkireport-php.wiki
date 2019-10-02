@@ -67,15 +67,18 @@ There is also an AutoPkg recipe for creating MunkiReport packages, you can read 
 To uninstall MunkiReport just remove the installed files:
 
 ```sh
-sudo rm /usr/local/munki/munkilib/reportcommon.*
-sudo rm /usr/local/munki/munkilib/purl.*
-sudo rm /usr/local/munki/munkilib/phpserialize.* 
-sudo rm -r /usr/local/munki/preflight*
-sudo rm -r /usr/local/munki/postflight*
+# remove the MunkiReport directories
+sudo rm -r /usr/local/munkireport/
+sudo rm -r /Library/Munkireport/
+
+# remove the munki scripts
+sudo rm /usr/local/munki/postflight
 sudo rm /usr/local/munki/report_broken_client
-sudo rm -f /usr/local/munki/smckit
-sudo rm -rf /usr/local/munki/munkireport*
+
+# remove prefs
 sudo rm /Library/Preferences/MunkiReport.plist
+
+# remove pkgreceipt
 sudo pkgutil --forget com.github.munkireport
 ```
 
