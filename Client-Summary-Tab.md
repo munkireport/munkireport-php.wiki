@@ -1,6 +1,8 @@
 The summary page is configurable by setting
 
-`CLIENT_DETAIL_WIDGETS="machine_info_1, machine_info_2, comment_detail, hardware_detail, software_detail, storage_detail, *"`
+```sh
+CLIENT_DETAIL_WIDGETS="machine_info_1, machine_info_2, comment_detail, hardware_detail, software_detail, storage_detail, *"
+```
 
 `*` means fill up with leftover widgets, if you leave the `*` out no other widgets are shown. Widgets are automatically distributed on the page.
 
@@ -26,3 +28,9 @@ The summary page is configurable by setting
 | security    | security_detail (or securtity_detail if you haven't pulled the latest wip) |
 | timemachine | timemachine_detail                                                         |
 | warranty    | warranty_detail                                                            |
+
+## Order of Widgets to Match < 5.1
+
+```sh
+CLIENT_DETAIL_WIDGETS="machine_info_1, machine_info_2, storage_detail, hardware_detail, software_detail, ard, warranty_detail, network_detail, localadmin_detail, timemachine_detail, crashplan_detail, bluetooth_detail, comment_detail, securtity_detail"
+```
