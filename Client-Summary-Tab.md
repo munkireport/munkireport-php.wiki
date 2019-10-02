@@ -6,4 +6,23 @@ The summary page is configurable by setting
 
 **Mind that only widgets of enabled modules are now shown.**
 
-**Note**: Identifiers for the available client summary widgets can be found in the `provides.php` files of the modules, which is not very convenient.
+**Note**| Identifiers for the available client summary widgets can be found in the `provides.php` files of the modules, which is not very convenient.
+
+## Widgets Available (As of 5.0.1)
+
+| Module      | Widget Name                                                                |
+|-------------|----------------------------------------------------------------------------|
+| ARD         | ard                                                                        |
+| bluetooth   | bluetooth_detail                                                           |
+| comment     | comment_detail                                                             |
+| crashplan   | crashplan_detail                                                           |
+| disk_report | storage_detail                                                             |
+| localadmin  | localadmin_detail                                                          |
+| machine     | machine_info_1                                                             |
+|             | machine_info_2                                                             |
+|             | hardware_detail                                                            |
+|             | software_detail                                                            |
+| network     | network_detail                                                             |
+| security    | security_detail (or securtity_detail if you haven't pulled the latest wip) |
+| timemachine | timemachine_detail                                                         |
+| warranty    | warranty_detail                                                            |
