@@ -8,7 +8,7 @@ The summary page is configurable by setting
 
 **Note**| Identifiers for the available client summary widgets can be found in the `provides.php` files of the modules, which is not very convenient.
 
-## Widgets Available (As of 5.0.1)
+## Widgets Available (As of 5.1.0)
 
 | Module      | Widget Name                                                                |
 |-------------|----------------------------------------------------------------------------|
