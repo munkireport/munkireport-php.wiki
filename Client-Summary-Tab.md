@@ -22,6 +22,7 @@ The summary page is configurable by adding the following to your `.env` file:
 |             | machine_info_2                                                             |
 |             | hardware_detail                                                            |
 |             | software_detail                                                            |
+| mdm_status  | mdm_status_detail                                                             |
 | network     | network_detail                                                             |
 | security    | security_detail (or securtity_detail if you haven't pulled the latest wip) |
 | timemachine | timemachine_detail                                                         |
