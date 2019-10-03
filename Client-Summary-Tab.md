@@ -1,4 +1,4 @@
-The summary page is configurable by setting
+The summary page is configurable by adding the following to your `.env` file:
 
 `CLIENT_DETAIL_WIDGETS="machine_info_1, machine_info_2, comment_detail, hardware_detail, software_detail, storage_detail, *"`
 
