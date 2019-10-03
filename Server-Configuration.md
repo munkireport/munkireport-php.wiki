@@ -89,6 +89,11 @@ When false, all modules will be shown in the interface, this setting defaults to
 HIDE_INACTIVE_MODULES=FALSE
 ```
 
+### Client Summary Tab
+
+As of MunkiReport 5.1.0, the client summary tab is configurable. Please see [[Client Summary Tab]] for how to configure.
+
+
 ### Authentication
 
 Currently six authentication methods are supported.
