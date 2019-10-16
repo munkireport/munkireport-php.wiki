@@ -31,6 +31,11 @@ For MunkiReport to install the needed dependencies, composer must be installed. 
 composer install --no-dev --no-suggest
 ```
 
+Note: if you have followed the above linked instructions for a local install of composer, you will need to run specifying the file name, as such:
+```sh
+./composer.phar install --no-dev --no-suggest
+```
+
 ## Run migrations
 
 The admin must manually trigger a database migration. That can be done two ways:
