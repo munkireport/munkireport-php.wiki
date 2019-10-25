@@ -80,6 +80,12 @@ sudo rm /Library/Preferences/MunkiReport.plist
 
 # remove pkgreceipt
 sudo pkgutil --forget com.github.munkireport
+
+#unload LaunchDaemon
+sudo launchctl unload /Library/LaunchDaemons/com.github.munkireport.runner.plist
+
+#remove LaunchDaemon
+sudo rm /Library/LaunchDaemons/com.github.munkireport.runner.plist
 ```
 
 ## Troubleshooting client scripts
