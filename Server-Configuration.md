@@ -96,7 +96,7 @@ As of MunkiReport 5.1.0, the client summary tab is configurable. Please see [[Cl
 
 ### Authentication
 
-Currently six authentication methods are supported.
+Currently five authentication methods are supported.
 
 * "LOCAL": [[Local authentication]]
 * "NOAUTH": [[No authentication]]
@@ -109,7 +109,7 @@ Currently six authentication methods are supported.
 Authentication providers are checked by specifying the type in the `AUTH_METHODS` array
 
 ```sh
-AUTH_METHODS="SAML,LDAP,AD"
+AUTH_METHODS="SAML,NETWORK,AD"
 ```
 _You must specify an option with `AUTH_METHODS` to enable it!_
 
