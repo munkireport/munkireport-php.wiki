@@ -30,3 +30,11 @@ location /report {
 If you receive the following error:
 
 ```sh
+ERROR: https://xxx.xxx.com/index.php?/report/check_in failed, HTTP returncode 413 (request too large)
+```
+
+Edit the `client_max_body_size` in your NGINX config:
+
+```sh
+client_max_body_size 25MB;
+```
