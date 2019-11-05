@@ -24,3 +24,9 @@ location /report {
     }
 }
 ```
+
+## Troubleshooting
+
+If you receive the following error:
+
+```sh
