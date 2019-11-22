@@ -206,7 +206,7 @@ CURL_CMD="/usr/bin/curl, --fail, --silent, --show-error, --insecure"
 
 ### Apps to Track
 
-Applications to track for the App Versions Report can be listed in the .env file as well. Note that a `%` wildcard can be used if the app comes in various name variations. Example:
+Applications to track for the App Versions Report can be listed in the .env file as well. Note that a `%` wildcard can be used if the app comes in various name variations (i.e. `Adobe Photoshop%`). Example:
 
 ```sh
 APPS_TO_TRACK="VMware Fusion, Safari, VMWare Horizon Client, Creative Cloud, Cisco Jabber, Google Chrome, Microsoft Outlook, Microsoft Word, Microsoft Excel, Adobe Lightroom, Lockdown Browser, Audacity, Keynote, Pages, Numbers, Adobe Acrobat, Adobe Photoshop%, Adobe InDesign%, VirtualBox, Microsoft Teams, Managed Software Center, FileMaker Pro"
