@@ -204,6 +204,14 @@ Define path to the curl binary and add options this is used by the installer scr
 CURL_CMD="/usr/bin/curl, --fail, --silent, --show-error, --insecure"
 ```
 
+### Apps to Track
+
+Applications to track for the App Versions Report can be listed in the .env file as well. Note that a `%` wildcard can be used if the app comes in various name variations. Example:
+
+```sh
+APPS_TO_TRACK="VMware Fusion, Safari, VMWare Horizon Client, Creative Cloud, Cisco Jabber, Google Chrome, Microsoft Outlook, Microsoft Word, Microsoft Excel, Adobe Lightroom, Lockdown Browser, Audacity, Keynote, Pages, Numbers, Adobe Acrobat, Adobe Photoshop%, Adobe InDesign%, VirtualBox, Microsoft Teams, Managed Software Center, FileMaker Pro"
+```
+
 ### Modules
 
 By default munkireport will only install 3 basic reporting modules: munkireport, managed installs and disk_report. If you want the client to report on more items, visit:
@@ -224,14 +232,6 @@ A module search path can be configured to facilitate custom modules. Example:
 
 ```sh
 MODULE_SEARCH_PATHS=/full/path/to/custom-modules
-```
-
-#### Apps to Track
-
-Applications to track for the App Versions Report can be listed in the .env file as well. Note that a `%` wildcard can be used if the app comes in various name variations. Example:
-
-```sh
-APPS_TO_TRACK="VMware Fusion, Safari, VMWare Horizon Client, Creative Cloud, Cisco Jabber, Google Chrome, Microsoft Outlook, Microsoft Word, Microsoft Excel, Adobe Lightroom, Lockdown Browser, Audacity, Keynote, Pages, Numbers, Adobe Acrobat, Adobe Photoshop%, Adobe InDesign%, VirtualBox, Microsoft Teams, Managed Software Center, FileMaker Pro"
 ```
 
 #### Help page URL
