@@ -226,6 +226,14 @@ A module search path can be configured to facilitate custom modules. Example:
 MODULE_SEARCH_PATHS=/full/path/to/custom-modules
 ```
 
+#### Apps to Track
+
+Applications to track for the App Versions Report can be listed in the .env file as well. Note that a `%` wildcard can be used if the app comes in various name variations. Example:
+
+```sh
+APPS_TO_TRACK="VMware Fusion, Safari, VMWare Horizon Client, Creative Cloud, Cisco Jabber, Google Chrome, Microsoft Outlook, Microsoft Word, Microsoft Excel, Adobe Lightroom, Lockdown Browser, Audacity, Keynote, Pages, Numbers, Adobe Acrobat, Adobe Photoshop%, Adobe InDesign%, VirtualBox, Microsoft Teams, Managed Software Center, FileMaker Pro"
+```
+
 #### Help page URL
 
 Display a help button. Example:
