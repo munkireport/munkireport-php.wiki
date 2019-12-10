@@ -36,6 +36,8 @@ Apart from munki clients doing reporting, MunkiReport relies on:
 * Starting with MunkiReport version 3, PHP > version 7.0.27 is required.
 * If using MySQL, version 5.7 or higher is recommended.
 
+**PHP 4.7 seems to introduce an incompatibility with the current kiss_mvc framework. It is recommended to not upgrade at this time.**
+
 ### Client side
 
 A Client running munki and Mac OS X 10.6 and up
