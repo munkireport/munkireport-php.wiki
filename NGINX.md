@@ -7,7 +7,7 @@ Be sure to install these packages: `apt-get install php-fpm php-xml php-sqlite3 
 Assuming you have setup the proper symbolic link in the webroot:
 
 ```sh
-ln -s /path/to/web/root/report /path/to/munkireport/public
+ln -s /path/to/munkireport/public /path/to/web/root/report
 ```
 
 The following location block should work to serve MunkiReport out of the `/report` subdirectory:
