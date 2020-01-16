@@ -2,5 +2,5 @@ Visit `/index.php?/auth/generate` and put the downloaded `.yml` file into the `l
 Don't forget to set
 
 ```
-AUTH_METHODS="LOCAL"
+AUTH_METHODS=LOCAL
 ```
