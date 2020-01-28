@@ -39,6 +39,7 @@
 * [[General Upgrade Procedures]]
 * [[How to Upgrade Versions]]
 * [[Troubleshooting Upgrades]]
+* [Migrating sqlite to MySQL](Migrating-your-MR-database-from-SQLite-to-MySQL)
 
 ### Modules
 
