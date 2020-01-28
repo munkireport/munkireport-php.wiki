@@ -14,40 +14,44 @@ $ touch /munkireport/storage/frameworks/down
 ```
 * Ensure no process is still connected to the database
 
-```
+```sh
 fuser /munkireport/app/db/db/sqlite
 ```
+
 * Create a .sql dump of the database
 
-```
+```sh
 sqlite3 db.sqlite .dump > filename.sql
 ```
 
 * Ensure **mysql** is installed on your server and port 3306 is open. 
 * If you haven't setup a 'root' password, you can find the temporary password as below 
  
-```
+```sh
 grep 'temporary password' /var/log/mysqld.log
 ```
+
 * Connect as 'root' using the temporary password and reset it to one of your choice
 
 
-```
+```sql
 mysql -u root -p
 
 mysql> ALTER USER 'root'@'localhost' IDENTIFIED BY 'MyNewPass';
 ```
+
 * Create a new MySQL DB called **munkireport**
 
-```
+```sql
 mysql> CREATE DATABASE munkireport;
 ```
+
 * Edit the .env file to use your newly created **munkireport** DB
 * Run migrations (this will test the connection to the DB and create a valid schema)
 
 > If you get an error saying "The server requested authentication method unknown to the client", this can be resolved by running the followin within mysql (where ~password~ is your new root password).
 
-> ```
+> ```sql
 > ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 > ```
 
@@ -62,7 +66,7 @@ To seperate the file into easier table specific queries, do a find all on 'CREAT
 
 All files you generate should start and end with the following syntax:
 
-```
+```sql
 BEGIN;
 INSERT INTO `<table_name>` ...
 INSERT INTO `<table_name>` ...
@@ -80,19 +84,20 @@ Time taken for each query will vary based on file size. For us a 400MB query too
 
 **note** You *do not* need to run a query against the `migration` table. Also, keep an eye out for other tables like *machine_group_orig* that no longer exist. 
 
-If you get truncation errors while running teh query, you can add the following to your .sql file just after the BEGIN statement. 
+If you get truncation errors while running the query, you can add the following to your .sql file just after the BEGIN statement. 
 
-```
+```sql
 SET @@global.sql_mode= '';
 ```
 
 Tip from @tuxudo : Emptying the `hash` table will force all clients to reupload all their data to the server. 
 
-```
+```sql
 $ mysql -u root -p
 mysql> USE munkireport;
 mysql> TRUNCATE TABLE hash;
 mysql> \q
-````
+```
+
 Once all your queries are complete re-run migrations against the database. Now bring MunkiReport out of maintenance mode. 
 
