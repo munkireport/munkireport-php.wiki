@@ -49,7 +49,7 @@ mysql> CREATE DATABASE munkireport;
 * Edit the .env file to use your newly created **munkireport** DB
 * Run migrations (this will test the connection to the DB and create a valid schema)
 
-> If you get an error saying "The server requested authentication method unknown to the client", this can be resolved by running the followin within mysql (where *password* is your new root password).
+> If you get an error saying "The server requested authentication method unknown to the client", this can be resolved by running the following within mysql (where *password* is your new root password).
 
 > ```sql
 > ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
