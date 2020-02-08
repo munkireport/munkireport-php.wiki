@@ -107,3 +107,10 @@ else {
     } php?>">
 </div>
 ```
+
+or in short code:
+
+```php
+<div class="col-md-<?php echo isset($size)?$size:'2'?>">
+</div>
+```
