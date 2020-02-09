@@ -113,6 +113,6 @@ AUTH_SAML_ALLOWED_GROUPS="manager@samltest.id"
 
 You will need to let SAMLtest.id know about your site by linking to/uploading your metadata as mentioned above.
 
-Authenticating as `rick` will let you in, `morty` and `sheldon` will result in an unauthorised message.
+Authenticating as `rick` will let you in because he's in the `manager@samltest.id` group, authenticating as `morty` and `sheldon` will result in an unauthorised message as they are not in a proper group.
 
 
