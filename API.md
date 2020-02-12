@@ -106,7 +106,7 @@ If you need the data in Comma Separated Value format (csv), you could alter the 
 import requests
 import csv, json, sys
 
-base_url='https://munki.cmich.edu/report/index.php?'
+base_url='https://domain.example.com/report/index.php?'
 login='tim_apple'
 password=''
 
