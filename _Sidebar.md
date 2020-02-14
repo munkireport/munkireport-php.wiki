@@ -25,6 +25,7 @@
   * [[Local Authentication]]
   * [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
   * [[SAML Authentication]]
+    * [[Shibboleth, CAS, ADFS Setup]]
   * [[Network Authentication]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
