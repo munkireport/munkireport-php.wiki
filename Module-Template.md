@@ -53,7 +53,7 @@ These define how the module is deployed to the client, and how exactly the clien
 
 * `install.sh` - how the script is deployed/installed
 * `uninstall.sh` - how the script is uninstalled
-* `system_version.sh` - defaults to shell script, but this could be python or any other type of script that can gather data and store it in a file to ship to the server. The result should be a file in the `/usr/local/munki/preflight.d/cache` directory. Alternatively, the `install.sh` can simply point to an external file (for things that do not change).
+* `system_version.sh` - defaults to shell script, but this could be python or any other type of script that can gather data and store it in a file to ship to the server. The result should be a file in the `/usr/local/munkireport/preflight.d/cache` directory. Alternatively, the `install.sh` can simply point to an external file (for things that do not change).
 
 #### Views
 
