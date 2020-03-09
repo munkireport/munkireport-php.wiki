@@ -1,3 +1,5 @@
+This guide is meant to inform you of the major changes that have occurred for each major version change. If you are upgrading from 2.x or 3.x, it is best to read through this document so that you are aware of what will be changing. For instructions on performing the upgrade, please see the [[General Upgrade Procedures]].
+
 ## Version 4.x -> 5.x
 
 This release changes the way MunkiReport runs on the client. MunkiReport now has it's own launchDaemon, which means that it will no longer take up time when munki runs it's pre- and postflight scripts.
