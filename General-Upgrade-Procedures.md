@@ -14,7 +14,7 @@
 * [Clear your cache and HTML5 local storage](#clear-your-cache-and-html5-local-storage)
 * [Create Client Installer Package](#create-client-installer-package)
 
-If you are upgrading MunkiReport from older versions (2.x, 3.x), before performing the upgrade, please read through [[How to Upgrade Versions]], so that you are aware of the configuration changes that need to happen with each version.
+_If you are upgrading MunkiReport from older versions (2.x, 3.x), before performing the upgrade, please read through [[How to Upgrade Versions]], so that you are aware of the configuration changes that need to happen with each version._
 
 ## Maintenance Mode
 
