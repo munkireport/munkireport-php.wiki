@@ -1,4 +1,4 @@
-This guide is meant to inform you of the major changes that have occurred for each major version change. If you are upgrading from 2.x or 3.x, it is best to read through this document so that you are aware of what will be changing. For instructions on performing the upgrade, please see the [[General Upgrade Procedures]].
+_This guide is meant to inform you of the changes that have occurred for each major version change. If you are upgrading from 2.x or 3.x, it is best to read through this document so that you are aware of what configuration settings will need to be updated. **For instructions on performing the upgrade**, please see the [[General Upgrade Procedures]]._
 
 ## Version 4.x -> 5.x
 
