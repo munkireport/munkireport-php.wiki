@@ -13,7 +13,7 @@ Click on the 'munkireport-4.x.x.zip' Download to get the latest version. Unpack 
 Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal window, we need to step inside the downloaded munkireport folder. Type
 
 ```sh
-cd ~/Downloads/munkireport-php-v4/
+cd ~/Downloads/munkireport-php-v5/
 ```
 
 ## Create the config file
@@ -65,7 +65,7 @@ sudo managedsoftwareupdate
 or
 
 ```sh
-sudo /usr/local/munki/preflight && /usr/local/munki/postflight
+sudo /usr/local/munkireport/munkireport-runner
 ```
 
 to populate your munkireport server with client data
