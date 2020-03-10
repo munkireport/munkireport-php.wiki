@@ -74,6 +74,8 @@ Make a copy of `config.php`, `.env` and `composer.local.json` and store them in 
 cp {config.php,.env,composer.local.json} /tmp
 ```
 
+Note: if you have a local user you will have to back that yml file as well from the local/users folder. 
+
 ## Upgrade
 
 ### Use git
