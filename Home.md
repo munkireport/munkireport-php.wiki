@@ -18,7 +18,7 @@ To search this wiki use the "Search" field in the GitHub navigation bar above. T
 
 ## Details
 
-See the [Quick Demo](Quick-Demo-v4) for a walk-through of setting up a functional MunkiReport server. This is a quick and easy way to get started with MunkiReport, and is a recommended starting point for people new to MunkiReport.
+See the [Quick Demo](Quick-Demo) for a walk-through of setting up a functional MunkiReport server. This is a quick and easy way to get started with MunkiReport, and is a recommended starting point for people new to MunkiReport.
 
 ## Setup
 
