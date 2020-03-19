@@ -168,3 +168,11 @@ AUTH_AD_ALLOWED_GROUPS="employees"
 You can login as `employee` or as `Helpdesk`, all passwords are `Secret123`
 
 The user `employee` should be able to log in. The user `helpdesk` is unauthorised because it's not a member of the group `employees`
+
+# Troubleshooting
+
+If you turn on debug mode `DEBUG=TRUE` in `.env`
+AUTH_AD will write a log in:
+```
+/storage/logs/auth.log
+```
