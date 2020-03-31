@@ -14,13 +14,14 @@ To get data out of Munkireport there is a Datatables API that is also used for t
 #
 # Author: Arjen van Bochoven
 # Date: 2015-11-06
+# Modified: 2020-03-31 Added CSRF support
 
 # Retrieve data from munkireport
 # DEBUG=1
-MR_BASE_URL='https://yourmunkireportserver/index.php?'
+MR_BASE_URL='http://localhost:8888/index.php?'
 MR_DATA_QUERY='/datatables/data'
-MR_LOGIN='datauser'
-MR_PASSWORD='secretpassword'
+MR_LOGIN='test'
+MR_PASSWORD='test'
 
 CLIENT_COLUMNS=(
     "machine.serial_number"
@@ -50,12 +51,13 @@ columns_to_query()
 # Authenticate and capture cookie
 if [ $DEBUG ]; then echo 'Authenticating to munkireport..'; fi
 COOKIE_JAR=$(curl -s --cookie-jar - --data "login=${MR_LOGIN}&password=${MR_PASSWORD}" ${MR_BASE_URL}/auth/login)
-SESSION_COOKIE=$(echo $COOKIE_JAR | sed 's/.*PHPSESSID /PHPSESSID=/')
+SESSION_COOKIE=$(echo $COOKIE_JAR | sed -n 's/.*PHPSESSID /PHPSESSID=/p')
+CSRF_TOKEN=$(echo "$COOKIE_JAR" | sed -n 's/.*CSRF-TOKEN[[:space:]]/X_CSRF_TOKEN: /p')
 
 # Retrieve data with session cookie
 columns_to_query CLIENT_COLUMNS[@]
 if [ $DEBUG ]; then echo 'Retrieving client data..'; fi
-echo $(curl -s --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR_BASE_URL}${MR_DATA_QUERY})
+echo $(curl -s -H "$CSRF_TOKEN" --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR_BASE_URL}${MR_DATA_QUERY})
 ```
 
 ### Python Version using Requests
