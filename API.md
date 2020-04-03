@@ -53,7 +53,7 @@ columns_to_query()
 # Authenticate and capture cookie
 if [ $DEBUG ]; then echo 'Authenticating to munkireport..'; fi
 COOKIE_JAR=$(curl -s --cookie-jar - --data "login=${MR_LOGIN}&password=${MR_PASSWORD}" ${MR_BASE_URL}/auth/login)
-SESSION_COOKIE=$(echo $COOKIE_JAR | sed -n 's/.*PHPSESSID /PHPSESSID=/p')
+SESSION_COOKIE=$(echo $COOKIE_JAR | sed -n 's/.*PHPSESSID[[:space:]]/PHPSESSID=/p')
 CSRF_TOKEN=$(echo "$COOKIE_JAR" | sed -n 's/.*CSRF-TOKEN[[:space:]]/X_CSRF_TOKEN: /p')
 
 # Retrieve data with session cookie
