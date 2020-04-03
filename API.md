@@ -83,8 +83,8 @@ columns = [
 ]
 
 # authenticate and get a session cookie
-auth_url = "{0}/auth/login".format(base_url)
-query_url = "{0}/datatables/data".format(base_url)
+auth_url = f"{base_url}/auth/login"
+query_url = f"{base_url}/datatables/data"
 session = requests.Session()
 auth_request = session.post(auth_url, data={"login": login, "password": password})
 
@@ -96,7 +96,7 @@ headers = {"x-csrf-token": session.cookies["CSRF-TOKEN"]}
 
 
 def generate_query():
-    q = {"columns[{0}][name]".format(i): c for i, c in enumerate(columns)}
+    q = {f"columns[{i}][name]": c for i, c in enumerate(columns)}
     return q
 
 
