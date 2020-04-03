@@ -64,14 +64,15 @@ echo $(curl -s -H "$CSRF_TOKEN" --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR
 
 ### Python Version using Requests
 ```python
+#!/usr/bin/env python3
 #!/usr/bin/python
 import requests
 
-base_url='https://munkireport.example.com/index.php?'
-login=''
-password=''
+base_url = "https://munkireport.example.com/index.php?"
+login = ""
+password = ""
 
-columns=[
+columns = [
     "machine.serial_number",
     "machine.hostname",
     "machine.machine_desc",
@@ -79,29 +80,29 @@ columns=[
     "reportdata.console_user",
     "machine.os_version",
     "reportdata.remote_ip",
-    "munkireport.manifestname"
+    "munkireport.manifestname",
 ]
 
 # authenticate and get a session cookie
-auth_url ='{0}/auth/login'.format(base_url)
-query_url='{0}/datatables/data'.format(base_url)
+auth_url = "{0}/auth/login".format(base_url)
+query_url = "{0}/datatables/data".format(base_url)
 session = requests.Session()
-auth_request = session.post(auth_url, data={'login': login, 'password': password})
+auth_request = session.post(auth_url, data={"login": login, "password": password})
 
 if auth_request.status_code != 200:
-    print 'Invalid url!'
+    print("Invalid url!")
     raise SystemExit
 
-headers = {
-    'x-csrf-token': session.cookies['CSRF-TOKEN']
-}
+headers = {"x-csrf-token": session.cookies["CSRF-TOKEN"]}
+
 
 def generate_query():
-    q = {'columns[{0}][name]'.format(i): c for i, c in enumerate(columns)}
+    q = {"columns[{0}][name]".format(i): c for i, c in enumerate(columns)}
     return q
 
+
 query_data = session.post(query_url, data=generate_query(), headers=headers)
-print query_data.json()
+print(query_data.json())
 ```
 
 ## Convert to CSV
