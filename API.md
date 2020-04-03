@@ -93,8 +93,6 @@ if auth_request.status_code != 200:
     raise SystemExit
 
 headers = {"x-csrf-token": session.cookies["CSRF-TOKEN"]}
-
-
 def generate_query():
     q = {f"columns[{i}][name]": c for i, c in enumerate(columns)}
     return q
