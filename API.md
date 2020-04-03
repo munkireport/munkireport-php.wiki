@@ -92,11 +92,15 @@ if auth_request.status_code != 200:
     print 'Invalid url!'
     raise SystemExit
 
+headers = {
+    'x-csrf-token': session.cookies['CSRF-TOKEN']
+}
+
 def generate_query():
     q = {'columns[{0}][name]'.format(i): c for i, c in enumerate(columns)}
     return q
 
-query_data = session.post(query_url, data=generate_query())
+query_data = session.post(query_url, data=generate_query(), headers=headers)
 print query_data.json()
 ```
 
