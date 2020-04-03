@@ -65,7 +65,6 @@ echo $(curl -s -H "$CSRF_TOKEN" --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR
 ### Python Version using Requests
 ```python
 #!/usr/bin/env python3
-#!/usr/bin/python
 import requests
 
 base_url = "https://munkireport.example.com/index.php?"
