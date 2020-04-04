@@ -1,6 +1,6 @@
 To get data out of Munkireport there is a Datatables API that is also used for the listing reports. To help you get started use the small shell script or python script below. To get the data to CSV format, pipe the output to JSON to CSV parser (see below).
 
-Note: starting with MunkiReport v7.3.1 you need to send a CSRF token with the API request. Check the Shell script below for the details.
+Note: starting with MunkiReport v5.3.1 you need to send a CSRF token with the API request. Check the Shell script below for the details.
 
 ### Shell Version
 ```sh
