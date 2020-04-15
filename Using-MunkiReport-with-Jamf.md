@@ -8,7 +8,7 @@ _Note that for clients to check in, the [[MunkiReport client package|Client setu
 
 ## Creating the Script in Jamf
 
-In Jamf, navigate to Settings : Computer Management : Scripts and create a new script for MunkiReport.
+In Jamf, navigate to `Settings : Computer Management : Scripts` and create a new script for MunkiReport.
 
 Name the script and fill out any other optional fields, and select Python as the script type.
 
@@ -16,7 +16,7 @@ For the script contents, use the entire [`postflight` script](https://github.com
 
 ## Creating the Policy in Jamf
 
-In Jamf, navigate to Computers : Policies and create a new policy for triggering MunkiReport.
+In Jamf, navigate to `Computers : Policies` and create a new policy for triggering MunkiReport.
 
 Set the policy to trigger when desired. It is recommended that this be "Recurring Check-In", but that may be dependent on the current frequency of this check in. 
 
