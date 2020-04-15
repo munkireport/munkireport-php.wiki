@@ -16,6 +16,7 @@
 * [Database](MunkiReport-Database)
   * [SQLite](MunkiReport-Database#SQLite)
   * [MySQL](MunkiReport-Database#MySQL)
+* [[Jamf|Using MunkiReport with Jamf]]
 
 ### Server Configuration
 
