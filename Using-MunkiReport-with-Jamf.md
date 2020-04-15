@@ -2,7 +2,7 @@ As of MunkiReport v.5, MunkiReport does not require the installation of Munki to
 
 ***
 
-_Note that for clients to check in, the [[MunkiReport client package|Client setup]] must be installed on the machines in order for the script below to function. This can be distributed via Jamf as well, but distributing a package via Jamf is out of the scope of this article._
+_Note that for clients to check in, a MunkiReport server must be [[setup|Server Setup]] and the [[MunkiReport client package|Client setup]] must be installed on the machines in order for the script below to function. This can be distributed via Jamf as well, but distributing a package via Jamf is out of the scope of this article._
 
 ***
 
