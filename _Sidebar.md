@@ -81,6 +81,7 @@
 * [[API]]
 * [[Models, Views, Controllers]]
 * [[Module listings]]
+* [[Widget templates]]
 
 ### Legacy (v2.x)
 
