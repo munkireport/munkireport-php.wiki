@@ -28,7 +28,7 @@ New YAML style:
 
 ```yaml
 client_tabs:
-    MODULE:
+    MODULE-tab:
         view: MODULE_tab
         i18n: MODULE.title
 listings:
