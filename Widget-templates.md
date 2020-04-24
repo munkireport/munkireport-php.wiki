@@ -27,3 +27,40 @@ icon: fa-laptop
 listing_link: /show/listing/machine/hardware
 search_key: label
 ```
+
+## Bargraph Widget
+
+####
+
+```yaml
+type: bargraph
+widget_id: memory-widget
+api_url: /module/machine/get_memory_stats
+i18n_title: machine.memory.title
+icon: fa-lightbulb-o
+listing_link: /show/listing/machine/hardware
+label_modifier: label + ' GB'
+search_component: encodeURIComponent('memory = ') + parseInt(label) + 'GB'
+margin: {left: 70}
+```
+
+## Button widget
+
+```yaml
+type: button
+widget_id: installed-memory-widget
+api_url: /module/machine/get_memory_stats/button
+i18n_title: warranty.installed_memory_title
+listing_link: /show/listing/machine/hardware
+icon: fa-tasks
+buttons:
+  - label: < 4GB
+    search_component: memory < 4GB 
+    class: btn-danger  
+  - label: 4GB + 
+    search_component: 4GB memory 7GB 
+    class: btn-warning
+  - label: 8GB + 
+    search_component: memory > 7GB 
+    class: btn-success
+```
