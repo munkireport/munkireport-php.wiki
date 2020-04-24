@@ -133,4 +133,6 @@ search_key: item1
     * scrollbox
     * button
     * table
-
+* url_type:
+* i18nEmptyResult:
+* badge:
