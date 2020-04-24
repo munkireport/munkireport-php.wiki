@@ -1,5 +1,12 @@
 Converting modules to a YAML format will make things more portable and hopefully more secure. It will also lower the barrier for the creation of simple modules without the need for a deep understanding of php/javascript.
 
+Currently the following files can be transitioned to YAML:
+* provides.php
+* report.php
+* listing.php
+* widget.php
+* detail_widget.php
+
 ## `provides.php` to `provides.yml`
 
 Original php file:
@@ -136,3 +143,70 @@ search_key: item1
 * url_type:
 * i18nEmptyResult:
 * badge:
+
+## `detail_widget.php` to `detail_widget.yml`
+
+Original php file:
+
+```php
+<div class="col-lg-4">
+    <h4 data-i18n="disk_report.storage"></h4>
+    <table id="disk_report_detail" class="table"></table>
+</div>
+
+<!-- Detail widget data comes from the storage_tab -->
+
+```
+
+or
+
+```php
+<div class="col-lg-4">
+     <h4><i class="fa fa-clock-o"></i> <span data-i18n="timemachine.timemachine"></span></h4>
+     <table class="mr-timemachine-table">
+     </table>
+ </div>
+
+  <script>
+
+ $(document).on('appReady', function(e, lang) {
+
+ });
+
+ </script> 
+```
+
+
+New YAML style:
+
+```yaml
+type: table
+i18n_title: disk_report.storage
+table_id: disk_report_detail
+table:
+# Detail widget data comes from the storage_tab
+```
+
+or 
+
+```yaml
+type: table
+i18n_title: timemachine.timemachine
+table_id: timemachine_detail
+icon: fa-clock-o
+table:
+    - i18n_header: backup.last_success
+      class: timemachine-last_success
+    - i18n_header: backup.duration
+      class: timemachine-duration
+    - i18n_header: backup.last_failure_msg
+      class: timemachine-last_failure_msg
+    - i18n_header: backup.last_failure
+      class: timemachine-last_failure
+    - i18n_header: backup.location_name
+      class: timemachine-location_name
+    - i18n_header: backup.destinations
+      class: timemachine-destinations
+    - i18n_header: timemachine.result
+      class: timemachine-result
+```
