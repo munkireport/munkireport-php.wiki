@@ -50,6 +50,7 @@
   * [3rd Party/Beta Modules](Modules#unofficialbeta-modules)
 * [[Module Creation]]
   * [[Module Template]]
+* [Module YAML Conversion]
 
 ### Securing MunkiReport
 
