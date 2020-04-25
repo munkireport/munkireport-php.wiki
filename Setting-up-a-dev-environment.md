@@ -1,5 +1,54 @@
 To ease developing features for Munkireport, it is advised to set up a local development environment where you can test your code or the code written by others. The easiest way to do that is to run MunkiReport on your own Mac using `git` and the built-in `PHP` webserver.
 
+
+## Filesystem (macOS)
+
+The default filesystem on macOS is case insensitive and this has caused problems in the past when files are renamed. So for developers it's advised to add another APFS volume which is Case-sensitive using Disk Utility (or the diskutil command line tool `diskutil apfs addVolume disk1 'Case-sensitive APFS' MunkiReport`)
+You will end up with a case-sensitive volume that you can use to check out the MunkiReport sources.
+
+## git
+
+Although `git` is not necessary to develop for MunkiReport, it makes a lot of tasks easier. By default `git` is not installed on macOS, but there's a stub `git` command which prompts the user to install the 'Commandline Developer Tools'. Otherwise you can run `xcode-select --install` to install the Developer Tools.
+
+## Checking out the MunkiReport sources
+
+With `git` in place we can check out the MunkiReport sources:
+
+```
+cd /Volumes/MunkiReport # Or another place on the filesystem
+git clone https://github.com/munkireport/munkireport-php.git
+cd Munkireport-php # Step into the source directory
+git checkout wip # Switch to the development branch
+```
+
+## composer
+
+MunkiReport dependencies are manages by `composer`. This is a pretty large PHP script that is not included in the MunkiReport sources, but there's a handy script that will download and install the latest version of composer. Assuming you're still inside the source directory, run
+```
+./build/setup_composer.sh
+```
+This should set you up with `composer` in the root directory of Munkireport.
+Now we can use `composer` to pull in all dependencies:
+```
+./composer install
+```
+If everything went ok, you're set!
+
+## Migrate the database
+
+MunkiReport has a SQLite database preconfigured in the settings. To set it up run
+```
+php database/migrate.php
+```
+
+## Development web server
+
+PHP comes with a built in web server that you can use for development purposes. To start it, simply run the following command:
+```
+php -S 127.0.0.1:8000 -t public
+```
+
+
 ## Composer Settings
 
 Starting with version 3, a composer file was created to manage the dependencies of the project. With 3.3, the modules are now a part of the dependencies which makes managing the composer file more important.
