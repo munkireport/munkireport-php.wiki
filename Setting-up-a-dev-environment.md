@@ -15,10 +15,14 @@ Although `git` is not necessary to develop for MunkiReport, it makes a lot of ta
 With `git` in place we can check out the MunkiReport sources:
 
 ```
-cd /Volumes/Development # Or another place on the filesystem
+# Change to the place where you want to install MunkiReport
+cd /Volumes/Development 
+# Clone MunkiReport
 git clone https://github.com/munkireport/munkireport-php.git
-cd munkireport-php # Step into the source directory
-git checkout wip # Switch to the development branch
+# Step into the source directory
+cd munkireport-php
+# Switch to the development branch
+git checkout wip 
 ```
 
 ## composer
@@ -63,7 +67,7 @@ As we already have a volume where `munkireport-php` resides, we can add the `mod
 ```
 mkdir /Volumes/Development/modules # Or another place on the filesystem
 cd /Volumes/Development/modules
-# clone all modules that are in core
+# Clone all modules that are in core
 for i in ../munkireport-php/vendor/munkireport/*; do 
  git clone https://github.com/munkireport/$(basename $i); 
 done
