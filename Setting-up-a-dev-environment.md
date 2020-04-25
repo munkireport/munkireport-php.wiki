@@ -41,6 +41,13 @@ MunkiReport has a SQLite database preconfigured in the settings. To set it up ru
 php database/migrate.php
 ```
 
+## Prep `.env` for no authentication
+
+To run MunkiReport we need to provide at least one authentication method. The easiest is to configure the `NOAUTH` method which runs MunkiReport without authentication.
+```
+echo 'AUTH_METHODS="NOAUTH"' > .env
+```
+
 ## Development web server
 
 PHP comes with a built in web server that you can use for development purposes. To start it, simply run the following command:
