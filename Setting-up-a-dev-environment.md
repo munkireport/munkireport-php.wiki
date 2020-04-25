@@ -3,7 +3,7 @@ To ease developing features for Munkireport, it is advised to set up a local dev
 
 ## Filesystem (macOS)
 
-The default filesystem on macOS is case insensitive and this has caused problems in the past when files are renamed. So for developers it's advised to add another APFS volume which is Case-sensitive using Disk Utility (or the diskutil command line tool `diskutil apfs addVolume disk1 'Case-sensitive APFS' MunkiReport`)
+The default filesystem on macOS is case insensitive and this has caused problems in the past when files are renamed. So for developers it's advised to add another APFS volume which is Case-sensitive using Disk Utility (or the diskutil command line tool `diskutil apfs addVolume disk1 'Case-sensitive APFS' Development `)
 You will end up with a case-sensitive volume that you can use to check out the MunkiReport sources.
 
 ## git
@@ -15,15 +15,15 @@ Although `git` is not necessary to develop for MunkiReport, it makes a lot of ta
 With `git` in place we can check out the MunkiReport sources:
 
 ```
-cd /Volumes/MunkiReport # Or another place on the filesystem
+cd /Volumes/Development # Or another place on the filesystem
 git clone https://github.com/munkireport/munkireport-php.git
-cd Munkireport-php # Step into the source directory
+cd munkireport-php # Step into the source directory
 git checkout wip # Switch to the development branch
 ```
 
 ## composer
 
-MunkiReport dependencies are manages by `composer`. This is a pretty large PHP script that is not included in the MunkiReport sources, but there's a handy script that will download and install the latest version of composer. Assuming you're still inside the source directory, run
+MunkiReport dependencies are managed by `composer`. This is a pretty large PHP script that is not included in the MunkiReport sources, but there's a handy script that will download and install the latest version of composer. Assuming you're still inside the source directory, run
 ```
 ./build/setup_composer.sh
 ```
@@ -54,7 +54,24 @@ PHP comes with a built in web server that you can use for development purposes. 
 ```
 php -S 127.0.0.1:8000 -t public
 ```
+You should able to visit http://127.0.0.1:8000 and see your MunkiReport dev instance.
 
+# Module development
+
+To do work on modules, it is easier to run them next to Munkireport-php. You can set up a `modules` directory that contains all the modules you want to work on and add the path to this directory to `.env`.
+As we already have a volume where `munkireport-php` resides, we can add the `modules` directory there.
+```
+mkdir /Volumes/Development/modules # Or another place on the filesystem
+cd /Volumes/Development/modules
+# clone all modules that are in core
+for i in ../munkireport-php/vendor/munkireport/*; do 
+ git clone https://github.com/munkireport/$(basename $i); 
+done
+```
+Now we can add the new module directory to `.env`
+```
+echo "MODULE_SEARCH_PATHS=/Volumes/Development/modules" >> /Volumes/Development/munkireport-php/.env
+```
 
 ## Composer Settings
 
