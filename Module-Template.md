@@ -30,13 +30,15 @@ awesome
     ├── install.sh
     └── uninstall.sh
 └── views
-    ├── system_version_listing.php
-    ├── system_version_report.php
-    └── system_version_widget.php
+    ├── system_version_listing.yml
+    ├── system_version_report.yml
+    ├── system_version_tab.php
+    └── system_version_widget.yml
 ├── system_version_controller.php
 ├── system_version_model.php
+├── system_version_processor.php
 ├── composer.json
-└── provides.php
+└── provides.yml
 ```
 
 #### Locales
@@ -53,11 +55,11 @@ These define how the module is deployed to the client, and how exactly the clien
 
 * `install.sh` - how the script is deployed/installed
 * `uninstall.sh` - how the script is uninstalled
-* `system_version.sh` - defaults to shell script, but this could be python or any other type of script that can gather data and store it in a file to ship to the server. The result should be a file in the `/usr/local/munkireport/preflight.d/cache` directory. Alternatively, the `install.sh` can simply point to an external file (for things that do not change).
+* `system_version.sh` - defaults to shell script, but this could be python or any other type of script that can gather data and store it in a file to ship to the server. The result should be a file in the `/usr/local/munkireport/scripts/cache` directory. Alternatively, the `install.sh` can simply point to an external file (for things that do not change).
 
 #### Views
 
-There are a number of different types of views, and a module can have as many or as little as you want. By default a listing, report, and widget are created by the `addmodule.sh` script. (The following list shows generally what they are used for, but the actual file that controls where they are defined is the `provides.php` file.)
+There are a number of different types of views, and a module can have as many or as little as you want. By default a listing, report, and widget are created by the `addmodule.sh` script. (The following list shows generally what they are used for, but the actual file that controls where they are defined is the `provides.yml` file.)
 
 * listing - will show up under the Listings heading
 * report - will show up under the Reports heading
@@ -72,6 +74,10 @@ The controller file defines how the data is parsed out of the database into a fo
 #### `system_version_model.php`
 
 The model file does the work of pulling the data out of the database.
+
+#### `system_version_processor.php`
+
+The processor file helps in ingesting the data that the client is sending into the database.
 
 #### `composer.json`
 
