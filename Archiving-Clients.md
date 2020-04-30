@@ -12,6 +12,22 @@ By default, archived machines are hidden from view. Users must select the filter
 
 ![Archive Filter](https://raw.githubusercontent.com/wiki/munkireport/munkireport-php/assets/pics/archive2.png)
 
+## API archiving endpoints
+
+There are two archiving endpoints that MunkiReport uses internally:
+
+### Update status
+
+You need to send a `POST` request to
+`/manager/update_status/[serial_number]`
+with a parameter `status` and a value of `1` to archive and `0` to unarchive
+
+### Bulk update status
+
+You need to send a `POST` request to 
+`/manager/bulk_update_status`
+with a parameter `days` and a value which is the number of days that the clients have to be inactive to get archived.
+
 ## Auto-archiving
 
 Currently there is not a built in way to automatically archive machines. An admin can use an [event schedule](https://dev.mysql.com/doc/refman/5.7/en/event-scheduler.html) in MySQL or a cronjob. The example scripts archive machines that have not checked in for 30 days. 
