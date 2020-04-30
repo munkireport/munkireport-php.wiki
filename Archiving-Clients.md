@@ -1,0 +1,31 @@
+Archiving clients is available in MunkiReport 5.4.0 and above.
+
+Archiving a machine is currently limited to the client tab page. A button is available that will archive or unarchive a machine. A Status item was also added to the Summary tab that will show `"In use"` or `"Archived"`.
+
+![Archive Tab View](https://raw.githubusercontent.com/joncrain/munkireport-php/images/docs/wiki_images/archive1.png)
+
+Archiving a machine will change the status of the `archive_status` column in the `reportdata` table. Once a machine checks in again, the status will automatically change to `"In use"`. 
+
+## Filtering
+
+By default, archived machines are hidden from view. Users must select the filter and choose `"Show archived"` to view the archived machines along with unarchived. To view _only_ archived machines, choose `"Only show archived"`.
+
+![Archive Filter](https://raw.githubusercontent.com/joncrain/munkireport-php/images/docs/wiki_images/archive2.png)
+
+## Auto-archiving
+
+Currently there is not a built in way to automatically archive machines. An admin can use an [event schedule](https://dev.mysql.com/doc/refman/5.7/en/event-scheduler.html) in MySQL or a cronjob. The example scripts archive machines that have not checked in for 30 days. 
+
+Example MySQL script:
+
+```sql
+update reportdata set archive_status = 1
+where timestamp < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL 30 DAY));
+```
+
+Example SQLite script:
+
+```sql
+update reportdata set archive_status = 1
+where timestamp < strftime('%s','now','-30 days')
+```
