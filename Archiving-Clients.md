@@ -38,7 +38,7 @@ mysql -uusername -ppassword < /path/to/archive_machines.sql
 
 Example using Event Schedule in MySQL: (untested)
 
-```sh
+```sql
 SET GLOBAL event_scheduler = ON;
 
 CREATE EVENT archive_machines
