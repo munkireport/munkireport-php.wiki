@@ -29,3 +29,21 @@ Example SQLite script:
 update reportdata set archive_status = 1
 where timestamp < strftime('%s','now','-30 days')
 ```
+
+Save as `archive_machines.sql` and then call as a cron job with: (untested)
+
+```sh
+mysql -uusername -ppassword < /path/to/archive_machines.sql
+```
+
+Example using Event Schedule in MySQL: (untested)
+
+```sh
+SET GLOBAL event_scheduler = ON;
+
+CREATE EVENT archive_machines
+ON SCHEDULE EVERY 1 DAY
+STARTS '2020-04-30 00:00:00'
+DO
+update reportdata set archive_status = 1 where timestamp < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL 30 DAY));
+```
