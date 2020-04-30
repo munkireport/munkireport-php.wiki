@@ -2,7 +2,7 @@ Archiving clients is available in MunkiReport 5.4.0 and above.
 
 Archiving a machine is currently limited to the client tab page. A button is available that will archive or unarchive a machine. A Status item was also added to the Summary tab that will show `"In use"` or `"Archived"`.
 
-![Archive Tab View](https://raw.githubusercontent.com/joncrain/munkireport-php/images/docs/wiki_images/archive1.png)
+![Archive Tab View](https://raw.githubusercontent.com/wiki/munkireport/munkireport-php/assets/pics/archive1.png)
 
 Archiving a machine will change the status of the `archive_status` column in the `reportdata` table. Once a machine checks in again, the status will automatically change to `"In use"`. 
 
@@ -10,7 +10,7 @@ Archiving a machine will change the status of the `archive_status` column in the
 
 By default, archived machines are hidden from view. Users must select the filter and choose `"Show archived"` to view the archived machines along with unarchived. To view _only_ archived machines, choose `"Only show archived"`.
 
-![Archive Filter](https://raw.githubusercontent.com/joncrain/munkireport-php/images/docs/wiki_images/archive2.png)
+![Archive Filter](https://raw.githubusercontent.com/wiki/munkireport/munkireport-php/assets/pics/archive2.png)
 
 ## Auto-archiving
 
