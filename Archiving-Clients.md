@@ -26,7 +26,7 @@ with a parameter `status` and a value of `1` to archive and `0` to unarchive
 
 You need to send a `POST` request to 
 `/manager/bulk_update_status`
-with a parameter `days` and a value which is the number of days that the clients have to be inactive to get archived.
+with a parameter `days` and a value which is the number of days that the clients have to be inactive to get archived. The minimum number of days is 1.
 
 ## Auto-archiving
 
