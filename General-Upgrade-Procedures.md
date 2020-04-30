@@ -142,4 +142,9 @@ Another option is to hold ⇧ (Shift) and click reload.
 
 ## Create Client Installer Package
 
-Once you update the server, the clients will need a new update package as well. Make sure to enable any new modules that you want to include before doing this step. Instructions are available on the [Client Setup](https://github.com/munkireport/munkireport-php/wiki/Client-setup) wiki page.
+A new client installer is only needed if one of two things are true:
+
+1. A new module is enabled/installed by the admin.
+2. A module that is in use has its install script changed. The install script is the script that runs on the client that pulls the information together to send to the server. Many times a module is updated while the install script does not change. Check the release notes for whether a module gets updated. 
+
+Once you update the server, and one of the above things are true, the clients will need a new update package as well. Make sure to enable any new modules that you want to include before doing this step. Instructions are available on the [Client Setup](https://github.com/munkireport/munkireport-php/wiki/Client-setup) wiki page.
