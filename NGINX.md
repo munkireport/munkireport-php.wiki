@@ -1,6 +1,28 @@
-# NGINX
+Be sure to install these packages: `apt-get install nginx php7.4 php7.4-fpm php7.4-xml php7.4-ldap php7.4-mbstring php7.4-zip unzip zip php-sqlite3 libcurl3-dev`
 
-Be sure to install these packages: `apt-get install php-fpm php-xml php-sqlite3 libcurl3-dev`
+## Example NGINX location
+
+Assuming you have setup the proper symbolic link in the webroot:
+
+```sh
+ln -s /path/to/munkireport/public /var/www/html/munkireport
+```
+
+```sh
+        root /var/www/html/munkireport;
+        index index.php index.html
+
+        location / {
+                try_files $uri $uri/ =404;
+        }
+
+        # pass PHP scripts to FastCGI server
+
+        location ~ \.php$ {
+                include snippets/fastcgi-php.conf;
+                fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        }
+```
 
 ## Example NGINX location block with subdirectory
 
