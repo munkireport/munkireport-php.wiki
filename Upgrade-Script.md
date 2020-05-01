@@ -1,6 +1,6 @@
 Newer versions of MunkiReport include an upgrade script for `git` installs located at `./build/mr_upgrade.py`. 
 
-It requires `python3.6`+ and also includes a requirements file at `./build/requirements.txt`
+It requires `python3.7`+ and also includes a requirements file at `./build/requirements.txt`
 
 To install the requirements file, run `pip3 install -r requirements.txt`
 
