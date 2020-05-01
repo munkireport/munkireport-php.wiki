@@ -52,7 +52,7 @@ Save as `archive_machines.sql` and then call as a cron job with: (untested)
 mysql -uusername -ppassword < /path/to/archive_machines.sql
 ```
 
-Example using Event Schedule in MySQL: (untested)
+Example using Event Schedule in MySQL:
 
 ```sql
 SET GLOBAL event_scheduler = ON;
