@@ -26,3 +26,4 @@ Below is a list of emoji that have been used and the releases they corresponded 
 | 3/28/20  | 5.3.4   |  🖼️  |
 | 4/2/20   | 5.3.5   |  🥠  |
 | 4/29/20  | 5.4.0   |  🧹  |
+| 4/30/20  | 5.4.1   |  🧽  |
