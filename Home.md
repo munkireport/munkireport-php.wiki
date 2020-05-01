@@ -57,9 +57,8 @@ If you're coming from an older version of MunkiReport, here's some instructions 
 
 One of the goals of this version of MunkiReport is to make it easier to extend the base install with your own data/widgets. Although there is still a lot of work to be done to make MunkiReport truly customizable, some things are in place to modify things.
 
+* [[Module Creation]]
 * [[How-to-create-a-widget]]
-* [[How-to-create-a-module]]
-
 
 ## Screenshots
 
