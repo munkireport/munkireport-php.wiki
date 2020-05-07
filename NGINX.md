@@ -10,7 +10,7 @@ ln -s /path/to/munkireport/public /var/www/html/munkireport
 
 ```sh
         root /var/www/html/munkireport;
-        index index.php index.html
+        index index.php index.html;
 
         location / {
                 try_files $uri $uri/ =404;
