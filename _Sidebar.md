@@ -83,6 +83,7 @@
 * [[Models, Views, Controllers]]
 * [[Module listings]]
 * [[Widget templates]]
+* [[Caching data]]
 
 ### Legacy (v2.x)
 
