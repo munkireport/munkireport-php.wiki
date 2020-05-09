@@ -21,7 +21,7 @@ munkireport\models\Cache::updateOrCreate(
 To retrieve the data
 
 ```php
-$value = Cache::select('value')
+$value = munkireport\models\Cache::select('value')
             ->where('module', 'the_name_of_your_module')
             ->where('property', 'name_of_key')
             ->value('value');
