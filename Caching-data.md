@@ -1,4 +1,4 @@
-Sometimes your module needs to cache some external data source. To help you do that, MunkiReport version v5.5 and up contains a Cache service.
+Sometimes your module needs to cache some external data source. To help you do that, MunkiReport version v5.5 and up contains a Cache service. It is a simple key value store and you need to supply the name of your module to prevent different modules overwriting each other's data.
 
 ## Usage
 
