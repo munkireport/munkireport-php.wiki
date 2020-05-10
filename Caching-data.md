@@ -1,8 +1,8 @@
-Sometimes your module needs to cache some external data source. To help you do that, MunkiReport version v5.5 and up contains a Cache model.
+Sometimes your module needs to cache some external data source. To help you do that, MunkiReport version v5.5 and up contains a Cache service.
 
 ## Usage
 
-To put data in the model, simply add this code:
+To store the data, add this code:
 
 ```php
 
