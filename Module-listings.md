@@ -61,12 +61,13 @@ Table is a list that contains the fields that you want in your table. Table entr
 ```yaml
 table:
     -
-        column: reportdata.long_username
-        i18n_header: username
+        column: machine.computer_name
+        i18n_header: listing.computername
+        formatter: clientDetail
+        tab_link: storage-tab
     -
-        column: diskreport.encrypted
-        i18n_header: disk_report.encryption_status
-        formatter: encryptionStatus
+        column: reportdata.serial_number
+        i18n_header: serial
 ```
 
 | key         | example               | Comment                                                                   |
@@ -81,30 +82,30 @@ table:
 
 Optional link to a js file that contains Formatters or Filters.
 
-```php
-"js_link" => "module/appusage/js/format_appusage",
+```yaml
+js_link: module/disk_report/js/format_storage
 ```
 
 ## `js_init`
 
 Optional call to an init function that is called when loading the page.
 
-```php
-"js_init" => "initializeManagedInstalls('$name', '$version')",
+```yaml
+js_init: initializeManagedInstalls('$name', '$version')
 ```
 
 ## `not_null_column`
 
 Optional value that contains a column that should not be `NULL` in the result.
 
-```php
-"not_null_column" => "displays.vendor",
+```yaml
+not_null_column: displays.vendor
 ```
 
 # Formatters
 
-```php
-"formatter" => "timestampToMoment",
+```yaml
+formatter: timestampToMoment
 ```
 
 There are a couple of built-in formatters:
@@ -139,7 +140,7 @@ You can then manipulate the data and overwrite the cell contents.
 Filters are used to modify the request for data. Here's an example:
 
 ```php
-"filter" => "displayTypeFilter"
+filter: osFilter
 ```
 
 
