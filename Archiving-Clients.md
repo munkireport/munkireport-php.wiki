@@ -32,14 +32,14 @@ with a parameter `days` and a value which is the number of days that the clients
 
 Currently there is not a built in way to automatically archive machines. An admin can use an [event schedule](https://dev.mysql.com/doc/refman/5.7/en/event-scheduler.html) in MySQL or a cronjob. The example scripts archive machines that have not checked in for 30 days. 
 
-Example MySQL script:
+### Example MySQL script:
 
 ```sql
 update reportdata set archive_status = 1
 where timestamp < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL 30 DAY));
 ```
 
-Example SQLite script:
+### Example SQLite script:
 
 ```sql
 update reportdata set archive_status = 1
@@ -52,7 +52,7 @@ Save as `archive_machines.sql` and then call as a cron job with: (untested)
 mysql -uusername -ppassword < /path/to/archive_machines.sql
 ```
 
-Example using Event Schedule in MySQL:
+### Example using Event Schedule in MySQL:
 
 ```sql
 SET GLOBAL event_scheduler = ON;
@@ -62,4 +62,27 @@ ON SCHEDULE EVERY 1 DAY
 STARTS '2020-04-30 00:00:00'
 DO
 update reportdata set archive_status = 1 where timestamp < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL 30 DAY));
+```
+
+See the scheduled event:
+
+```
+mysql> show events\g
+
++-------------+------------------+----------------+-----------+-----------+------------+----------------+----------------+---------------------+------+---------+------------+----------------------+----------------------+--------------------+
+| Db          | Name             | Definer        | Time zone | Type      | Execute at | Interval value | Interval field | Starts              | Ends | Status  | Originator | character_set_client | collation_connection | Database Collation |
++-------------+------------------+----------------+-----------+-----------+------------+----------------+----------------+---------------------+------+---------+------------+----------------------+----------------------+--------------------+
+| munkireport | archive_machines | root@localhost | SYSTEM    | RECURRING | NULL       | 1              | DAY            | 2020-04-30 00:00:00 | NULL | ENABLED |          0 | utf8                 | utf8_general_ci      | latin1_swedish_ci  |
++-------------+------------------+----------------+-----------+-----------+------------+----------------+----------------+---------------------+------+---------+------------+----------------------+----------------------+--------------------+
+```
+
+Show the content of the archive_machine event:
+
+```
+mysql> show create event archive_machines\g
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+| Event            | sql_mode                                                                                                                                  | time_zone | Create Event                                                                                                                                                                                                                                                      | character_set_client | collation_connection | Database Collation |
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+| archive_machines | ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION | SYSTEM    | CREATE DEFINER=`root`@`localhost` EVENT `archive_machines` ON SCHEDULE EVERY 1 DAY STARTS '2020-04-30 00:00:00' ON COMPLETION NOT PRESERVE ENABLE DO update reportdata set archive_status = 1 where timestamp < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL 30 DAY)) | utf8                 | utf8_general_ci      | latin1_swedish_ci  |
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
 ```
