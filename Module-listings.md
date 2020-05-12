@@ -1,6 +1,6 @@
-As of MunkiReport v4.2 there is a new way of creating listings. Instead of creating a page with html snippets, you only provide a data structure and MunkiReport will build the listing view based on that structure. This is the preferred way of generating a listing as it makes these views independent of the presentation (which is extremely convenient if/when MR switches presentation framework)
+As of MunkiReport v4.2 there is a new way of creating listings. Instead of creating a page with html snippets, you only provide a `YAML` data structure and MunkiReport will build the listing view based on that structure. This is the preferred way of generating a listing as it makes these views independent of the presentation (which is extremely convenient if/when MR switches presentation framework)
 
-> **Note:** if you convert the listing of a module to the new format, and you create a new release for the module, make sure the release version is v2.0 or higher.
+> **Note:** if you convert the listing of a module to the new format, and you create a new release for the module, make sure the release version is a full version higher (e.g. v1.4 -> v2.0).
 
 Below you see a simplified example of a listing view:
 
