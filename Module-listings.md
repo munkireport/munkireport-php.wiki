@@ -91,6 +91,7 @@ There are a couple of built-in formatters:
 | clientDetail      | uses the `computer_name` and `serial_number` to create a link to the client detail |
 | timestampToMoment | converts UNIX timestamp to moment                                                  |
 | binaryYesNo       | converts a `1` or `0` to a localised `yes` or `no`                                 |
+| binaryEnabledDisabled | converts a `1` or `0` to a localised `Enabled` or `Disabled` button            |
 | fileSize          | converts bytes to human readable file size                                         |
 | upperCase         | changes the column to uppercase                                                    |
 | osVersion         | converts OS version integer (101404) to formatted version (10.14.4)                |
