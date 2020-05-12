@@ -115,6 +115,12 @@ table:
         i18n_header: MODULE.listing.item2
 ```
 
+### Formatter options
+
+* clientDetail
+* binaryEnabledDisabled
+* binaryYesNo
+
 ## `widget.php` to `widget.yml`
 
 Original php file:
