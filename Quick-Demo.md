@@ -54,28 +54,21 @@ We're going to use your machine as client, type
 sudo /bin/bash -c "$(curl -s http://localhost:8888/index.php?/install)"
 ```
 
-This will install and configure munkireport on your local machine.
-Now run 
-
-```sh
-sudo managedsoftwareupdate
-```
-
-or
+This will install and configure MunkiReport on your local machine. Now run:
 
 ```sh
 sudo /usr/local/munkireport/munkireport-runner
 ```
 
-to populate your munkireport server with client data
+to populate your MunkiReport server with client data
 
 ## Stop the server
 
 If you want to stop the server, type Ctrl-C to quit
 
-## Uninstall munkireport
+## Uninstall MunkiReport
 
-To uninstall munkireport just remove the installed files:
+To uninstall MunkiReport just remove the installed files:
 
 ```sh
 sudo rm /usr/local/munkireport/
