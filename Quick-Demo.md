@@ -1,12 +1,10 @@
-You can run a quick demo on your local machine to see what MunkiReport is all about. The only thing you need is a macOS machine with munki installed, a terminal (Terminal.app) and a web browser.
+You can run a quick demo on your local machine to see what MunkiReport is all about. The only thing you need is a macOS machine, a terminal (Terminal.app) and a web browser.
 The demo uses the built-in web server of php, which is not very secure or robust but will suffice for the purpose of a quick demonstration and for development purposes.
-
-_Note: make sure you have munki installed on your machine_
 
 ## Get MunkiReport
 
 Visit https://github.com/munkireport/munkireport-php/releases/latest and scroll to the bottom of the page.
-Click on the 'munkireport-4.x.x.zip' Download to get the latest version. Unpack the zip file (if the browser didn't do that for you).
+Click on the 'munkireport-5.x.x.zip' Download to get the latest version. Unpack the zip file (if the browser didn't do that for you).
 
 ## Get into the terminal
 
@@ -41,6 +39,7 @@ Now we can start the web server. Type:
 ```sh
 php -S localhost:8888 --docroot public
 ```
+
 This will start the php development server on port 8888
 
 ## Visit the website
@@ -79,14 +78,9 @@ If you want to stop the server, type Ctrl-C to quit
 To uninstall munkireport just remove the installed files:
 
 ```sh
-sudo rm /usr/local/munki/munkilib/reportcommon.*
-sudo rm /usr/local/munki/munkilib/purl.*
-sudo rm /usr/local/munki/munkilib/phpserialize.* 
-sudo rm -r /usr/local/munki/preflight*
+sudo rm /usr/local/munkireport/
 sudo rm -r /usr/local/munki/postflight*
-sudo rm /usr/local/munki/report_broken_client
-sudo rm -f /usr/local/munki/smckit
-sudo rm -rf /usr/local/munki/munkireport*
 sudo rm /Library/Preferences/MunkiReport.plist
+sudo rm /Library/LaunchDaemons/com.github.munkireport.runner.plist
 sudo pkgutil --forget com.github.munkireport
 ```
