@@ -1,6 +1,6 @@
 # Getting Started
 
-A reporting system for [munki](https://github.com/munki/munki/).
+A reporting system for macOS.
 
 ## Features
 
@@ -12,9 +12,11 @@ A reporting system for [munki](https://github.com/munki/munki/).
 * Looks great on high resolution displays
 * Responsive web design (adapts to screen size)
 
-## Searching the wiki
+## Getting Help
 
-To search this wiki use the "Search" field in the GitHub navigation bar above. Then on the search results page select the "Wiki" option or [click here](https://github.com/munkireport/munkireport-php/search?q=&type=Wikis&utf8=%E2%9C%93).
+* to search this wiki use the "Search" field in the GitHub navigation bar above. Then on the search results page select the "Wiki" option.
+* [discussion group](http://groups.google.com/group/munkireport)
+* [#munkireport](https://macadmins.slack.com/archives/munkireport) channel on the [MacAdmins Slack](http://macadmins.org)
 
 ## Details
 
@@ -25,26 +27,19 @@ See the [Quick Demo](Quick-Demo) for a walk-through of setting up a functional M
 * [[Server setup]]
 * [[Client setup]]
 
-## Requirements
+## Server Requirements
 
-Apart from munki clients doing reporting, MunkiReport relies on:
-
-### Server side
-
-* A webserver (runs fine with Apache, IIS and nginx)
-* php version 5.6 or higher with pdo-sqlite3 or pdo-mysql and libxml
-* Starting with MunkiReport version 3, PHP > version 7.0.27 is required.
+* A webserver (Apache, IIS and NGINX)
+* php version 7.0.27 or higher with pdo-sqlite3 (or pdo-mysql and libxml for MySQL installations)
 * If using MySQL, version 5.7 or higher is recommended.
 
-**PHP 7.4 seems to introduce an incompatibility with the kissmvc framework for MunkiReport versions < 5.1.4. It is recommended to not upgrade at this time if you are on an older version, or upgrade past MunkiReport 5.1.4 if you would like to use PHP 7.4.**
+For older versions, see the full [[MunkiReport System Requirements]]
 
-### Client side
+## Client Requirements
 
-A Client running munki and Mac OS X 10.6 and up
+macOS 10.6 and above
 
 ### Upgrading
-
-If you're coming from an older version of MunkiReport, here's some instructions on how to do a safe upgrade: 
 
 * [[General Upgrade Procedures]]
 * [[How to Upgrade Versions]]
@@ -53,7 +48,7 @@ If you're coming from an older version of MunkiReport, here's some instructions 
 
 * [[Customize the interface]]
 
-## Extend Munkireport
+## Extend MunkiReport
 
 One of the goals of this version of MunkiReport is to make it easier to extend the base install with your own data/widgets. Although there is still a lot of work to be done to make MunkiReport truly customizable, some things are in place to modify things.
 
