@@ -8,7 +8,7 @@ Click on the 'munkireport-5.x.x.zip' Download to get the latest version. Unpack 
 
 ## Get into the terminal
 
-Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal window, we need to step inside the downloaded munkireport folder. Type
+Open Terminal.app (it's in the /Applications/Utilities folder). In the terminal window, we need to step inside the downloaded MunkiReport folder. Type
 
 ```sh
 cd ~/Downloads/munkireport-php-v5/
