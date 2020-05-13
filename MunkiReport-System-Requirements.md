@@ -9,3 +9,7 @@
 ## Client Requirements
 
 macOS 10.6 and above
+
+### Python
+
+MunkiReport requires Python 2.5 or higher with Objective-C Python bindings, which is included by default in macOS < 10.16.
