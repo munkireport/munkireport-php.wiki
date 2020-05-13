@@ -1,8 +1,10 @@
-# Getting Started
+## Getting Started with MunkiReport
 
-A reporting system for macOS.
+### Overview
 
-## Features
+MunkiReport is a reporting client for macOS. While originally dependent on Munki, MunkiReport is now able to run stand-alone or to be coupled with Munki, [[Jamf|Using MunkiReport with Jamf]] or other macOS management solutions.
+
+### Features
 
 * Quick overview of your Mac fleet with a dashboard
 * Get reports on many features (hardware types, disk usage, etc)
@@ -12,22 +14,22 @@ A reporting system for macOS.
 * Looks great on high resolution displays
 * Responsive web design (adapts to screen size)
 
-## Getting Help
+### Getting Help
 
 * to search this wiki use the "Search" field in the GitHub navigation bar above. Then on the search results page select the "Wiki" option.
 * [discussion group](http://groups.google.com/group/munkireport)
 * [#munkireport](https://macadmins.slack.com/archives/munkireport) channel on the [MacAdmins Slack](http://macadmins.org)
 
-## Details
+### Details
 
 See the [Quick Demo](Quick-Demo) for a walk-through of setting up a functional MunkiReport server. This is a quick and easy way to get started with MunkiReport, and is a recommended starting point for people new to MunkiReport.
 
-## Setup
+### Setup
 
 * [[Server setup]]
 * [[Client setup]]
 
-## Server Requirements
+### Server Requirements
 
 * A webserver (Apache, IIS and NGINX)
 * php version 7.0.27 or higher with pdo-sqlite3 (or pdo-mysql and libxml for MySQL installations)
@@ -35,7 +37,7 @@ See the [Quick Demo](Quick-Demo) for a walk-through of setting up a functional M
 
 For older versions, see the full [[MunkiReport System Requirements]]
 
-## Client Requirements
+### Client Requirements
 
 macOS 10.6 and above
 
@@ -44,18 +46,18 @@ macOS 10.6 and above
 * [[General Upgrade Procedures]]
 * [[How to Upgrade Versions]]
 
-## Customization
+### Customization
 
 * [[Customize the interface]]
 
-## Extend MunkiReport
+### Extend MunkiReport
 
 One of the goals of this version of MunkiReport is to make it easier to extend the base install with your own data/widgets. Although there is still a lot of work to be done to make MunkiReport truly customizable, some things are in place to modify things.
 
 * [[Module Creation]]
 * [[How-to-create-a-widget]]
 
-## Screenshots
+### Screenshots
 
 **Dashboard view**
 
