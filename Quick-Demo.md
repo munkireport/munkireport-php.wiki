@@ -4,7 +4,7 @@ The demo uses the built-in web server of php, which is not very secure or robust
 ## Get MunkiReport
 
 Visit https://github.com/munkireport/munkireport-php/releases/latest and scroll to the bottom of the page.
-Click on the 'munkireport-5.x.x.zip' Download to get the latest version. Unpack the zip file (if the browser didn't do that for you).
+Click on the `munkireport-5.x.x.zip` download link to get the latest version. Unpack the zip file (if the browser didn't do that for you).
 
 ## Get into the terminal
 
