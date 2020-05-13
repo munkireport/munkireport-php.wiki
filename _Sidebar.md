@@ -84,16 +84,3 @@
 * [[Module listings]]
 * [[Widget templates]]
 * [[Caching data]]
-
-### Legacy (v2.x)
-
-* [[Quick demo v2]]
-* [[Quick-demo-v3]]
-* [[How to upgrade to v2.x]]
-* [[Modules 2.x]]
-* [[Server Configuration-v2.x-v3.x]]
-* [[Secure config.php]]
-* [[How to Create a Module]]
-* [[How to Create a Module (advanced)]]
-* [[How to Create a Widget]]
-* [[How to Create a Migration]]
