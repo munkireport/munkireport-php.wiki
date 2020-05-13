@@ -67,7 +67,7 @@ There are a few modules that are built in. These modules do not need to be enabl
 | [timemachine](/munkireport/timemachine)                     |         |                                                                                                                                                                  |              |
 | [usage_stats](/munkireport/usage_stats)                     |         | Presents information about network, disk, CPU, and GPU activity. This module is only supported on 10.10 and higher.                                              | > 3.0.0      |
 | [usb](/munkireport/usb)                                     |         |                                                                                                                                                                  |              |
-| [users](/munkireport/users/)                                |         | Collects data on user accounts.                                                                                         |> 5.4.1 |
+| [users](/munkireport/users/)                                |         | Collects data on user accounts.                                                                                                                                  | > 5.4.1      |
 | [user_sessions](/munkireport/user_sessions/)                |         | Gathers logins, logout, shut downs, and reboots on the client computer.                                                                                          |              |
 | [warranty](/munkireport/warranty)                           |         |                                                                                                                                                                  |              |
 | [wifi](/munkireport/wifi)                                   | 3/7/19  |                                                                                                                                                                  |              |
@@ -110,8 +110,8 @@ Unofficial modules are modules written by the community that are in need of test
 ## Deprecated Modules
 Deprecated modules are ones that have been removed from supported first party modules either because they've been replaced, they are outdated, or the API the reference is non-functional. They may be supported again, but currently only get the most basic of bug and compatibility fixes.
 
-| Module | Note                                   | Comment                                                        |
-|-------------|-----------------------------------------------|----------------------------------------------------------------|
-| [deploystudio](/munkireport/deploystudio) | DeployStudio has been end of lifed and is not supported on modern Macs | Requires DeployStudio server|
-| [gsx](/munkireport/gsx)                   | GSX API changes to REST, module uses older SOAP based API        | Requires [GSX account](http://www.apple.com/support/programs/ssa/) with Apple.
-| [localadmin](/munkireport/localadmin)     | Replaced by `users` module       | Lists local admins configured on the client|
+| Module                                    | Note                                                                   | Comment                                                                        |
+|-------------------------------------------|------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| [deploystudio](/munkireport/deploystudio) | DeployStudio has been end of lifed and is not supported on modern Macs | Requires DeployStudio server                                                   |
+| [gsx](/munkireport/gsx)                   | GSX API changes to REST, module uses older SOAP based API              | Requires [GSX account](http://www.apple.com/support/programs/ssa/) with Apple. |
+| [localadmin](/munkireport/localadmin)     | Replaced by `users` module                                             | Lists local admins configured on the client                                    |
