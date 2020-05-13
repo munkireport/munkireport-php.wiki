@@ -80,7 +80,6 @@
 * [[Setting up a dev environment]]
 * [[Localizing]]
 * [[API]]
-* [[Models, Views, Controllers]]
 * [[Module listings]]
 * [[Widget templates]]
 * [[Caching data]]
