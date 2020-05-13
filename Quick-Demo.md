@@ -71,9 +71,11 @@ If you want to stop the server, type Ctrl-C to quit
 To uninstall MunkiReport just remove the installed files:
 
 ```sh
-sudo rm /usr/local/munkireport/
-sudo rm -r /usr/local/munki/postflight*
+sudo rm -r /usr/local/munkireport/
+sudo rm /usr/local/munki/postflight
+sudo rm /usr/local/munki/report_broken_client
 sudo rm /Library/Preferences/MunkiReport.plist
+sudo rm -r /Library/MunkiReport
 sudo rm /Library/LaunchDaemons/com.github.munkireport.runner.plist
 sudo pkgutil --forget com.github.munkireport
 ```
