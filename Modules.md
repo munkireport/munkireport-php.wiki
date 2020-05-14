@@ -140,6 +140,9 @@ devtools, homebrew, homebrew_info
 ### Escrow Tools: These tools escrow security information into MunkiReport
 filevault_escrow, firmware_escrow, laps
 
-### App Specific Modules: These modules are built for specific apps, or have other requirements
-backup2go, crashplan, detectx, directory_service, homebrew, homebrew_info, laps, location, mbbr_status, sccm_status, sentinelone, sentinelonequarantine, sophos, crowdstrike, geekbench, jamf, ms_office, snowagent
+### App Specific Modules: These modules are built for specific apps, 
+### or have other requirements
+backup2go, crashplan, detectx, directory_service, homebrew, homebrew_info, \
+laps, location, mbbr_status, sccm_status, sentinelone, sentinelonequarantine, \
+sophos, crowdstrike, geekbench, jamf, ms_office, snowagent
 ```
