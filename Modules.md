@@ -38,7 +38,7 @@ There are a few modules that are built in. These modules do not need to be enabl
 | [homebrew](/munkireport/homebrew)                           |         | developer, app_specific |                                                                                                                                                                            |              |
 | [homebrew_info](/munkireport/homebrew_info)                 |         | developer, app_specific |                                                                                                                                                                            |              |
 | [ibridge](/munkireport/ibridge)                             |         |                         | Details information about the iBridge in the Mac. (Apple T-Series chips)                                                                                                   | > 3.2.3      |
-| [installhistory](/munkireport/installhistory)               |         |                         | Apple and 3rd party install history                                                                                                                                        |              |
+| [installhistory](/munkireport/installhistory)               |         | large_db                | Apple and 3rd party install history                                                                                                                                        |              |
 | [inventory](/munkireport/inventory)                         |         |                         |                                                                                                                                                                            |              |
 | [laps](/munkireport/laps)                                   |         | app_specific, escrow    | Implementation of [macOSLAPs](https://github.com/joshua-d-miller/macOSLAPS)                                                                                                |              |
 | [location](/munkireport/location)                           |         | app_specific            | Requires external [pinpoint](https://github.com/jelockwood/pinpoint) project                                                                                               |              |
@@ -118,21 +118,28 @@ Deprecated modules are ones that have been removed from supported first party mo
 
 ## Recommended Configs
 
+We've grouped the modules together by category below. To get started with a general overview of the security and overall footprint of clients, these modules are recommended. 
+
 ```sh
-MODULES='applications, ard, bluetooth, caching, certificate, disk_report, displays_info, extensions, filevault_status, findmymac, gpu, ibridge, installhistory, inventory, mdm_status, munkireport, munkireportinfo, network, network_shares, power, printer, profile, security, softwareupdate, supported_os, timemachine, usb, users, user_sessions, warranty, wifi, appusage, event, managedinstalls, munki_facts, munkiinfo'
+### Recommended Base Set:
+MODULES='applications, ard, bluetooth, caching, certificate, disk_report, \
+displays_info, extensions, filevault_status, findmymac, gpu, ibridge, inventory, \
+mdm_status, munkireport, munkireportinfo, network, network_shares, power, printer, \
+profile, security, softwareupdate, supported_os, timemachine, usb, users, \
+user_sessions, warranty, wifi, event, managedinstalls, munki_facts, munkiinfo'
 
-### Large DB Modules
-appusage, fan_temps, fonts, usage_stats
+### Large DB Modules: add these if you want specific insights into these categories
+appusage, fan_temps, fonts, installhistory, usage_stats
 
-### Munki Specific Modules
+### Munki Specific Modules: these can be removed if you are not using Munki
 appusage, event, managedinstalls, munki_facts, munkiinfo, manifests
 
-### Developer Specific Modules
+### Developer Specific Modules: related to supporting developer machines
 devtools, homebrew, homebrew_info
 
-### Escrow Tools
+### Escrow Tools: These tools escrow security information into MunkiReport
 filevault_escrow, firmware_escrow, laps
 
-### App Specific Modules
+### App Specific Modules: These modules are built for specific apps, or have other requirements
 backup2go, crashplan, detectx, directory_service, homebrew, homebrew_info, laps, location, mbbr_status, sccm_status, sentinelone, sentinelonequarantine, sophos, crowdstrike, geekbench, jamf, ms_office, snowagent
 ```
