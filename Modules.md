@@ -117,8 +117,8 @@ We've grouped the modules together by category below. To get started with a gene
 
 ```sh
 ### Recommended Base Set:
-MODULES='applications, ard, bluetooth, caching, certificate, disk_report, \
-displays_info, extensions, filevault_status, findmymac, gpu, ibridge, inventory, \
+MODULES='applications, ard, bluetooth, caching, certificate, disk_report, displays_info, \
+extensions, filevault_status, findmymac, firewall, gpu, ibridge, inventory, \
 mdm_status, munkireport, munkireportinfo, network, network_shares, power, printer, \
 profile, security, softwareupdate, supported_os, timemachine, usb, users, \
 user_sessions, warranty, wifi, event, managedinstalls, munki_facts, munkiinfo'
