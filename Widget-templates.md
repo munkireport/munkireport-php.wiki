@@ -15,6 +15,7 @@ Use this widget to show a list of entries with counts. The scrollbox widget take
 | icon.        | no       | icon for the widget
 | listing_link | no       | link to the relevant listing
 | search_key   | no       | key to search for in the data
+| badge        | no       | if not set, no badge is shown, possible values: name of field, reg_timestamp, percent
 
 ### Example
 
