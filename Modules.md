@@ -117,11 +117,7 @@ We've grouped the modules together by category below. To get started with a gene
 
 ```sh
 ### Recommended Base Set:
-MODULES='applications, ard, bluetooth, caching, certificate, disk_report, displays_info, \
-extensions, filevault_status, findmymac, firewall, gpu, ibridge, inventory, \
-mdm_status, munkireport, munkireportinfo, network, network_shares, power, printer, \
-profile, security, softwareupdate, supported_os, timemachine, usb, users, \
-user_sessions, warranty, wifi, event, managedinstalls, munki_facts, munkiinfo'
+MODULES='applications, ard, bluetooth, caching, certificate, disk_report, displays_info, extensions, filevault_status, findmymac, firewall, gpu, ibridge, inventory, mdm_status, munkireport, munkireportinfo, network, network_shares, power, printer, profile, security, softwareupdate, supported_os, timemachine, usb, users, user_sessions, warranty, wifi, event, managedinstalls, munki_facts, munkiinfo'
 
 ### Large DB Modules: add these if you want specific insights into these categories
 appusage, fan_temps, fonts, installhistory, usage_stats
@@ -137,7 +133,5 @@ filevault_escrow, firmware_escrow, laps
 
 ### App Specific Modules: These modules are built for specific apps, 
 ### or have other requirements
-backup2go, crashplan, detectx, directory_service, homebrew, homebrew_info, \
-laps, location, mbbr_status, sccm_status, sentinelone, sentinelonequarantine, \
-sophos, crowdstrike, geekbench, jamf, ms_office, snowagent
+backup2go, crashplan, detectx, directory_service, homebrew, homebrew_info, laps, location, mbbr_status, sccm_status, sentinelone, sentinelonequarantine, sophos, crowdstrike, geekbench, jamf, ms_office, snowagent
 ```
