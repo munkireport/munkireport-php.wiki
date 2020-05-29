@@ -28,6 +28,12 @@ You need to send a `POST` request to
 `/manager/bulk_update_status`
 with a parameter `days` and a value which is the number of days that the clients have to be inactive to get archived. The minimum number of days is 1.
 
+In the webconsole you can also do
+
+```php
+$.post('?/archiver/bulk_update_status', {'days': 30})
+```
+
 ## Auto-archiving
 
 Currently there is not a built in way to automatically archive machines. An admin can use an [event schedule](https://dev.mysql.com/doc/refman/5.7/en/event-scheduler.html) in MySQL or a cronjob. The example scripts archive machines that have not checked in for 30 days. 
