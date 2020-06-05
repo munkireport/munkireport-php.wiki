@@ -35,6 +35,7 @@
 ### Client Configuration
 
 * [[Client Configuration]]
+* [[Client Runs]]
 * [[Archiving Clients]]
 
 ### Upgrade
