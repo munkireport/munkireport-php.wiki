@@ -178,7 +178,7 @@ The admin must manually trigger a database migration. That can be done two ways:
 * Run the migration script from the munkireport-php folder on the server via CLI
 
 ```sh
-php database/migrate.php
+./please migrate
 ```
 
 * In the web console access the `Admin->Database` menu and click the `Update` button.
