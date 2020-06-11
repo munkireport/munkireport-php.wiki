@@ -50,6 +50,11 @@ The admin must manually trigger a database migration. That can be done two ways:
 php database/migrate.php
 ```
 
+**_Note: beginning with 5.6.0, you should use this command to migrate:
+```sh
+./please migrate
+```
+
 * In the web console access the `Admin->Database` menu and click the `Update` button.
 
 ## Document root
