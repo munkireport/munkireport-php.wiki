@@ -29,7 +29,7 @@ to create a basic config file with no authentication
 To initialise the database, you need to run the migration script:
 
 ```sh
-php database/migrate.php
+./please migrate
 ```
 
 ## Start the development server
