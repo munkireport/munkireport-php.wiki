@@ -44,6 +44,10 @@ MunkiReport has a SQLite database preconfigured in the settings. To set it up ru
 ```
 php database/migrate.php
 ```
+For version 5.6.0 and higher, run
+```
+./please migrate
+```
 
 ## Prep `.env` for no authentication
 
