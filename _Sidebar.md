@@ -28,7 +28,7 @@
   * [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
   * [[SAML Authentication]]
     * [[Shibboleth, CAS, ADFS Setup]]
-    * [[AzureAD]]
+    * [[AzureAD setup]]
   * [[Network Authentication]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
