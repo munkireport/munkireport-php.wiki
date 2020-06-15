@@ -18,7 +18,7 @@
     * _Login URL_
     * _Azure AD Identifier_
     * _Logout URL_
-    * In additional you need your certificate. (I tried the certificate in RAW but it didn’t work for me. So download the _Federation Metadata XML_ and export the certificate behind <X509Data><X509Certificate> and copy the whole content between the keys.
+    * In additional you need your certificate. (I tried the certificate in RAW but it didn’t work for me. So download the _Federation Metadata XML_ and export the certificate behind `<X509Data><X509Certificate>` and copy the whole content between the keys.
 * Left choose “Users and groups”
     * Add users or groups who can have access. So it is not necessary to control access from your env file as described [here](https://github.com/munkireport/munkireport-php/wiki/SAML-authentication#authorization).
 
