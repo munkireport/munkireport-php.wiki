@@ -1,8 +1,12 @@
 _This guide is meant to inform you of the changes that have occurred for each major version change. If you are upgrading from 2.x or 3.x, it is best to read through this document so that you are aware of what configuration settings will need to be updated. **For instructions on performing the upgrade**, please see the [[General Upgrade Procedures]]._
 
-## ## Version x.x -> 5.6.x
+## Version x.x -> 5.6.x
 
 The `database/migrate.php` command has been replaced in favor of `./please migrate`
+
+## Version x.x -> 5.5.x
+
+The `localadmin` module is retired in favour of the more versatile `users` module. If you have `localadmin` enabled in `.env`, please replace with `users`.
 
 ## Version 4.x -> 5.x
 
