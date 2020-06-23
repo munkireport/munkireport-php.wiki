@@ -4,6 +4,8 @@ _This guide is meant to inform you of the changes that have occurred for each ma
 
 The `database/migrate.php` command has been replaced in favor of `./please migrate`
 
+Minimum version of PHP is now 7.2.5
+
 ## Version x.x -> 5.5.x
 
 The `localadmin` module is retired in favour of the more versatile `users` module. If you have `localadmin` enabled in `.env`, please replace with `users`.
