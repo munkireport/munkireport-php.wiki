@@ -12,7 +12,7 @@ You may see duplicate modules in the Module Marketplace. This is normal and can 
 
 ## Getting Your Module into Module Marketplace's Available Modules
 
-Module Marketplace's module list of available modules is pulled from the main munkireport-php GitHub and Tuxudo's munkireport-php GitHub. You can request that your module be added to the list by sending a message to @tuxudo or @bochoven on GitHub or the MacAdmin's Slack for review and possible inclusion into the list of available modules. 
+Module Marketplace's module list of available modules is pulled from the main munkireport-php GitHub and Tuxudo's munkireport-php GitHub. You can request that your module be added to the list by sending a message to Tuxudo or bochoven on GitHub or the MacAdmin's Slack for review and possible inclusion into the list of available modules. 
 
 ### Requirements
 
