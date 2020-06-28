@@ -1,4 +1,6 @@
-Module creation is a complex endeavor, but thankfully there are plenty of examples and community support. Modules can really extend the functionality of MunkiReport, but care must be exercised to create them in such a way that does not create longer load times for the client and the server. 
+Module creation is a now a simple  endeavour, thanks to the new please make:module command. The rest of this wiki page needs a review. 
+
+Creating a module used to be. Complex endeavour but thankfully there are plenty of examples and community support. Modules can really extend the functionality of MunkiReport, but care must be exercised to create them in such a way that does not create longer load times for the client and the server. 
 
 ## Design Principles for Modules
 
