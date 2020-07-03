@@ -8,6 +8,9 @@ To create a Machine Group, open the Munkireport webinterface and click on 'Admin
 
 ## Configure the server to allow the new Machine Group GUID-Style key
 Make sure to add the new Machine Group to your allowed Passphrases in your server configuration, for example in the .ENV file you should append the new Machine Group Guid-style key in the CLIENT_PASSPHRASES variable, separated via a comma.
+```sh
+CLIENT_PASSPHRASES="ExAAYzmg.Ghanfkghnmq,NEW_MACHINE_KEYHERE"
+```
 
 ## Deploy Group keys
 
