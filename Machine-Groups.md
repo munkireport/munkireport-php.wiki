@@ -6,7 +6,7 @@ Machine Groups can be used to group machines together. Machines have to register
 
 To create a Machine Group, open the Munkireport webinterface and click on 'Admin->Manage Business Units'. If you don't have Business Units enabled, you'll see a panel with the title 'Unassigned Groups'. Click on the + sign to add a new group. Give the group a name and type a Machine Key or click on 'generate' to generate a random GUID-style key. 
 
-## Configure the server to allow the new Machine Group GUID-Style key
+## Configure the server to accept machine key
 Make sure to add the new Machine Group to your allowed Passphrases in your server configuration, for example in the .ENV file you should append the new Machine Group Guid-style key in the CLIENT_PASSPHRASES variable, separated via a comma.
 ```sh
 CLIENT_PASSPHRASES="ExAAYzmg.Ghanfkghnmq,NEW_MACHINE_KEYHERE"
