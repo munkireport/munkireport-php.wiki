@@ -53,9 +53,11 @@ After you run `composer update --no-dev` the module will automatically download 
 
 #### Manually
 
-To manually add a custom module, download the files of the module into a directory on the server `/path/to/module_parent_directory` will needed in the next step.
+To manually add a custom module, download the files of the module into the `local/modules` directory on the server.
 
 #### Setting Module Search Paths
+
+_Note that the `local/modules` directory is included by default in the `MODULE_SEARCH_PATHS`_. If modules are stored in this directory, you do not need to add anything to the search path.
 
 Once a custom module is on the server, the parent directory for the modules must be included in the `.env` file as `MODULE_SEARCH_PATHS`. Multiple custom modules can be included in this directory. For example, to include custom module 1 and 2 below, `MODULE_SEARCH_PATHS=/custom/modules` must be included in the `.env` file. You will then need to add any custom modules to the `MODULES` array in your `.env` file.
 
