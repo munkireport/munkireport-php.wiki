@@ -23,6 +23,9 @@ composer dumpautoload --optimize --no-dev
 
 Modules can be created or sourced from outside of the standard MunkiReport modules.
 
+#### Manually
+
+To manually add a custom module, download the files of the module and copy the folder into the `local/modules` directory on the server.
 
 #### Using Composer
 
@@ -50,10 +53,6 @@ After you run `composer update --no-dev` the module will automatically download 
     └── munkireport
     └── tuxudo
 ```
-
-#### Manually
-
-To manually add a custom module, download the files of the module into the `local/modules` directory on the server.
 
 #### Setting Module Search Paths
 
