@@ -27,4 +27,7 @@ https://munkireport.fqdn/index.php?/admin/delete_machine/SERIALNUMBER
 2.5.0 and higher
 https://munkireport.fqdn/index.php?/manager/delete_machine/SERIALNUMBER
 
+2.6.3 and higher
+Due to security concerns deleting machines has become a bit more complicated. You will need to obtain a session cookie, a CSRF_TOKEN and then send a `DELETE` http request to https://munkireport.fqdn/index.php?/manager/delete_machine/SERIALNUMBER
+
 Alternatively, you can delete a machine by clicking __Edit__ in any list view, then clicking the __X__ that appears to the right of the machine's name.
