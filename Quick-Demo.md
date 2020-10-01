@@ -51,7 +51,7 @@ Now you can visit <http://localhost:8888>
 We're going to use your machine as client, type
 
 ```sh
-sudo /bin/bash -c "$(curl -s http://localhost:8888/index.php?/install)"
+sudo /bin/bash -c "$(curl -s 'http://localhost:8888/index.php?/install')"
 ```
 
 This will install and configure MunkiReport on your local machine. Now run:
