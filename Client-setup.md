@@ -9,7 +9,7 @@ MunkiReport is versatile in how you are able to add client machines to the repor
 The simplest form to install the client scripts is to run the following lines on the client:
 
 ```sh
-sudo /bin/bash -c "$(curl -s https://example.com/index.php?/install)"
+sudo /bin/bash -c "$(curl -s 'https://example.com/index.php?/install')"
 ```
 
 This will download the installscript with curl and run it with root privileges. The install script will download all additional reporting scripts and configure the client to report back to your munkireport server.
