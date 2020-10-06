@@ -25,7 +25,7 @@ This will download the installscript with curl and run it with root privileges. 
 When the manual test above goes well, you can create an installer package by running the following package:
 
 ```sh
-/bin/bash -c "$(curl https://example.com/index.php?/install)" bash -i ~/Desktop
+/bin/bash -c "$(curl 'https://example.com/index.php?/install')" bash -i ~/Desktop
 ```
 
 You will end up with a MunkiReport installer package on your desktop (`~/Desktop/munkireport-x.x.x.pkg`) You can then distribute this package with your favorite distribution mechanism.
