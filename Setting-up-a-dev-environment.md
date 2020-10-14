@@ -103,3 +103,9 @@ To create this file and load into project, simply run the following command:
 COMPOSER=composer.local.json composer require adldap2/adldap2:^8.0
 composer dumpautoload --no-dev
 ```
+
+If you observe a `command not found: composer` error while attempting to execute `COMPOSER` commands, the following command will copy the `composer` binary to `/usr/local/bin/`:
+
+```
+sudo cp -v composer /Volumes/Macintosh\ HD/usr/local/bin/composer
+```
