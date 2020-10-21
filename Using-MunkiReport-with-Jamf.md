@@ -17,13 +17,17 @@ For the script contents, use the entire [`postflight` script](https://github.com
 ```sh
 #!/bin/sh
 # Run the munkireport runner every hour
-filename=/Library/MunkiReport/Logs/MunkiReport.log
+
+logfile=/Library/MunkiReport/Logs/MunkiReport.log
+triggerfile=/Users/Shared/.com.github.munkireport.run
+
 # Make sure the log file exists
-test -e $filename || touch /Users/Shared/.com.github.munkireport.run
-test -e $filename || touch $filename
-# If the file is older than 60 minutes, run munkireport
-if test "`find $filename -mmin +60`"; then
-  touch /Users/Shared/.com.github.munkireport.run
+test -e $logfile || touch $triggerfile
+test -e $logfile || touch $logfile
+
+# If the log file is older than 60 minutes, run munkireport
+if test "`find $logfile -mmin +60`"; then
+  touch $triggerfile
 fi
 ```
 
