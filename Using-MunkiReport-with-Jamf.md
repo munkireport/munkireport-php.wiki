@@ -12,7 +12,20 @@ In Jamf, navigate to `Settings : Computer Management : Scripts` and create a new
 
 Name the script and fill out any other optional fields, and select Python as the script type.
 
-For the script contents, use the entire [`postflight` script](https://github.com/munkireport/munkireport-php/blob/master/public/assets/client_installer/payload/usr/local/munki/postflight).
+For the script contents, use the entire [`postflight` script](https://github.com/munkireport/munkireport-php/blob/master/public/assets/client_installer/payload/usr/local/munki/postflight) or use the following script, which will limit the run to every hour.
+
+```sh
+#!/bin/sh
+# Run the munkireport runner every hour
+filename=/Library/MunkiReport/Logs/MunkiReport.log
+# Make sure the log file exists
+test -e $filename || touch /Users/Shared/.com.github.munkireport.run
+test -e $filename || touch $filename
+# If the file is older than 60 minutes, run munkireport
+if test "`find $filename -mmin +60`"; then
+  touch /Users/Shared/.com.github.munkireport.run
+fi
+```
 
 ## Creating the Policy in Jamf
 
