@@ -19,13 +19,13 @@ There are two archiving endpoints that MunkiReport uses internally:
 ### Update status
 
 You need to send a `POST` request to
-`/manager/update_status/[serial_number]`
+`/archiver/update_status/[serial_number]`
 with a parameter `status` and a value of `1` to archive and `0` to unarchive
 
 ### Bulk update status
 
 You need to send a `POST` request to 
-`/manager/bulk_update_status`
+`/archiver/bulk_update_status`
 with a parameter `days` and a value which is the number of days that the clients have to be inactive to get archived. The minimum number of days is 1.
 
 In the webconsole you can also do
