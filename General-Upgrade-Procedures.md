@@ -85,7 +85,7 @@ The easiest and safest way to upgrade is using `git`. When you use git, the SQLi
 To checkout the latest master:
 
 ```sh
-git checkout master
+git checkout main
 git pull
 ```
 
