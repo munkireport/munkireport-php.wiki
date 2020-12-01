@@ -1,8 +1,24 @@
-To get data out of Munkireport there is a Datatables API that is also used for the listing reports. To help you get started use the small shell script or python script below. To get the data to CSV format, pipe the output to JSON to CSV parser (see below).
+There is a Datatables API that is used for accessing reports. 
+To help you get started use the shell script and python script examples below. 
+
+- [Retrieve Data](#retrieve)
+  * [Shell Version](#shellretrieve)
+  * [Python Version](#pythonretrieve)
+- [Detele Data](#delete)
+  * [Python Version](#deletepython)
+- [Convert Output to CSV](#convert)
+
+To get the data to CSV format, pipe the output to JSON to CSV parser (see below).
 
 Note: starting with MunkiReport v5.3.1 you need to send a CSRF token with the API request. Check the Shell script below for the details.
 
-### Shell Version
+<a name="retrieve"/>
+
+## Retrieve Data
+
+<a name="shellretrieve"/>
+
+#### Shell Version
 ```sh
 #!/bin/sh
 #
@@ -62,7 +78,9 @@ if [ $DEBUG ]; then echo 'Retrieving client data..'; fi
 echo $(curl -s -H "$CSRF_TOKEN" --cookie "$SESSION_COOKIE" --data $MR_QUERY ${MR_BASE_URL}${MR_DATA_QUERY})
 ```
 
-### Python Version using Requests
+<a name="pythonretrieve"/>
+
+#### Python Version using Requests
 ```python
 #!/usr/bin/env python3
 import requests
@@ -101,6 +119,60 @@ def generate_query():
 query_data = session.post(query_url, data=generate_query(), headers=headers)
 print(query_data.json())
 ```
+
+<a name="delete"/>
+
+## Delete Data
+
+<a name="deletepython"/>
+
+#### Python
+```python
+#!/usr/bin/env python3
+# Code to delete array of SNs from MunkiReport
+# Requires requests python module - `sudo pip install requests`
+
+import requests
+
+def munkireport_delete_machine(serial_number, MRadmin, MRpassword):
+    base_url = "https://munkireport.example.com/index.php?"
+    auth_url = base_url + "/auth/login"
+    delete_url = base_url + "/manager/delete_machine/" + serial_number
+
+    ses = requests.session()
+    response = ses.post(auth_url, data={'login': MRadmin, 'password': MRpassword})
+    
+    headers = {"x-csrf-token": ses.cookies["CSRF-TOKEN"]}
+    
+    delete_result = ses.delete(delete_url, headers=headers)
+    
+    if delete_result.status_code != 200:
+        print("    Error on MunkiReport delete")
+        raise SystemExit
+    else:
+        print(('    {} deleted from MunkiReport'.format(serial_number)))
+        return delete_result.status_code
+    
+def main():
+
+    MRadmin = ""
+    MRpassword = ""
+    serial_numbers = ['ARRAY', 'OF', 'SERIALNUMBERS']
+
+    for serial_number in serial_numbers:
+        print ('============================')
+        print(('Checking MunkiReport for {}'.format(serial_number)))
+        if not serial_number is None:
+            munkireport_delete_machine(serial_number, MRadmin, MRpassword)
+        else:
+            print(('    Serial number invalid'.format(serial_number)))
+        print ('============================')
+ 
+if __name__ == "__main__":
+    main()
+```
+
+<a name="convert"/>
 
 ## Convert to CSV
 
