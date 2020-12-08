@@ -34,7 +34,7 @@ User/manager can view only first assigned Business Unit. Currently it is not pos
 
 ## Add role to a user
 
-By default all users have the admin role, due to a setting in config_default.php. To override this setting, create the following in `.env`:
+By default all users have the admin role, due to a setting in the .env file. To override this setting, create the following in `.env`:
 
 ```sh
 ROLES_ADMIN="your_username"
