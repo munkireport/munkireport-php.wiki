@@ -1,4 +1,4 @@
-# Google Workspace - Munkireport SAML Configuration
+# Google Workspace - Munkireport SAML Configuration (DOCUMENTATION IN PROGRESS)
 
 ## In Google Workspace Admin
 1. Visit https://admin.google.com/ac/apps
