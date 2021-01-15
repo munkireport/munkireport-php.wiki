@@ -2,7 +2,7 @@ Sometimes you want to change some things about Munkireport so that it better rep
 
 * `CUSTOM_CSS="https://url/to/custom.css"` allows you to add an url that points to a custom css file to override the default css.
 * `HIDE_INACTIVE_MODULES=TRUE` when true, modules that are not in conf['modules'] will not be shown in the 'Listings' menu.
-* `CUSTOM_JS="https://url/to/custom.js"` allows you to add an url that points to a custom js file to override the default css.
+* `CUSTOM_JS="https://url/to/custom.js"` allows you to add an url that points to a custom js file to override the default is.
 
 Sample custom.js file:
 
