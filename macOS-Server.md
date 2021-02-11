@@ -138,7 +138,7 @@ composer install --no-dev --no-suggest --optimize-autoloader
 To initialize the database, you need to run the migration script:
 
 ```sh
-php database/migrate.php
+./please migrate
 ```
 
 ### Change ownership of the sqlite db to `_www`
