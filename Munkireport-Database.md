@@ -18,21 +18,9 @@ CONNECTION_DATABASE="db/db.sqlite"
 
 You should only need to change this value if you want to move your db to a non-standard location.
 
-### Securing the Database
-
-MunkiReport ships with an `.htaccess` file that should protect the app directory on an Apache web server. It also contains a `web.config` file that should do the same on an IIS web server. But web servers are complex beasts and global configurations may interfere with the security settings. And if you're using NGINX you don't have any out-of-the-box protection at all.
-
-#### Are you safe?
-First check if the database is exposed to the world by trying to download it with a browser: `https://yourserver.fqdn/app/db/db.sqlite`
-
-If you can download the file, your data is publicly available which is a Bad Thing™.
-
-#### Solutions
-
-* Deny reading of app directory. You need to add rules to your web server configuration that denies a client to request files in the app directory.
-* Move the database directory out of the webroot. Move the directory to a safe place and adjust `config.php` so MunkiReport uses the new location (e.g. `$conf['pdo_dsn'] = 'sqlite:/var/munkireport/db/db.sqlite';`). The correct place to put the database directory depends on your server.
-
 ### Troubleshooting
+
+If Munkireport is complaining about a read-only database: Make sure the database **directory** is writable by the webserver
 
 ## MySQL
 
