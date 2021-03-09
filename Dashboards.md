@@ -18,14 +18,16 @@ row3:
     uptime:
 ```
 
+Be sure to use 4 spaces (not 2) for indents.
+
 You can use a widget multiple times on a row by explicitly stating the associated widget.
 This will be useful for (future) widgets that may accept additional data.
 
 ```yaml
 row1:
-  uptime1: { widget: uptime }
-  uptime2: { widget: uptime }
-  uptime3: { widget: uptime }
+    uptime1: { widget: uptime }
+    uptime2: { widget: uptime }
+    uptime3: { widget: uptime }
 ```
 
 ## More Dashboards
