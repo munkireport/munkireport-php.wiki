@@ -10,12 +10,12 @@ You'll need to put your MR instance in [maintenance mode](https://github.com/mun
 * Put the instance in maintenance mode
 
 ```
-$ touch /munkireport/storage/frameworks/down
+$ touch /munkireport/storage/framework/down
 ```
 * Ensure no process is still connected to the database
 
 ```sh
-fuser /munkireport/app/db/db/sqlite
+fuser /munkireport/app/db/sqlite
 ```
 
 * Create a .sql dump of the database
