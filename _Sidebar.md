@@ -28,7 +28,7 @@
   * [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
   * [[SAML Authentication]]
     * [[Shibboleth, CAS, ADFS Setup]]
-    * [[AzureAD setup]]
+    * [[Azure AD setup]]
     * [[Google Workspace setup]]
   * [[Network Authentication]]
 * [[Authorization, Roles and Groups]]
