@@ -48,4 +48,8 @@ blahblah
 Visit your munkireport url, it should forward you directly to Microsoft. Enter your credentials (and maybe your MFA). That's it. 
 (Note: It is not working, if u use [passwordless login](https://www.microsoft.com/en-us/security/business/identity/passwordless))
 
+### Troubleshooting
+
 For debugging use: `AUTH_SAML_DEBUG=TRUE`
+
+Once you've configured Azure AD and your env file, be sure to click the blue 'Test' button at the bottom of the page, then click 'Sign in as current user'. If you encounter errors, try clicking in a different section within Azure AD, then clicking back on 'Single sign-on' to make sure the settings are still correct.
