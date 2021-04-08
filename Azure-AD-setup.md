@@ -1,13 +1,13 @@
-## AzureAD - Munkireport SAML config
+## Azure AD - Munkireport SAML config
 
 (Visit https://your-munkireport-server/index.php?/auth/saml/metadata to get additional information for your config)
 
-### In AzureAD
+### In Azure AD
 * Visit https://portal.azure.com
 * Click “Enterprise applications”
 * Click “New Application”
 * Select “Non-gallery application”
-* Enter a Name, e.g. Munkireport
+* Enter a Name, e.g. MunkiReport
 * Optional: Under "Properties" change the logo and select a [fitting](https://avatars3.githubusercontent.com/u/5647483?s=400&v=4) one.
 * Click “Single sign-on” and choose SAML
 * Under “Basic SAML Configuration”
@@ -18,9 +18,9 @@
     * _Login URL_
     * _Azure AD Identifier_
     * _Logout URL_
-    * In additional you need your certificate. (I tried the certificate in RAW but it didn’t work for me. So download the _Federation Metadata XML_ and export the certificate behind `<X509Data><X509Certificate>` and copy the whole content between the keys.
-* Left choose “Users and groups”
-    * Add users or groups who can have access. So it is not necessary to control access from your env file as described [here](https://github.com/munkireport/munkireport-php/wiki/SAML-authentication#authorization).
+    * In addition, you need your certificate. Under SAML Signing Certificate, scroll down to Certificate (Base64). Click the Download button.
+* On the left, choose “Users and Groups”
+    * Add users or groups who can have access. It is not necessary to control access from your env file as described [here](https://github.com/munkireport/munkireport-php/wiki/SAML-authentication#authorization).
 
 ### In your config file
 
@@ -33,6 +33,16 @@ AUTH_SAML_IDP_SSO_URL=<Login URL from your Azure application>
 AUTH_SAML_IDP_SLO_URL= <Logout URL from your Azure application>
 AUTH_SAML_IDP_X509CERT=<YOUR CERTIFICATE>
 AUTH_SAML_USER_ATTR=http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name #this was necessary, it didn’t work without, no clue why.
+```
+
+For `AUTH_SAML_IDP_X509CERT`, add it like this:
+
+```
+AUTH_SAML_IDP_X509CERT="-----BEGIN CERTIFICATE-----
+blahblah
+blahblah
+-----END CERTIFICATE-----
+"
 ```
 
 Visit your munkireport url, it should forward you directly to Microsoft. Enter your credentials (and maybe your MFA). That's it. 
