@@ -100,3 +100,35 @@ docker run -d --name="munkireport" \
   munkireport/munkireport-php:release-latest
 ```
 MunkiReport will now be using MySQL which is also running in a docker container, however MySQL will be storing the database on the host using the docker volume "munkireport-db", so the data will persist.
+
+## Docker Compose
+
+If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com/compose/) is a great way to do that. Check out the official Docker Compose documentation, then include this in your `services` section:
+
+```
+    munkireport:
+        container_name: munkireport
+        image: munkireport/munkireport-php
+        # https://hub.docker.com/r/munkireport/munkireport-php/
+        env_file: /data/docker/munkireport.env
+        volumes:
+            - /data/docker/munkireport/local:/var/munkireport/local:rw
+        networks:
+            - munki
+        restart: always
+        depends_on:
+            - mysql-munkireport
+
+    mysql-munkireport:
+        container_name: mysql-munkireport
+        image: mysql:5.7
+        # https://hub.docker.com/_/mysql/
+        env_file: /data/docker/mysql-munkireport.env
+        volumes:
+            - /data/docker/mysql-munkireport:/var/lib/mysql:rw
+        networks:
+            - munki
+        restart: always
+```
+
+As in the prior examples, you'll want to make edits to suit your environment. This example assumes your Docker data is being saved to `/data/docker`, and that you have a `munki` Docker network. Note that no ports are exposed, as this example is paired with a reverse proxy / load balancer like Nginx, Caddy, or Traefik.
