@@ -79,7 +79,7 @@ MODULES='munkireport, managedinstalls, disk_report'
 HIDE_INACTIVE_MODULES=TRUE 
     # When false, all modules will be shown in the 
     # interface like in the 'Listings' menu.
-MODULE_SEARCH_PATHS="/full/path/to/custom/vendor/module1/, /full/path/to/custom/vendor/module2" 
+MODULE_SEARCH_PATHS="/full/path/to/custom/vendor1/, /full/path/to/custom/vendor2/" 
     # used to add custom modules
 ```
 
