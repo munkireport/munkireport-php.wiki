@@ -1,10 +1,19 @@
-To get a demo of MunkiReport v6 running on your local machine, take the following steps:
+You can run a quick demo on your local machine to see what MunkiReport is all about. The only thing you need is a macOS machine, a terminal (Terminal.app) and a web browser.
+The demo uses the built-in web server of php, which is not very secure or robust but will suffice for the purpose of a quick demonstration and for development purposes.
+
+## Get MunkiReport
 
 - Download the v6 (beta) from the github site
+
+## Jump into the Terminal
+
 - Open Terminal.app
 - In the terminal, step into the downloaded (and unzipped) MunkiReport directory: 
 ```shell
 cd ~/Downloads/munkireport-php-v6
+
+## Install the dependencies
+
 ```
 - If you don't have composer installed on your mac run
 ```shell
@@ -14,10 +23,16 @@ cd ~/Downloads/munkireport-php-v6
 ```
 composer install
 ```
+
+## Set up configuration
+
 - Now you can start with the default settings which are stored in a file named `.env`
 ```shell
 cp .env.example .env
 ```
+
+## Set up the database
+
 - To set up the database, edit `.env` so that `DB_CONNECTION=sqlite` is uncommented.
 - MunkiReport needs the database file to exist so run:
 ```shell
@@ -27,10 +42,16 @@ touch app/db/db.sqlite
 ```
 ./please migrate
 ```
+
+## Create the first user
+
 - MunkiReport needs a user account, so we create one:
 ```
 ./please user:create
 ```
+
+## Run the server
+
 - Start the internal development server:
 ```shell
 php -S 127.0.0.1:8888 -t public
