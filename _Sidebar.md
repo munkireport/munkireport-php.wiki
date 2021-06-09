@@ -2,6 +2,7 @@
 
 * [Getting Started](Home)
 * [Demonstration Setup](Quick-demo)
+* [Demonstration Setup v6](Quick-demo-v6)
 
 ### Setup
 
