@@ -33,6 +33,40 @@ touch app/db/db.sqlite
 ```
 - Start the internal development server:
 ```shell
-php -S 127.0.0.1:8080 -t public
+php -S 127.0.0.1:8888 -t public
 ```
 You're done! If you don't see any errors, you should be able to visit your demo MunkiReport instance by visiting http://127.0.0.1:8080 in your browser. You can login with the user account you just created.
+
+## Configure the client
+
+We're going to use your machine as client, type
+
+```sh
+sudo /bin/bash -c "$(curl -s 'http://localhost:8888/index.php?/install')"
+```
+
+This will install and configure MunkiReport on your local machine. Now run:
+
+```sh
+sudo /usr/local/munkireport/munkireport-runner
+```
+
+to populate your MunkiReport server with client data
+
+## Stop the server
+
+If you want to stop the server, type Ctrl-C to quit
+
+## Uninstall MunkiReport
+
+To uninstall MunkiReport just remove the installed files:
+
+```sh
+sudo rm -r /usr/local/munkireport/
+sudo rm /usr/local/munki/postflight
+sudo rm /usr/local/munki/report_broken_client
+sudo rm /Library/Preferences/MunkiReport.plist
+sudo rm -r /Library/MunkiReport
+sudo rm /Library/LaunchDaemons/com.github.munkireport.runner.plist
+sudo pkgutil --forget com.github.munkireport
+```
