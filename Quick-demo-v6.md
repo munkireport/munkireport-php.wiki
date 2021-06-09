@@ -10,6 +10,10 @@ cd ~/Downloads/munkireport-php-v6
 ```shell
 ./build/setup_composer.sh
 ```
+- Using composer, you can install all dependencies:
+```
+composer install
+```
 - Now you can start with the default settings which are stored in a file named `.env`
 ```shell
 cp .env.example .env
