@@ -31,6 +31,7 @@
     * [[Shibboleth, CAS, ADFS Setup]]
     * [[Azure AD setup]]
     * [[Google Workspace setup]]
+    * [[Okta setup]]
   * [[Network Authentication]]
 * [[Authorization, Roles and Groups]]
 * [[Business Units]]
