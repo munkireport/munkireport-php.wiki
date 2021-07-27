@@ -51,7 +51,7 @@ blahblahblah
 "
 ```
 
-That's it! Once you have the application configured, you can do an IdP-initiated sign through your Okta web portal/browser plugin, or by using the `Identity Provider Single Sign-On URL` copied from the Setup Instructions.
+That's it! Once you have the application configured, you can do an IdP-initiated sign-in through your Okta web portal/browser plugin, or by using the `Identity Provider Single Sign-On URL` copied from the SAML Setup Instructions in Okta.
 
 ### Troubleshooting
 For debugging add the following line to `.env`:<br />
