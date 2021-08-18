@@ -35,6 +35,6 @@ AUTH_SAML_IDP_ENTITY_ID=<Entity ID from your Google SAML app>
 AUTH_SAML_IDP_SSO_URL=<SSO URL from your Google SAML app>
 AUTH_SAML_IDP_SLO_URL=https://accounts.google.com/logout # this value is the same for all Google SAML apps
 AUTH_SAML_IDP_X509CERT=<YOUR CERTIFICATE>
-AUTH_SAML_USER_ATTR=Email
+AUTH_SAML_USER_ATTR=email
 ```
 
