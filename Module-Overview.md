@@ -19,6 +19,10 @@ composer dumpautoload --optimize --no-dev
     # dump the composer cache and rebuild
 ```
 
+If you don't use ad, you can choose to ignore the platform reqs with 
+
+```composer update --no-dev --no-suggest --ignore-platform-reqs```
+
 ### Adding Custom Modules
 
 Modules can be created or sourced from outside of the standard MunkiReport modules.
