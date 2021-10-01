@@ -1,0 +1,1 @@
+Munki Report demo page
