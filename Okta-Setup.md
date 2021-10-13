@@ -43,6 +43,11 @@ blahblahblah
 -----END CERTIFICATE-----
 "
 ```
+If that gives you an error like `docker: poorly formatted environment: variable '-----END CERTIFICATE-----' contains whitespaces`, try reading the cert file contents before your `docker run`. Example:
+```
+certcontents=$(<certname.cert) && docker run -d --name="munkireport-php" -e AUTH_SAML_IDP_X509CERT="$certcontents" munkireport/munkireport-php:release-latest
+```
+
 **Service Provider (SP) SAML config:**<br />
 Next, visit `https://your-munkireport-server/index.php?/auth/saml/metadata` to retrieve information about your SP configuration. You should see a page like the following:
 ![](https://i.imgur.com/tRqh2v5.png)
