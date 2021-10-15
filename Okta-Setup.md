@@ -13,6 +13,7 @@
   * Audience URI (SP Entity ID): `https://your-munkireport-server/index.php?/auth/saml/metadata`
   * Name ID format: `EmailAddress`
   * Application username: `Email`
+  * Attribute Statements: Name:`email`, Name format: `Basic`, Value: `user.email`
   * Click **Next**
 * Under Feedback:
   * Select `I'm an Okta customer adding an internal app`
@@ -32,7 +33,7 @@ AUTH_SAML_SP_NAME_ID_FORMAT=urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddre
 AUTH_SAML_IDP_ENTITY_ID=<Your Identity Provider Issuer>
 AUTH_SAML_IDP_SSO_URL=<Your Identity Provider Single Sign-On URL>
 AUTH_SAML_IDP_X509CERT=<YOUR CERTIFICATE>
-AUTH_SAML_USER_ATTR=http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name #this part is critical!
+AUTH_SAML_USER_ATTR=email
 ```
 
 For `AUTH_SAML_IDP_X509CERT`, add it like so:
