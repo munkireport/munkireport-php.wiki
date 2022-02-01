@@ -9,7 +9,7 @@ munkireport/backup2go | Pending |   |
 munkireport/bluetooth | Pending |   |
 munkireport/caching | Pending |   |
 munkireport/certificate | Pending |   |
-munkireport/comment | Pending |   |
+munkireport/comment | No python |   |
 munkireport/crashplan | Pending |   |
 munkireport/deploystudio | Pending |   |
 munkireport/detectx | Pending |   |
@@ -17,7 +17,7 @@ munkireport/devtools | Pending |   |
 munkireport/directory_service | Pending |   |
 munkireport/disk_report | Pending |   |
 munkireport/displays_info | Pending |   |
-munkireport/event | Pending |   |
+munkireport/event | No python |   |
 munkireport/extensions | Pending |   |
 munkireport/fan_temps | Pending |   |
 munkireport/filevault_escrow | Pending |   |
