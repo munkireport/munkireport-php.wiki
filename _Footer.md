@@ -1,1 +1,1 @@
-Created by M Maggott
+An Opensource project
