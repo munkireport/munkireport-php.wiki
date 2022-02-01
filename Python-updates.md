@@ -33,7 +33,7 @@ munkireport/homebrew_info | Pending |   |
 munkireport/ibridge | Pending |   |
 munkireport/installhistory | Pending |   |
 munkireport/inventory | Pending |   |
-munkireport/laps | Pending |   |
+munkireport/laps | Fixed | v2.0  |
 munkireport/localadmin | Pending |   |
 munkireport/location | Pending |   |
 munkireport/machine | Pending |   |
