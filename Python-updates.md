@@ -1,4 +1,5 @@
 Overview on the module updates that handle the removal of Python 2 in macOS 12.3
+
 Status can be:
 - Pending: needs investigation
 - No python: the module does not rely on python
