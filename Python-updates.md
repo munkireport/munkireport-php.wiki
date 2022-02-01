@@ -1,4 +1,9 @@
 Overview on the module updates that handle the removal of Python 2 in macOS 12.3
+Status can be:
+- Pending: needs investigation
+- No python: the module does not rely on python
+- Fixed: a non-python solution is applied
+- Symlink: the python script is updated to point to `/usr/local/munkireport/munkireport-python2`
 
 | Module | Status | Version |
 | ------ | -------| --------|
@@ -33,7 +38,7 @@ munkireport/homebrew_info | Pending |   |
 munkireport/ibridge | Pending |   |
 munkireport/installhistory | Pending |   |
 munkireport/inventory | Pending |   |
-munkireport/laps | Fixed | v2.0  |
+munkireport/laps | Symlink | v2.0  |
 munkireport/localadmin | Pending |   |
 munkireport/location | Pending |   |
 munkireport/machine | Pending |   |
