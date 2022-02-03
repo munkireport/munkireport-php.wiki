@@ -10,7 +10,7 @@ Status can be:
 | ------ | -------| --------|
 munkireport/applications | Symlink | v3.0  |
 munkireport/appusage | Fixed | v2.3  |
-munkireport/ard | Pending |   |
+munkireport/ard | Symlink | v4.0  |
 munkireport/backup2go | Pending |   |
 munkireport/bluetooth | Symlink | v3.0  |
 munkireport/caching | Pending |   |
