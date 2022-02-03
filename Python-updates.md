@@ -38,7 +38,6 @@ munkireport/ibridge | Symlink | v2.0  |
 munkireport/installhistory | No python |   |
 munkireport/inventory | Symlink | v5.0  |
 munkireport/laps | Symlink | v2.0  |
-munkireport/localadmin | Pending |   |
 munkireport/location | No python |   |
 munkireport/machine | No python |   |
 munkireport/managedinstalls | Symlink | v3.0  |
