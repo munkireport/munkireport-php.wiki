@@ -43,32 +43,32 @@ munkireport/laps | Symlink | v2.0  |
 munkireport/localadmin | Pending |   |
 munkireport/location | Pending |   |
 munkireport/machine | Pending |   |
-munkireport/managedinstalls | Pending |   |
-munkireport/mbbr_status | Pending |   |
-munkireport/mdm_status | Pending |   |
-munkireport/munki_facts | Pending |   |
-munkireport/munkiinfo | Pending |   |
-munkireport/munkireport | Pending |   |
-munkireport/munkireportinfo | Pending |   |
-munkireport/network | Pending |   |
-munkireport/network_shares | Pending |   |
-munkireport/power | Pending |   |
-munkireport/printer | Pending |   |
-munkireport/profile | Pending |   |
+munkireport/managedinstalls | Symlink | v3.0  |
+munkireport/mbbr_status | Symlink | v2.0  |
+munkireport/mdm_status | Symlink | v2.0  |
+munkireport/munki_facts | Symlink | v2.0  |
+munkireport/munkiinfo | Symlink | v2.0  |
+munkireport/munkireport | Symlink | v4.0  |
+munkireport/munkireportinfo | Symlink | v2.0  |
+munkireport/network | Symlink | v4.0  |
+munkireport/network_shares | Symlink | v2.0  |
+munkireport/power | Symlink | v7.0  |
+munkireport/printer | Symlink | v2.0  |
+munkireport/profile | Symlink | v3.0  |
 munkireport/reportdata | Pending |   |
 munkireport/sccm_status | Pending |   |
-munkireport/security | Pending |   |
+munkireport/security | Symlink | v7.0  |
 munkireport/sentinelone | Pending |   |
 munkireport/sentinelonequarantine | Pending |   |
-munkireport/smart_stats | Pending |   |
-munkireport/softwareupdate | Pending |   |
-munkireport/sophos | Pending |   |
+munkireport/smart_stats | Symlink | v2.0  |
+munkireport/softwareupdate | Symlink | v2.0  |
+munkireport/sophos | Symlink | v2.0  |
 munkireport/supported_os | Pending |   |
 munkireport/tag | Pending |   |
-munkireport/timemachine | Pending |   |
-munkireport/usage_stats | Pending |   |
-munkireport/usb | Pending |   |
+munkireport/timemachine | Symlink | v3.0  |
+munkireport/usage_stats | Symlink | v2.0  |
+munkireport/usb | Symlink | v2.0  |
 munkireport/users | Pending |   |
-munkireport/user_sessions | Pending |   |
+munkireport/user_sessions | Symlink | v2.0  |
 munkireport/warranty | Pending |   |
-munkireport/wifi | Pending |   |
+munkireport/wifi | Symlink | v2.0  |
