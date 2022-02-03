@@ -8,20 +8,20 @@ Status can be:
 
 | Module | Status | Version |
 | ------ | -------| --------|
-munkireport/applications | Pending |   |
+munkireport/applications | Symlink | v3.0  |
 munkireport/appusage | Fixed | v2.3  |
 munkireport/ard | Pending |   |
 munkireport/backup2go | Pending |   |
-munkireport/bluetooth | Pending |   |
+munkireport/bluetooth | Symlink | v3.0  |
 munkireport/caching | Pending |   |
 munkireport/certificate | Pending |   |
 munkireport/comment | No python |   |
-munkireport/crashplan | Pending |   |
+munkireport/crashplan | Symlink | 3.0  |
 munkireport/deploystudio | Pending |   |
 munkireport/detectx | Pending |   |
-munkireport/devtools | Pending |   |
+munkireport/devtools | Symlink | v2.0  |
 munkireport/directory_service | Pending |   |
-munkireport/disk_report | Pending |   |
+munkireport/disk_report | Symlink | v4.0  |
 munkireport/displays_info | Symlink | v3.0  |
 munkireport/event | No python |   |
 munkireport/extensions | Symlink | v2.0  |
