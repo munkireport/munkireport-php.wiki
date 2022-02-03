@@ -55,8 +55,8 @@ munkireport/profile | Symlink | v3.0  |
 munkireport/reportdata | No python |   |
 munkireport/sccm_status | No python |   |
 munkireport/security | Symlink | v3.0  |
-munkireport/sentinelone | Pending |   |
-munkireport/sentinelonequarantine | Pending |   |
+munkireport/sentinelone | Symlink | v2.0  |
+munkireport/sentinelonequarantine | Symlink | v2.0  |
 munkireport/smart_stats | Symlink | v2.0  |
 munkireport/softwareupdate | Symlink | v2.0  |
 munkireport/sophos | Symlink | v2.0  |
