@@ -28,7 +28,7 @@ munkireport/fan_temps | Symlink | v2.0  |
 munkireport/filevault_escrow | No python |   |
 munkireport/filevault_status | Symlink | v2.0  |
 munkireport/findmymac | No python |   |
-munkireport/firewall | Pending |   |
+munkireport/firewall | Symlink | v2.0  |
 munkireport/firmware_escrow | No python |   |
 munkireport/fonts | Symlink | v2.0  |
 munkireport/gpu | Symlink | v2.0  |
@@ -66,7 +66,7 @@ munkireport/tag | No python |   |
 munkireport/timemachine | Symlink | v3.0  |
 munkireport/usage_stats | Symlink | v2.0  |
 munkireport/usb | Symlink | v2.0  |
-munkireport/users | Pending |   |
+munkireport/users | Symlink | v2.0  |
 munkireport/user_sessions | Symlink | v2.0  |
 munkireport/warranty | No python |   |
 munkireport/wifi | Symlink | v2.0  |
