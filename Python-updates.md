@@ -49,7 +49,7 @@ munkireport/munkireport | Symlink | v4.0  |
 munkireport/munkireportinfo | Symlink | v2.0  |
 munkireport/network | Symlink | v4.0  |
 munkireport/network_shares | Symlink | v2.0  |
-munkireport/power | Symlink | v7.0  |
+munkireport/power | Symlink | v2.0  |
 munkireport/printer | Symlink | v2.0  |
 munkireport/profile | Symlink | v3.0  |
 munkireport/reportdata | No python |   |
