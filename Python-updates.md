@@ -22,23 +22,23 @@ munkireport/detectx | Pending |   |
 munkireport/devtools | Pending |   |
 munkireport/directory_service | Pending |   |
 munkireport/disk_report | Pending |   |
-munkireport/displays_info | Pending |   |
+munkireport/displays_info | Symlink | v3.0  |
 munkireport/event | No python |   |
-munkireport/extensions | Pending |   |
-munkireport/fan_temps | Pending |   |
+munkireport/extensions | Symlink | v2.0  |
+munkireport/fan_temps | Symlink | v2.0  |
 munkireport/filevault_escrow | Pending |   |
-munkireport/filevault_status | Pending |   |
+munkireport/filevault_status | Symlink | v2.0  |
 munkireport/findmymac | Pending |   |
 munkireport/firewall | Pending |   |
 munkireport/firmware_escrow | Pending |   |
-munkireport/fonts | Pending |   |
-munkireport/gpu | Pending |   |
+munkireport/fonts | Symlink | v2.0  |
+munkireport/gpu | Symlink | v2.0  |
 munkireport/gsx | Pending |   |
-munkireport/homebrew | Pending |   |
-munkireport/homebrew_info | Pending |   |
-munkireport/ibridge | Pending |   |
+munkireport/homebrew | Fixed | v1.4  |
+munkireport/homebrew_info | Fixed | v1.4  |
+munkireport/ibridge | Symlink | v2.0  |
 munkireport/installhistory | Pending |   |
-munkireport/inventory | Pending |   |
+munkireport/inventory | Symlink | v5.0  |
 munkireport/laps | Symlink | v2.0  |
 munkireport/localadmin | Pending |   |
 munkireport/location | Pending |   |
