@@ -1,5 +1,12 @@
 MunkiReport is versatile in how you are able to add client machines to the reporting server. The manual option is used mostly for testing; the next method is the recommended way to distribute the setup to client machines.
 
+# Python 2
+**NOTE:** As of MunkiReport version 5.7.0, released Feb. 9, 2022, MunkiReport Python2 is required to be installed on each client computer for MunkiReport to function properly. For Munki users, this is most easily accomplished by setting your MunkiReport installer package to REQUIRE the MunkiReport Python2 package. This will ensure MunkiReport Python2 gets installed before MunkiReport.
+
+The latest release of MunkiReport Python2 can be found on this page: https://github.com/munkireport/MunkiReport-Python/releases
+
+This change was necasitated by Apple's pending removal of the included python2 in the macOS 12.3 update, estimated for release in March 2022.
+
 ## Manual Install
 
 **Note:** Use only for testing purposes.
