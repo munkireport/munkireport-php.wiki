@@ -48,7 +48,11 @@ Now you can visit <http://localhost:8888>
 
 ## Configure the client
 
-We're going to use your machine as client, type
+We're going to use your machine as the client.
+
+First download and install the latest release of MunkiReport Python2 from https://github.com/munkireport/MunkiReport-Python/releases. For details see the Client Setup page: https://github.com/munkireport/munkireport-php/wiki/Client-setup
+
+In Terminal run:
 
 ```sh
 sudo /bin/bash -c "$(curl -s 'http://localhost:8888/index.php?/install')"
