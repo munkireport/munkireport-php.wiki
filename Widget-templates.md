@@ -65,3 +65,48 @@ buttons:
     search_component: memory > 7GB 
     class: btn-success
 ```
+
+# Client detail widget
+
+There's a special widget template that can be used to render a widget on the client summary page. For now there's only a table client detail widget. To populate it with data, you can use the script on one of the client detail tabs (disk_report), link to a js file (machine) or include a js file in the YAML.
+
+| property     | required | description 
+|--------------|----------|--------------
+| type         | yes      | to determine the widget type 'table' is the only available value
+| id           | no       | unique id, prefix with module name
+| icon         | no       | icon for the widget
+| i18n_title   | no       | i18n string that points to the localised title
+| class        | no       | class for the title
+| table_id     | no       | id for the table
+| table        | yes      | array with rows
+
+The table rows are defined as
+
+| property     | required | description 
+|--------------|----------|--------------
+| i18n_header  | yes      | header in i18n format
+| prepend      | no       | string to prepend the value with
+| class        | no       | class for the `<span>` containing the row value
+| append       | no       | string to append the value with
+| js           | no       | javascript string that retrieves the values and fills the table
+| js_link      | no       | (relative) url pointing to a javascript file
+
+### Example
+```yaml
+type: table
+class: machine-computer_name
+js_link: 
+  - module/machine/js/machine_detail
+  - module/tag/js/tag_detail
+table:
+    - i18n_header: last_seen
+      class: reportdata-check-in_date
+    - i18n_header: uptime
+      class: machine-uptime
+    - i18n_header: business_unit.machine_group
+      class: machine-machine_group
+    - i18n_header: reg_date
+      class: reportdata-reg_date
+    - i18n_header: status
+      class: reportdata-archive_status
+```
