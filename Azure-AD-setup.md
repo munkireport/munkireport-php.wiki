@@ -40,7 +40,6 @@ For `AUTH_SAML_IDP_X509CERT`, add it like this:
 ```
 AUTH_SAML_IDP_X509CERT="-----BEGIN CERTIFICATE-----
 blahblah
-blahblah
 -----END CERTIFICATE-----
 "
 ```
