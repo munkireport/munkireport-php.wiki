@@ -43,6 +43,7 @@ Which should output something similar to the following:
 ```
 Your database data will be contained in the directory listed by `"Mountpoint":`
 The file created in the directory in the listed Mountpoint will be called `db.sqlite` and it needs to be writeable by the user `www-data` indside the container (which has UID=33), so it either needs to be owned by UID 33 or be world writeable (never recommended), so the easiest solution is to `chown 33 /var/lib/docker/volumes/munkireport-db/_data/db.sqlite` in the host system.
+Might need to run `chown 33 /var/munkireport/storage/logs/auth.log` inside the container as well, to make it writeable by the `www-data` user.
 
 ## Configuring MunkiReport Settings
 MunkiReport is configured using environmental variables. Below are a few examples to start out with:
