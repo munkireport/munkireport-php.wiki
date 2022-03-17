@@ -53,4 +53,4 @@ For debugging use: `AUTH_SAML_DEBUG=TRUE`
 
 Once you've configured Azure AD and your env file, be sure to click the blue 'Test' button at the bottom of the page, then click 'Sign in as current user'. If you encounter errors, try clicking in a different section within Azure AD, then clicking back on 'Single sign-on' to make sure the settings are still correct.
 
-You can also visit https://your-munkireport-server/index.php?/auth/set_session_props/show to show your user's current SAML attributes
+You can also visit https://your-munkireport-server/index.php?/auth/set_session_props/show to show your user's current SAML attributes.
