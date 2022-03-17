@@ -196,6 +196,13 @@ VNC_LINK="vnc://%s:5900"
 SSH_LINK="ssh://adminuser@%s"
 ```
 
+If you want the links to default to the username of the person logged into MunkiReport, use these instead:
+
+```
+VNC_LINK="vnc://%u@%s:5900"
+SSH_LINK="ssh://%u@%s"
+```
+
 ### Curl
 
 Define path to the curl binary and add options this is used by the installer script. Override to use custom path and add or remove options, some environments may need to add "--insecure" if the servercertificate is not to be checked.
