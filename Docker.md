@@ -1,4 +1,4 @@
-Whether you want to test MunkiReport or run it in a production environment, [Docker](https://www.docker.com/what-docker) might be the easiest way to accomplish this. The official Docker image for MunkiReport is available on Docker Hub: [munkireport/munkireport-php](https://hub.docker.com/r/munkireport/munkireport-php/)
+Whether you want to test MunkiReport or run it in a production environment, [Docker](https://www.docker.com/what-docker) might be the easiest way to accomplish this. The official Docker image for MunkiReport is available on [GitHub's Container Registry](https://github.com/munkireport/munkireport-php/pkgs/container/munkireport-php).
 
 ## Basic Setup
 Since you will want the data to persist between docker runs, the database will need to reside outside of the MunkiReport Docker container.
