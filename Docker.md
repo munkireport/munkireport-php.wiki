@@ -68,6 +68,9 @@ Additionally, you can use `--env-file` flag to reference a file containing a lis
 ```
 /usr/bin/sed 's/\"//g' .env.example > .env
 ```
+
+Note that changing any env variables requires you to rebuild your container before they'll take effect. You can use a tool like Docker Compose (see below) to make the process easier.
+
 ## Additional Setup Examples
 MunkiReport can also be used with an external MySQL database, but that can also be run in docker! Below is a example of the docker run commands to use a MySQL database container:
 
