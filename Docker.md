@@ -12,7 +12,7 @@ Start the MunkReport container as follows, referencing the volume created in the
 docker run -d --name="munkireport" \
   -v munkireport-db:/var/munkireport/app/db \
   -p 80:80 \
-  munkireport/munkireport-php:release-latest
+  ghcr.io/munkireport/munkireport-php:v5.7.1
 ```
 Breaking down the command above:
 * `docker run` - Run a command in a new container.
@@ -20,7 +20,7 @@ Breaking down the command above:
 * `--name="munkireport"` - Gives the container a friendly name for referencing with other docker commands.
 * `-v munkireport-db:/var/munkireport/app/db` - Bind mount a volume: The docker volume will be bound to the directory `/var/munkireport/app/db` within the container. Database data within the container will be read and written back to the docker volume instead of stored within the container.
 * `-p 80:80` - Binds port 80 on the host to port 80 of the container. This allows for connection to the host on port 80 to reach the MunkiReport container.
-* `munkireport/munkireport-php:release-latest` - Docker will pull and run the munkireport-php docker container that is tagged with `release-latest`. Change this tag to run a different version of the munkireport-php docker container. Once you have a working setup, you may want to change the tag to a specific version (example `release-4.3.4`) to prevent MunkiReport from being updated when the container is restarted, allowing you to plan for upgrades.
+* `ghcr.io/munkireport/munkireport-php:v5.7.1` - Docker will pull and run the munkireport-php docker container that is tagged with the version at the end. Change this tag to run a different version of the munkireport-php docker container.
 
 This basic setup will use a SQLite database that is perfect for testing. You should now be able to open a browser and access MunkiReport on port 80 of your host machine.
 
@@ -59,7 +59,7 @@ docker run -d --name="munkireport" \
   -e "MODULES=applications, ard, bluetooth, certificate, disk_report, displays_info, extensions, filevault_status, fonts, ibridge, installhistory, inventory, localadmin, managedinstalls, munkireport, network, power, printer, profile, security, usb, user_sessions, warranty" \
   -v munkireport-db:/var/munkireport/app/db \
   -p 80:80 \
-  munkireport/munkireport-php:release-latest
+  ghcr.io/munkireport/munkireport-php:v5.7.1
 ```
 
 See also [MunkiReport Configuration Variables](https://github.com/munkireport/munkireport-php/wiki/Server-Configuration)
@@ -98,7 +98,7 @@ docker run -d --name="munkireport" \
   -e "CONNECTION_DATABASE=munkireport" \
   -e "CONNECTION_USERNAME=admin" \
   -e "CONNECTION_PASSWORD=admin" \
-  munkireport/munkireport-php:release-latest
+  ghcr.io/munkireport/munkireport-php:v5.7.1
 ```
 MunkiReport will now be using MySQL which is also running in a docker container, however MySQL will be storing the database on the host using the docker volume "munkireport-db", so the data will persist.
 
@@ -109,11 +109,11 @@ If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com
 ```
     munkireport:
         container_name: munkireport
-        image: munkireport/munkireport-php
-        # https://hub.docker.com/r/munkireport/munkireport-php/
-        env_file: /data/docker/munkireport.env
+        image: ghcr.io/munkireport/munkireport-php:v5.7.1
+        # https://github.com/munkireport/munkireport-php/pkgs/container/munkireport-php
+        env_file: /media/docker/munkireport.env
         volumes:
-            - /data/docker/munkireport/local:/var/munkireport/local:rw
+            - /media/docker/munkireport/local:/var/munkireport/local:rw
         networks:
             - munki
         restart: always
@@ -124,12 +124,13 @@ If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com
         container_name: mysql-munkireport
         image: mysql:5.7
         # https://hub.docker.com/_/mysql/
-        env_file: /data/docker/mysql-munkireport.env
+        env_file: /media/docker/mysql-munkireport.env
+        user: "1000:1000"
         volumes:
-            - /data/docker/mysql-munkireport:/var/lib/mysql:rw
+            - /media/docker/mysql-munkireport:/var/lib/mysql:rw
         networks:
             - munki
         restart: always
 ```
 
-As in the prior examples, you'll want to make edits to suit your environment. This example assumes your Docker data is being saved to `/data/docker`, and that you have a `munki` Docker network. Note that no ports are exposed, as this example is paired with a reverse proxy / load balancer like Nginx, Caddy, or Traefik.
+As in the prior examples, you'll want to make edits to suit your environment. This example assumes your Docker data is being saved to `/media/docker`, and that you have a `munki` Docker network. Note that no ports are exposed, as this example is paired with a reverse proxy / load balancer like Nginx, Caddy, or Traefik.
