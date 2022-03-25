@@ -68,10 +68,12 @@ _If your database does get deleted, you can also just wait until your clients fi
 
 ### Backup Your Settings
 
-Make a copy of `config.php`, `.env` and `composer.local.json` and store them in a safe place.
+MunkiReport has moved away from `config.php`, but if you're running a very old version, you might still have it. Put that somewhere safe for now.
+
+Make a copy of `.env` and `composer.local.json` and store them in a safe place.
 
 ```sh
-cp {config.php,.env,composer.local.json} /tmp
+cp {.env,composer.local.json} /tmp
 ```
 
 Note: if you have a local user you will have to back that yml file as well from the local/users folder. 
@@ -80,7 +82,7 @@ Note: if you have a local user you will have to back that yml file as well from 
 
 ### Use git
 
-The easiest and safest way to upgrade is using `git`. When you use git, the SQLite database does not get overwritten and your `config.php`, `.env` and `composer.local.json` files stay intact. With git it is easy to revert the update if things don't work out so well. The following assumes that you set up munkireport with [git](Server-Setup#option-1---git-clone)
+The easiest and safest way to upgrade is using `git`. When you use git, the SQLite database does not get overwritten and your `.env` and `composer.local.json` files stay intact. With git it is easy to revert the update if things don't work out so well. The following assumes that you set up munkireport with [git](Server-Setup#option-1---git-clone)
 
 To checkout the latest master:
 
