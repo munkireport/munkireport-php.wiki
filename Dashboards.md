@@ -46,3 +46,9 @@ DASHBOARD_SEARCH_PATHS="/path/to/dashboard/directory1, /path/to/dashboard/direct
 ## Alternative Dashboard template [UNTESTED]
 
 If you want a different dashboard template, you can switch it over by setting the `DASHBOARD_TEMPLATE` environment variable.
+
+## Custom Dashboard Resources
+
+https://github.com/kevinmcox/MunkiReport-Dashboards
+
+https://github.com/roodavis/munkireport-dashboards
