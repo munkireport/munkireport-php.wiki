@@ -52,3 +52,5 @@ If you want a different dashboard template, you can switch it over by setting th
 https://github.com/kevinmcox/MunkiReport-Dashboards
 
 https://github.com/roodavis/munkireport-dashboards
+
+https://macvfx.blog/2022/04/11/customizing-munkireport-dashboards/
