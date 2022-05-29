@@ -107,7 +107,7 @@ MunkiReport will now be using MySQL which is also running in a docker container,
 
 ## Docker Compose
 
-If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com/compose/) is a great way to do that. Save the as `docker-compose.yml`:
+If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com/compose/) is a great way to do that. Save this as `docker-compose.yml`:
 
 ```
 version: '3.8'
