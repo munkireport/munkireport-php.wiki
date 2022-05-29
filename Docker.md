@@ -107,9 +107,18 @@ MunkiReport will now be using MySQL which is also running in a docker container,
 
 ## Docker Compose
 
-If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com/compose/) is a great way to do that. Check out the official Docker Compose documentation, then include this in your `services` section:
+If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com/compose/) is a great way to do that. Save the as `docker-compose.yml`:
 
 ```
+version: '3.8'
+
+networks:
+  munki:
+    name: munki
+    driver: bridge
+
+services:
+
     munkireport:
         container_name: munkireport
         image: ghcr.io/munkireport/munkireport-php:v5.7.1
@@ -136,4 +145,24 @@ If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com
         restart: always
 ```
 
-As in the prior examples, you'll want to make edits to suit your environment. This example assumes your Docker data is being saved to `/media/docker`, and that you have a `munki` Docker network. Note that no ports are exposed, as this example is paired with a reverse proxy / load balancer like Nginx, Caddy, or Traefik.
+Some things to change in this example:
+
+* We're assuming your persistent data is being saved to `/media/docker`. If you have a different path, change that part.
+* We're also assuming that your env files are also in `/media/docker`. Your env files contain your environment variables, so you don't need to clutter your Docker Compose file.
+* MySQL permissions are set up for user 1000. You can check your UID by running `id`.
+* There are no ports exposed for either container. That's fine for MySQL (since only MunkiReport will likely need to access it), but to reach your MunkiReport container, you'll need to expose some ports, or use a reverse proxy / load balancer like Nginx, Caddy, or Traefik
+
+Once you're happy with your `docker-compose.yml` file, just run these commands:
+
+```
+# This updates your Docker images
+/usr/bin/docker compose -f "/media/docker/docker-compose.yml" pull
+
+# This rebuilds your Docker containers to match the yaml file. Be careful, as it deletes any containers not mentioned in your yaml file!
+/usr/bin/docker compose -f "/media/docker/docker-compose.yml" up -d --remove-orphans
+
+# This deletes any Docker images that are old/unused.
+/usr/bin/docker image prune -a -f
+```
+
+Of course, adjust for your yaml file's correct path. You can script this to happen overnight if you'd like, which will rebuild your MySQL container as new versions of 5.7 come out. To update MunkiReport, change the version number at the end of `image` to the version you'd like to run, then run those commands again to download a new image, rebuild your container against the new image, and bring up the updated container.
