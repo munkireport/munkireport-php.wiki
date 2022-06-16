@@ -40,3 +40,64 @@ server {
 
 }
 ```
+
+### Apache (site file)
+
+More complete information is available from the Reverse Proxy Tutorial at:
+
+https://www.precursor.ca/rais/#Tutorials
+ 
+```
+<VirtualHost *:80>
+	ServerName munkireport.example.com
+	ServerAdmin admin@example.com
+	DocumentRoot "/Library/WebServer/munkireport.example.com
+	DirectoryIndex index.html index.php default.html
+	ErrorLog "/private/var/log/apache2/munkireport.example.com-error_log"
+ 	CustomLog "/private/var/log/apache2/munkireport.example.com-access_log" common
+	<IfModule mod_headers.c>
+    	Header set Connection keep-alive
+	</IfModule>
+	<Directory "/Library/WebServer/munkireport.example.com">
+		Options All -Indexes -ExecCGI -Includes +MultiViews
+		AllowOverride None
+		Require all granted
+		<IfModule mod_dav.c>
+			DAV Off
+		</IfModule>
+	</Directory>
+	LogLevel warn
+</VirtualHost>
+
+
+<VirtualHost *:443>
+	ServerName munkireport.example.com:443
+	ServerAdmin admin@example.com
+	DocumentRoot "/Library/WebServer/munkireport.example.com
+	DirectoryIndex index.html index.php default.html
+	ErrorLog "/private/var/log/apache2/munkireport.example.com-error_log"
+ 	CustomLog "/private/var/log/apache2/munkireport.example.com-access_log" common
+	<IfModule mod_ssl.c>
+		SSLEngine On
+		SSLCipherSuite HIGH:MEDIUM:!SSLv3:!kRSA
+		SSLProxyCipherSuite HIGH:MEDIUM:!SSLv3:!kRSA
+		SSLProtocol -all +TLSv1.2
+		SSLProxyProtocol -all +TLSv1.2
+		SSLCertificateFile "/private/etc/apache2/certificates/munkireport_example_com.crt"
+		SSLCertificateKeyFile "/private/etc/apache2/certificates/munkireport_example_com.key"
+		SSLCertificateChainFile "/private/etc/apache2/certificates/intermediate_cert_bundle.crt"
+	</IfModule>
+	<IfModule mod_headers.c>
+    	Header set Connection keep-alive
+	</IfModule>
+	<Directory "/Library/WebServer/munkireport.example.com">
+		Options All -Indexes -ExecCGI -Includes +MultiViews
+		AllowOverride None
+		Require all granted
+		<IfModule mod_dav.c>
+			DAV Off
+		</IfModule>
+	</Directory>
+	LogLevel warn
+</VirtualHost>
+```
