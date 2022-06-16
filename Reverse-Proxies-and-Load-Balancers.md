@@ -3,6 +3,7 @@ A great option for running MunkiReport securely is to use a reverse proxy (somet
 Here are a few options that are suggested by the community:
 
 * [SWAG](https://docs.linuxserver.io/general/swag)
+* [Apache Reverse Proxy](https://httpd.apache.org/docs/2.4/howto/reverse_proxy.html)
 * [Nginx Proxy Manager](https://nginxproxymanager.com)
 * [Caddy](https://caddyserver.com)
 * [Traefik](https://github.com/traefik/traefik)
