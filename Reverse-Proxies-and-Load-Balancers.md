@@ -41,9 +41,9 @@ server {
 }
 ```
 
-### Apache (site file)
+### Apache
 
-More complete information is available from the Reverse Proxy Tutorial at:
+More complete information using macOS native apache including templates, setup/backup/restore scripts is available from the Reverse Proxy Tutorial at:
 
 https://www.precursor.ca/rais/#Tutorials
  
