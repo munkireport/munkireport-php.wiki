@@ -101,6 +101,8 @@ Then you can create a package as described [here](https://github.com/munkireport
 
 **Note:** If you later decide to add/remove modules post client install, you will need to redistribute the resultant MunkiReport package created for your clients through your preferred distribution method.
 
+**Note 2:** If you've added any custom modules, they will appear at the beginning of the list.
+
 ## Module Creation Overview
 
 A script to create a basic module is included with MunkiReport in the `build` directory. A module can be created by running:
