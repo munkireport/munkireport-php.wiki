@@ -48,7 +48,7 @@ Visit your munkireport URL and it should forward you directly to Microsoft. Ente
 
 ### Passwordless login
 
-If you use [passwordless login](https://www.microsoft.com/en-us/security/business/identity/passwordless), you'll need to add this to your .env file:
+If you use [passwordless login](https://www.microsoft.com/en-us/security/business/identity-access/azure-active-directory-passwordless-authentication), you'll need to add this to your .env file:
 
 `AUTH_SAML_SECURITY_REQUESTED_AUTHN_CONTEXT=FALSE`
 
