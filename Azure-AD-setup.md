@@ -34,7 +34,7 @@ AUTH_SAML_IDP_SLO_URL= <Logout URL from your Azure application>
 AUTH_SAML_USER_ATTR=http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name #this was necessary, it didn’t work without, no clue why.
 ```
 
-For the certificate, you have two options: you can paste it into your .env file, or you can upload it to your server. In Azure, download the "Certificate (Base64)" in Azure AD > Enterprise Applications > <your application>.
+For the certificate, you have two options: you can paste it into your .env file, or you can upload it to your server. In Azure, download the "Certificate (Base64)" in Azure AD > Enterprise Applications > (your application).
 
 The simplest way to add the certificate is to place it in webroot/munkireport/local/certs. Rename it to `idp.crt`.
 
