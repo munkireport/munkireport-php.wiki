@@ -31,11 +31,14 @@ AUTH_SAML_SP_NAME_ID_FORMAT=urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddre
 AUTH_SAML_IDP_ENTITY_ID=<Azure AD Identifier from your Azure application>
 AUTH_SAML_IDP_SSO_URL=<Login URL from your Azure application>
 AUTH_SAML_IDP_SLO_URL= <Logout URL from your Azure application>
-AUTH_SAML_IDP_X509CERT=<YOUR CERTIFICATE>
 AUTH_SAML_USER_ATTR=http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name #this was necessary, it didn’t work without, no clue why.
 ```
 
-For `AUTH_SAML_IDP_X509CERT`, add it like this:
+For the certificate, you have two options: you can paste it into your .env file, or you can upload it to your server. In Azure, download the "Certificate (Base64)" in Azure AD > Enterprise Applications > <your application>.
+
+The simplest way to add the certificate is to place it in webroot/munkireport/local/certs. Rename it to `idp.crt`.
+
+Otherwise, you can add it to your .env file:
 
 ```
 AUTH_SAML_IDP_X509CERT="-----BEGIN CERTIFICATE-----
@@ -44,7 +47,7 @@ blahblah
 "
 ```
 
-Visit your munkireport URL and it should forward you directly to Microsoft. Enter your credentials (and maybe your MFA). That's it.
+Finally, visit your MunkiReport URL and it should forward you directly to Microsoft. Enter your credentials (and maybe your MFA). That's it.
 
 ### Passwordless login
 
