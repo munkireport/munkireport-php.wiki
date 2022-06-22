@@ -44,8 +44,13 @@ blahblah
 "
 ```
 
-Visit your munkireport URL and it should forward you directly to Microsoft. Enter your credentials (and maybe your MFA). That's it. 
-(Note: It is not working if you use [passwordless login](https://www.microsoft.com/en-us/security/business/identity/passwordless))
+Visit your munkireport URL and it should forward you directly to Microsoft. Enter your credentials (and maybe your MFA). That's it.
+
+### Passwordless login
+
+If you use [passwordless login](https://www.microsoft.com/en-us/security/business/identity/passwordless), you'll need to add this to your .env file:
+
+`AUTH_SAML_SECURITY_REQUESTED_AUTHN_CONTEXT=FALSE`
 
 ### Troubleshooting
 
