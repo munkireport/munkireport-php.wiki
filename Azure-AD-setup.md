@@ -1,4 +1,4 @@
-## Azure AD - Munkireport SAML config
+## Azure AD - MunkiReport SAML config
 
 (Visit https://your-munkireport-server/index.php?/auth/saml/metadata to get additional information for your config)
 
@@ -14,7 +14,7 @@
     * Identifier (Entity ID): domain.com/auth/saml/metadata
     * Reply URL (Assertion Consumer Service URL): domain.com/auth/saml/acs
     * Logout Url: domain.com/auth/saml/sls
-* Under “Set up Munkireport” you need to note the following information for your .env file in Munkireport (see below)
+* Under “Set up MunkiReport” you need to note the following information for your .env file in MunkiReport (see below)
     * _Login URL_
     * _Azure AD Identifier_
     * _Logout URL_
@@ -24,7 +24,7 @@
 
 ### In your config file
 
-In your Munkireport config.env add 
+In your MunkiReport config.env add 
 ```
 AUTH_METHODS=SAML
 AUTH_SAML_SP_NAME_ID_FORMAT=urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress
