@@ -7,6 +7,15 @@ The latest release of MunkiReport Python2 can be found on this page: https://git
 
 This change was necasitated by Apple's pending removal of the included python2 in the macOS 12.3 update, estimated for release in March 2022.
 
+## Rosetta for Apple Silicon
+**NOTE:** For Apple Silicon Macs Rosetta2 is required. If you see a `bad CPU type` error then you know this is what it required.
+
+`sudo: unable to execute ./munkireport-python2: Bad CPU type in executable`
+
+To install Rosetta2 use your MDM, Munki or manual install methods:
+
+`/usr/sbin/softwareupdate --install-rosetta --agree-to-license`
+
 ## Manual Install
 
 **Note:** Use only for testing purposes.
