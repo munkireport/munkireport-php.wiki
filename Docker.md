@@ -52,11 +52,10 @@ Might need to run `chown 33 /var/munkireport/storage/logs/auth.log` inside the c
 
 If the owner is not www-data then you can fix this.
 
-`# id www-data
-uid=33(www-data) gid=33(www-data) groups=33(www-data)
-# chown 33 app/db/db.sqlite             
-
-# ls -lh app/db
+`id www-data
+uid=33(www-data) gid=33(www-data) groups=33(www-data)`
+`chown 33 app/db/db.sqlite             
+ls -lh app/db
 -rw-r--r-- 1 www-data root 3.5M Feb 17 20:29 db.sqlite`
 
 ## Configuring MunkiReport Settings
