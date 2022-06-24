@@ -54,6 +54,7 @@ If the owner is not www-data then you can fix this.
 
 `id www-data
 uid=33(www-data) gid=33(www-data) groups=33(www-data)`
+
 `chown 33 app/db/db.sqlite             
 ls -lh app/db
 -rw-r--r-- 1 www-data root 3.5M Feb 17 20:29 db.sqlite`
