@@ -163,7 +163,7 @@ Some things to change in this example:
 * We're assuming your persistent data is being saved to `/media/docker`. If you have a different path, change that part.
 * We're also assuming that your env files are also in `/media/docker`. Your env files contain your environment variables, so you don't need to clutter your Docker Compose file.
 * MySQL permissions are set up for user 1000. You can check your UID by running `id`.
-* There are no ports exposed for either container. That's fine for MySQL (since only MunkiReport will likely need to access it), but to reach your MunkiReport container, you'll need to expose some ports, or use a reverse proxy / load balancer like Nginx, Caddy, or Traefik
+* There are no ports exposed for either container. That's fine for MySQL (since only MunkiReport will likely need to access it), but to reach your MunkiReport container, you'll need to expose some ports, or use a [reverse proxy / load balancer like Nginx, Caddy, or Traefik](https://github.com/munkireport/munkireport-php/wiki/Reverse-Proxies-and-Load-Balancers).
 
 Once you're happy with your `docker-compose.yml` file, just run these commands:
 
