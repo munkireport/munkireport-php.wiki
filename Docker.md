@@ -93,7 +93,7 @@ As in the previous example, we will start by creating a persistent volume for th
 ```
 docker volume create --name munkireport-db
 ```
-Next start the MySQL container using the command below. You need to specify version 5 of MySQL due to a [change](https://dev.mysql.com/doc/refman/8.0/en/upgrading-from-previous-series.html#upgrade-caching-sha2-password) in the default authentication plugin that breaks required functionality. Again, once you have a working setup, you may want to change the tag to a specific version (example `mysql:5.7.35`) to prevent MySQL from being updated when the container is restarted, allowing you to plan for upgrades.:
+Next start the MySQL container using the command below. You need to specify version 5 of MySQL due to a [change](https://dev.mysql.com/doc/refman/8.0/en/upgrading-from-previous-series.html#upgrade-caching-sha2-password) in the default authentication plugin that breaks required functionality. Again, once you have a working setup, you may want to change the tag to a specific version (example `mysql:5.7.38-debian`) to prevent MySQL from being updated when the container is restarted, allowing you to plan for upgrades.:
 ```
 docker run -d \
   --name="mysql" \
