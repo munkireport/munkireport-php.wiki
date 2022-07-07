@@ -103,7 +103,7 @@ docker run -d \
   -e "MYSQL_DATABASE=munkireport" \
   -e "MYSQL_USER=admin" \
   -e "MYSQL_PASSWORD=admin" \
-  mysql:5
+  mysql:5.7-debian
 ```
 Next start the MunkReport container as follows, referencing the volume created in the previous step, and passing the environmental variables to use the MySQL database instead of the default SQLite database. Note that you will need to fill in your docker host IP:
 ```
@@ -147,7 +147,7 @@ services:
 
     mysql-munkireport:
         container_name: mysql-munkireport
-        image: mysql:5.7
+        image: mysql:5.7-debian
         # https://hub.docker.com/_/mysql/
         env_file: /media/docker/mysql-munkireport.env
         user: "1000:1000"
