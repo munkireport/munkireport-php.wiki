@@ -42,6 +42,8 @@ php -S localhost:8888 --docroot public
 
 This will start the php development server on port 8888
 
+Leave that running, and open a new Terminal window (or tab) to follow the rest of this tutorial.
+
 ## Visit the website
 
 Now you can visit <http://localhost:8888>
