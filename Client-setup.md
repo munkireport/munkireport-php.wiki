@@ -66,7 +66,7 @@ Then restart the Web Services in the macOS Server GUI by turning it OFF and then
 If you need to push out a new version to your clients (maybe you changed some client side options in the configuration), but the version of munkireport has not changed, you can override the version using the `-v` flag:
 
 ```sh
-bash -c "$(curl https://example.com/index.php?/install)" bash -v 3.3.1.20181201 -i ~/Desktop
+bash -c "$(curl 'https://example.com/index.php?/install')" bash -v 3.3.1.20181201 -i ~/Desktop
 ```
 
 This will result in `~/Desktop/munkireport-3.3.1.20181201.pkg`
