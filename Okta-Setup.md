@@ -14,6 +14,7 @@
   * Name ID format: `EmailAddress`
   * Application username: `Email`
   * Attribute Statements: Name:`email`, Name format: `Basic`, Value: `user.email`
+  * (Optional) Group Attribute Statements: Name:`memberOf`, Name format: `Basic`, Filter: `Matches regex`, Value: `<eg: .*munki_admin.*>`
   * Click **Next**
 * Under Feedback:
   * Select `I'm an Okta customer adding an internal app`
