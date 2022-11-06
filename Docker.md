@@ -1,6 +1,159 @@
-Whether you want to test MunkiReport or run it in a production environment, [Docker](https://www.docker.com/what-docker) might be the easiest way to accomplish this. The official Docker image for MunkiReport is available on [GitHub's Container Registry](https://github.com/munkireport/munkireport-php/pkgs/container/munkireport-php).
+Whether you want to test MunkiReport or run it in a production environment, [Docker](https://www.docker.com/resources/what-container/) might be the easiest way to accomplish this. The official Docker image for MunkiReport is available on [GitHub's Container Registry](https://github.com/munkireport/munkireport-php/pkgs/container/munkireport-php).
 
-## Basic Setup
+First, check out [Docker's documentation](https://docs.docker.com/get-started/) for a basic explanation of how Docker works. In a nutshell, you'll be downloading the Adminer, MunkiReport, and MySQL _images_ from GitHub and Docker Hub. You'll then be creating _containers_ from those images, which contain your customizations - which would include where you'd want the data to be saved on disk, your environment variables (what you'd otherwise specify in your env file), etc. Images are immutable, but containers are not.
+
+It's important to note that you can create Docker containers using both the `docker run` and `docker compose` commands. The `docker run` command is great for getting started and learning the concepts, but `docker compose` is much better for running a container long-term. Therefore, we'll be covering `docker compose` (with the `docker run` command at the end, if you're curious). For more information about `docker compose`, see the [official documentation](https://docs.docker.com/compose/).
+
+## Basic Setup with Docker Compose
+Although you can run Docker on macOS, Windows, and Linux, it's recommended that you use Linux. On macOS and Windows, Docker utilizes a Linux VM behind the scenes, which uses extra resources and can complicate forwarding ports. As weird as it sounds, you'll have an easier time with Linux. Ubuntu is fine, though most flavors should do the job.
+
+Before getting started with MunkiReport, follow [Docker's instructions for installing on Linux](https://docs.docker.com/desktop/install/linux-install/).
+
+Once you have Docker installed, create a directory for storing all of your stuff. We'll make a directory at the root of the drive:
+
+`sudo mkdir -p /data/docker`
+
+Make a couple of folders for MunkiReport and MySQL:
+
+`sudo mkdir -p /data/docker/munkireport`
+`sudo mkdir -p /data/docker/mysql-munkireport`
+
+Also, make a few files for your `docker compose` yaml file and your env files:
+
+`sudo touch /data/docker/__docker-compose.yml`
+`sudo touch /data/docker/munkireport.env`
+`sudo touch /data/docker/mysql-munkireport.env`
+
+In fact, let's edit those right now:
+
+`sudo nano /data/docker/__docker-compose.yml`
+
+Populate the yaml file with this:
+
+```
+networks:
+  munki:
+    name: munki
+    driver: bridge
+
+services:
+
+    adminer:
+        container_name: adminer
+        image: adminer
+        # https://hub.docker.com/_/adminer/
+        networks:
+            - munki
+        ports:
+            - "8080:8080"
+        restart: always
+
+    munkireport:
+        container_name: munkireport
+        image: ghcr.io/munkireport/munkireport-php:v5.7.1
+        # https://github.com/munkireport/munkireport-php/pkgs/container/munkireport-php
+        env_file: /data/docker/munkireport.env
+        volumes:
+            - /data/docker/munkireport/local:/var/munkireport/local:rw
+        networks:
+            - munki
+        ports:
+            - "8181:80"
+        restart: always
+        depends_on:
+            - mysql-munkireport
+
+    mysql-munkireport:
+        container_name: mysql-munkireport
+        image: mysql:5.7-debian
+        # https://hub.docker.com/_/mysql/
+        env_file: /data/docker/mysql-munkireport.env
+        user: "1000:1000"
+        volumes:
+            - /data/docker/mysql-munkireport:/var/lib/mysql:rw
+        networks:
+            - munki
+        restart: always
+```
+
+Edit the MySQL config to include a root password:
+
+`sudo nano /data/docker/mysql-munkireport.env`
+
+```
+MYSQL_ROOT_PASSWORD=YOURSUPERSECRETPASSWORD
+```
+
+Edit your MunkiReport config to include your MySQL root password, as well as [anything else you want to specify](https://github.com/munkireport/munkireport-php/wiki/.env-Settings). Here's an example:
+
+`sudo nano /data/docker/munkireport.env`
+
+```
+CONNECTION_DRIVER=mysql
+CONNECTION_HOST=mysql-munkireport
+CONNECTION_PORT=3306
+CONNECTION_DATABASE=munkireport
+CONNECTION_USERNAME=root
+CONNECTION_PASSWORD=YOURSUPERSECRETPASSWORD
+CONNECTION_CHARSET=utf8mb4
+CONNECTION_COLLATION=utf8mb4_unicode_ci
+CONNECTION_STRICT=TRUE
+CONNECTION_ENGINE=InnoDB
+
+MODULES=munkireport,managedinstalls,disk_report
+```
+
+Finally, create a script for building your Docker containers:
+
+`sudo mkdir -p /data/scripts`
+`sudo nano /data/scripts/update_docker_containers.sh`
+
+Populate it with this:
+
+```
+#!/bin/bash
+
+# This updates your Docker images
+/usr/bin/docker compose -f "/data/docker/__docker-compose.yml" pull
+
+# This rebuilds your Docker containers to match the yaml file. Be careful, as it deletes any containers not mentioned in your yaml file!
+/usr/bin/docker compose -f "/data/docker/__docker-compose.yml" up -d --remove-orphans
+
+# This deletes any Docker images that are old/unused.
+/usr/bin/docker image prune -a -f
+
+exit
+```
+
+Now, run your script:
+
+`sudo /data/scripts/update_docker_containers.sh`
+
+You'll see a bunch of text fly by, and hopefully you'll see your Adminer, MunkiReport, and MySQL containers are all running. Visit your Adminer container to create your database:
+
+`http://127.0.0.1:8080`
+
+(you'll want to specify the hostname as `mysql-munkireport`, the user as root, and the password you selected above)
+
+Be sure to create a `munkireport` database.
+
+Lastly, visit your MunkiReport instance to get started:
+
+`http://127.0.0.1:8181`
+
+You should be able to run migrations from the Admin menu, populating the MySQL database in the process.
+
+If you can reach your MunkiReport instance via the LAN IP (example: `http://192.168.1.100:8181`), you can point your clients there. However, if you'd prefer to use HTTPS and a subdomain, please see the [Reverse Proxies and Load Balancers](https://github.com/munkireport/munkireport-php/wiki/Reverse-Proxies-and-Load-Balancers) page on how to accomplish that.
+
+Some notes:
+
+* MySQL permissions are set up for user 1000. You can check your UID by running `id`.
+* As you can see, only Adminer and MunkiReport have ports exposed. Because all three containers are on the `munki` network, they can all talk to each other. However, it's not possible to reach the MySQL container from anything other than Adminer or MunkiReport (which is fine).
+* If you want to keep Adminer and MySQL 5.7 up to date, just set cron to run `/data/scripts/update_docker_containers.sh` regularly, like overnight.
+* If you want to update MunkiReport, just change `v5.7.1` to a new number, save the yaml file, and run `/data/scripts/update_docker_containers.sh`. That's it!
+
+## Basic Setup with Docker Run
+
 Since you will want the data to persist between docker runs, the database will need to reside outside of the MunkiReport Docker container.
 
 First create a persistent volume for the database data to be stored in. The command below creates a [docker volume](https://docs.docker.com/storage/volumes/) that binds to a directory on the host machine. This only has to be done once on the host:
@@ -119,63 +272,3 @@ docker run -d --name="munkireport" \
   ghcr.io/munkireport/munkireport-php:v5.7.1
 ```
 MunkiReport will now be using MySQL which is also running in a docker container, however MySQL will be storing the database on the host using the docker volume "munkireport-db", so the data will persist.
-
-## Docker Compose
-
-If you'd prefer to add some automation, [Docker Compose](https://docs.docker.com/compose/) is a great way to do that. Save this as `docker-compose.yml`:
-
-```
-networks:
-  munki:
-    name: munki
-    driver: bridge
-
-services:
-
-    munkireport:
-        container_name: munkireport
-        image: ghcr.io/munkireport/munkireport-php:v5.7.1
-        # https://github.com/munkireport/munkireport-php/pkgs/container/munkireport-php
-        env_file: /media/docker/munkireport.env
-        volumes:
-            - /media/docker/munkireport/local:/var/munkireport/local:rw
-        networks:
-            - munki
-        restart: always
-        depends_on:
-            - mysql-munkireport
-
-    mysql-munkireport:
-        container_name: mysql-munkireport
-        image: mysql:5.7-debian
-        # https://hub.docker.com/_/mysql/
-        env_file: /media/docker/mysql-munkireport.env
-        user: "1000:1000"
-        volumes:
-            - /media/docker/mysql-munkireport:/var/lib/mysql:rw
-        networks:
-            - munki
-        restart: always
-```
-
-Some things to change in this example:
-
-* We're assuming your persistent data is being saved to `/media/docker`. If you have a different path, change that part.
-* We're also assuming that your env files are also in `/media/docker`. Your env files contain your environment variables, so you don't need to clutter your Docker Compose file.
-* MySQL permissions are set up for user 1000. You can check your UID by running `id`.
-* There are no ports exposed for either container. That's fine for MySQL (since only MunkiReport will likely need to access it), but to reach your MunkiReport container, you'll need to expose some ports, or use a [reverse proxy / load balancer like Nginx, Caddy, or Traefik](https://github.com/munkireport/munkireport-php/wiki/Reverse-Proxies-and-Load-Balancers).
-
-Once you're happy with your `docker-compose.yml` file, just run these commands:
-
-```
-# This updates your Docker images
-/usr/bin/docker compose -f "/media/docker/docker-compose.yml" pull
-
-# This rebuilds your Docker containers to match the yaml file. Be careful, as it deletes any containers not mentioned in your yaml file!
-/usr/bin/docker compose -f "/media/docker/docker-compose.yml" up -d --remove-orphans
-
-# This deletes any Docker images that are old/unused.
-/usr/bin/docker image prune -a -f
-```
-
-Of course, adjust for your yaml file's correct path. You can script this to happen overnight if you'd like, which will rebuild your MySQL container as new versions of 5.7 come out. To update MunkiReport, change the version number at the end of `image` to the version you'd like to run, then run those commands again to download a new image, rebuild your container against the new image, and bring up the updated container.
