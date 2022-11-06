@@ -119,6 +119,10 @@ Populate it:
 exit
 ```
 
+Before running the script you need to set the permissions on the directory that's being mounted as /var/lib/mysql on the MySQL-container. We're setting the user and group both to UID/GID 1000 in the docker-compose file above, so:
+
+`sudo chown 1000:1000 /data/docker/mysql-munkireport`
+
 Now, run your script:
 
 `sudo /data/scripts/update_docker_containers.sh`
