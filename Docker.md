@@ -9,20 +9,13 @@ Although you can run Docker on macOS, Windows, and Linux, it's recommended that 
 
 Before getting started with MunkiReport, follow [Docker's instructions for installing on Linux](https://docs.docker.com/desktop/install/linux-install/).
 
-Once you have Docker installed, create a directory for storing all of your stuff. We'll make a directory at the root of the drive:
+Once you have Docker installed, create a directory for storing all of your stuff. We'll make a directory at the root of the drive, then make a couple of folders for MunkiReport and MySQL:
 
-`sudo mkdir -p /data/docker`
-
-Make a couple of folders for MunkiReport and MySQL:
-
-`sudo mkdir -p /data/docker/munkireport`
-`sudo mkdir -p /data/docker/mysql-munkireport`
+`sudo mkdir -p /data/docker/{munkireport,mysql-munkireport}`
 
 Also, make a few files for your `docker compose` yaml file and your env files:
 
-`sudo touch /data/docker/__docker-compose.yml`
-`sudo touch /data/docker/munkireport.env`
-`sudo touch /data/docker/mysql-munkireport.env`
+`sudo touch /data/docker/{__docker-compose.yml,munkireport.env,mysql-munkireport.env}`
 
 In fact, let's edit those right now:
 
@@ -103,12 +96,13 @@ CONNECTION_ENGINE=InnoDB
 MODULES=munkireport,managedinstalls,disk_report
 ```
 
-Finally, create a script for building your Docker containers:
+Now, create a script for building your Docker containers:
 
 `sudo mkdir -p /data/scripts`
-`sudo nano /data/scripts/update_docker_containers.sh`
 
-Populate it with this:
+Populate it:
+
+`sudo nano /data/scripts/update_docker_containers.sh`
 
 ```
 #!/bin/bash
