@@ -5,11 +5,11 @@ First, check out [Docker's documentation](https://docs.docker.com/get-started/) 
 It's important to note that you can create Docker containers using both the `docker run` and `docker compose` commands. The `docker run` command is great for getting started and learning the concepts, but `docker compose` is much better for running a container long-term. Therefore, we'll be covering `docker compose` (with the `docker run` command at the end, if you're curious). For more information about `docker compose`, see the [official documentation](https://docs.docker.com/compose/).
 
 ## Basic Setup with Docker Compose
-Although you can run Docker on macOS, Windows, and Linux, it's recommended that you use Linux. On macOS and Windows, Docker utilizes a Linux VM behind the scenes, which uses extra resources and can complicate forwarding ports. As weird as it sounds, you'll have an easier time with Linux. Ubuntu is fine, though most flavors should do the job.
+Although you can run Docker on macOS, Windows, and Linux, it's recommended that you use Linux and avoid using Docker Desktop. Docker Desktop utilizes a Linux VM behind the scenes, which uses extra resources and can complicate forwarding ports. As weird as it sounds, you'll have an easier time with Docker Engine on Linux. Ubuntu is fine, though most flavors should do the job.
 
-Before getting started with MunkiReport, follow [Docker's instructions for installing on Linux](https://docs.docker.com/desktop/install/linux-install/).
+Before getting started with MunkiReport, follow [Docker's instructions for installing Docker Engine on Linux](https://docs.docker.com/engine/install/).
 
-Once you have Docker installed, create a directory for storing all of your stuff. We'll make a directory at the root of the drive, then make a couple of folders for MunkiReport and MySQL:
+Once you have Docker Engine installed, create a directory for storing all of your stuff. We'll make a directory at the root of the drive, then make a couple of folders for MunkiReport and MySQL:
 
 `sudo mkdir -p /data/docker/{munkireport,mysql-munkireport}`
 
