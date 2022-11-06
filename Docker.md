@@ -146,6 +146,10 @@ Some notes:
 * If you want to keep Adminer and MySQL 5.7 up to date, just set cron to run `/data/scripts/update_docker_containers.sh` regularly, like overnight.
 * If you want to update MunkiReport, just change `v5.7.1` to a new number, save the yaml file, and run `/data/scripts/update_docker_containers.sh`. That's it!
 
+## MunkiReport in Microsoft Azure
+
+If you want to run MunkiReport in Azure, [this script](https://github.com/flammable/munkireport_in_azure) will help you set up all of the above stuff (plus HTTPS and a custom URL) automatically.
+
 ## Basic Setup with Docker Run
 
 Since you will want the data to persist between docker runs, the database will need to reside outside of the MunkiReport Docker container.
