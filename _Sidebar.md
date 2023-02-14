@@ -14,6 +14,7 @@
   * [[Docker]]
     * [[Reverse Proxies and Load Balancers]]
     * [[Overriding files in the Docker image]]
+    * [[Adding custom modules]]
 * [[.env Settings]]
 * [[Client Setup]]
   * [[AutoPkg]]
