@@ -1,0 +1,1 @@
+When using Docker, adding custom modules is done slightly differently.
