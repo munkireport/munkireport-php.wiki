@@ -2,7 +2,7 @@ When using Docker, adding custom modules is done slightly differently. This guid
 
 First, you'll want to find the module you want to add. See [this list](https://github.com/munkireport/munkireport-php/wiki/Modules#unofficialbeta-modules) elsewhere on the wiki for examples of modules you can install.
 
-Next, you'll want to visit that module's "releases" page and download the zip file for the latest version. Unzip it, and copy the entire folder to `/data/docker/munkireport/local/modules` (create the `modules` directory if it doesn't already exist).
+Next, you'll want to visit that module's "releases" page and download the zip file for the latest version. Unzip it, and copy the entire folder to `/data/docker/munkireport/local/modules` (create the `modules` directory if it doesn't already exist). If there's a version number at the end, rename it to just the module's name. For example, change `bees-1.0` to just `bees`.
 
 In your `munkireport.env` file, add the name of the module to the `MODULES` list. Save the file.
 
