@@ -13,7 +13,7 @@
   * [[macOS Server]]
   * [[Docker]]
     * [[Reverse Proxies and Load Balancers]]
-    * [[Overriding files in the Docker image]]
+    * [[Further customizing Docker]]
     * [[Adding custom modules]]
 * [[.env Settings]]
 * [[Client Setup]]
