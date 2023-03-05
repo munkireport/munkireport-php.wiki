@@ -14,7 +14,7 @@ To override a directory (or file!), you'd just provide your own replacement. For
 ```
         volumes:
             - /data/docker/munkireport/local:/var/munkireport/local:rw
-            - /data/docker/munkireport/README.md:/var/munkireport/README.md:rw
+            - /data/docker/munkireport/README.md:/var/munkireport/README.md:ro
 ```
 
 In the above, you'd provide your own `README.md` file, and that would replace the one that's in the Docker image.
@@ -29,7 +29,7 @@ In other setups, you might be familiar with editing the `php.ini` file to increa
 ```
         volumes:
             - /data/docker/munkireport/local:/var/munkireport/local:rw
-            - /data/docker/munkireport/php_custom.ini:/usr/local/etc/php/conf.d/php_custom.ini:rw
+            - /data/docker/munkireport/php_custom.ini:/usr/local/etc/php/conf.d/php_custom.ini:ro
 ```
 
 You can use [PHP's official documentation](https://www.php.net/manual/en/ini.core.php) to determine what you can override. After creating and populating your file, restart your container:
