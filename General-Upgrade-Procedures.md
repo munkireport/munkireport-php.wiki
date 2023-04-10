@@ -21,14 +21,26 @@ _If you are upgrading MunkiReport from older versions (2.x, 3.x), before perform
 If you need to do some work on the MunkiReport application, e.g. do some database migrations, it is often advised to put the application into maintenance mode. When in this mode, MunkiReport does not accept client requests anymore and most web views will show that the application is not available.
 
 ### Down
-To put MunkiReport into maintenance mode, simply create a file called `down` into the `storage/framework` directory. On the command line:
+To put MunkiReport 5.6.1 or higher into maintenance mode you may use:
+
+```
+./please down
+```
+
+Or, to put MunkiReport into maintenance mode, simply create a file called `down` into the `storage/framework` directory. On the command line:
 
 ```sh
 touch /path/to/munkireport/storage/framework/down
 ```
 
 ### Up
-After maintenance is done, remove the file and MunkiReport will operate as normal again. 
+After maintenance is done, bring MunkiReport 5.6.1 or higher out of maintenance mode you may use:
+
+```
+./please up
+```
+
+Or, remove the file and MunkiReport will operate as normal again. 
 On the command line:
 
 ```sh
