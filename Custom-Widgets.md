@@ -65,6 +65,43 @@ $(document).on('appReady', function(e, lang) {
 </script>
 ```
 
+Here is a set of code that is compatible with the yet to be released munkireport v.6 that uses bootstrap 4:
+
+```
+div class="col-md-4">
+
+	<div class="card" id="clock-widget">
+
+		<div class="card-header" data-container="body" title=Clock">
+        	<i class="fa fa-clock-o"></i> 
+            <span data-i18n="clock_widget.title">Clock</span>
+        </div>
+		<div class="card-body text-center">
+			<h1 style="text-align: center; font-size: 60px;"></h1>
+		</div>
+	</div><!-- /panel -->
+
+</div><!-- /col-lg-4 -->
+
+<script>
+$(document).on('appReady', function(e, lang) {
+	
+	var delay = 60; // seconds
+	var refresh = function(){
+
+		$('#clock-widget .card-body h1')
+			.empty()
+			.text(moment().format('LTS'))
+
+		setTimeout(refresh, 1000);
+	}
+
+	refresh();
+	
+});
+</script>
+```
+
 Now, we just need to add the clock to the dashboard. Create a file called `default.yml` and place it in `local/dashboards`. Then add the following content:
 
 ```yaml
