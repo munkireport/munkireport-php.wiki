@@ -67,6 +67,13 @@ php -S 127.0.0.1:8888 -t public
 ```
 You're done! If you don't see any errors, you should be able to visit your demo MunkiReport instance by visiting http://127.0.0.1:8080 in your browser. You can login with the user account you just created.
 
+## Python3
+
+munkireport v.6 requires Python 3. The recommended version is from Per Oloffson at"
+```
+https://github.com/MagerValp/MunkiReport-Python/releases
+```
+
 ## Configure the client
 
 We're going to use your machine as client, type
