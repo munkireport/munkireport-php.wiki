@@ -50,6 +50,15 @@ touch app/db/db.sqlite
 ./please user:create
 ```
 
+You may have to add that user to the .env file changing:
+```
+ROLES_ADMIN="admin@localhost"
+```
+to:
+```
+ROLES_ADMIN="youradmin@example.com"
+```
+
 ## Run the server
 
 - Start the internal development server:
