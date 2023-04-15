@@ -69,10 +69,10 @@ You're done! If you don't see any errors, you should be able to visit your demo 
 
 ## Python3
 
-munkireport v.6 requires Python 3. The recommended version is from Per Oloffson at"
-```
+munkireport v.6 requires Python 3. The recommended version is from Per Oloffson at:
+
 https://github.com/MagerValp/MunkiReport-Python/releases
-```
+
 
 ## Configure the client
 
