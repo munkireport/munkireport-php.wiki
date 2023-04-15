@@ -68,7 +68,7 @@ $(document).on('appReady', function(e, lang) {
 Here is a set of code that is compatible with the yet to be released munkireport v.6 that uses bootstrap 4:
 
 ```
-div class="col-md-4">
+<div class="col-md-4">
 
 	<div class="card" id="clock-widget">
 
