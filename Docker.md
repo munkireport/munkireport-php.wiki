@@ -2,12 +2,42 @@ Whether you want to test MunkiReport or run it in a production environment, [Doc
 
 First, check out [Docker's documentation](https://docs.docker.com/get-started/) for a basic explanation of how Docker works. In a nutshell, you'll be downloading the Adminer, MunkiReport, and MySQL _images_ from GitHub and Docker Hub. You'll then be creating _containers_ from those images, which contain your customizations - which would include where you'd want the data to be saved on disk, your environment variables (what you'd otherwise specify in your env file), etc. Images are immutable, but containers are not.
 
-It's important to note that you can create Docker containers using both the `docker run` and `docker compose` commands. The `docker run` command is great for getting started and learning the concepts, but `docker compose` is much better for running a container long-term. Therefore, we'll be covering `docker compose`. For more information about `docker compose`, see the [official documentation](https://docs.docker.com/compose/).
+It's important to note that you can create Docker containers using both the `docker run` and `docker compose` commands. The `docker run` command is great for getting started and learning the concepts, but `docker compose` is much better for running a container long-term.
 
-## Basic Setup with Docker Compose
-Although you can run Docker on macOS, Windows, and Linux, it's recommended that you use Linux and avoid using Docker Desktop. Docker Desktop utilizes a Linux VM behind the scenes, which uses extra resources and can complicate forwarding ports. As weird as it sounds, you'll have an easier time with Docker Engine on Linux. Ubuntu is fine, though most flavors should do the job.
+## Test Setup with Docker Run
 
-Before getting started with MunkiReport, follow [Docker's instructions for installing Docker Engine on Linux](https://docs.docker.com/engine/install/).
+If you're testing Docker or just trying to get comfortable with the concepts, `docker run` is a great way to learn how to use Docker. As mentioned below, the best way to run Docker is by installing [Docker Engine on Linux](https://docs.docker.com/engine/install/), but if you don't want to invest the time in installing Linux, [Docker Desktop](https://www.docker.com/products/docker-desktop/) on macOS should do fine.
+
+As mentioned, first, install [Docker Engine](https://docs.docker.com/engine/install/) (if you're using Linux) or [Docker Desktop](https://www.docker.com/products/docker-desktop/) (if you're using any other OS). Be sure to launch it and install any dependencies.
+
+Next, open up the Terminal, and run this command:
+
+`/bin/mkdir /Users/Shared/munkireport-db`
+
+This will create a folder for your MunkiReport SQLite database.
+
+Next, run this command:
+
+```
+docker run -d --name="munkireport" \
+  -e "SITENAME=I :heart: MunkiReport" \
+  -e "MODULES=applications, ard, bluetooth, certificate, disk_report, displays_info, extensions, filevault_status, fonts, ibridge, installhistory, inventory, localadmin, managedinstalls, munkireport, network, power, printer, profile, security, usb, user_sessions, warranty" \
+  -v /Users/Shared/munkireport-db:/var/munkireport/app/db \
+  -p 8181:80 \
+  ghcr.io/munkireport/munkireport-php:v5.7.1
+```
+
+This will download the Docker image for MunkiReport to your computer, then create a container with the customizations you've specified above. Once it's finished, you can open a web browser and go to `http://127.0.0.1:8181` and view your MunkiReport installation. It'll also be available at your Mac's IP address (for example: `http://192.168.1.101:8181`) if you want to visit it from another device.
+
+That was really quick! But what if you want to run this in a way that's easier to maintain? Please read on, for how to set this up with `docker compose` instead...
+
+## Production Setup with Docker Compose
+
+If you're looking to run your MunkiReport container long-term, `docker compose` is the way to go. If you'd like more information about `docker compose`, see the [official documentation](https://docs.docker.com/compose/).
+
+Although you can run Docker on macOS, Windows, and Linux, if you're planning to use Docker in production, it's recommended that you use Linux and avoid using Docker Desktop. Docker Desktop utilizes a Linux VM behind the scenes, which uses extra resources and can complicate forwarding ports. As weird as it sounds, you'll have an easier time with Docker Engine on Linux. Ubuntu is fine, though most flavors should do the job.
+
+Before getting started with MunkiReport and `docker compose`, follow [Docker's instructions for installing Docker Engine on Linux](https://docs.docker.com/engine/install/).
 
 Once you have Docker Engine installed, create a directory for storing all of your stuff. We'll make a directory at the root of the drive, then make a couple of folders for MunkiReport and MySQL:
 
