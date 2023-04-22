@@ -102,3 +102,7 @@ https://www.precursor.ca/rais/#Tutorials
 	LogLevel warn
 </VirtualHost>
 ```
+
+### Caddy
+
+Dan Kuehling posted [a GitHub repo](https://github.com/macprince/docker-caddyv2-munkireport) that includes a `docker compose` file that sets up MunkiReport, MySQL, and Caddy.
