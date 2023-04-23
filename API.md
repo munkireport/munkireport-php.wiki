@@ -233,3 +233,64 @@ There is also a Postman collection available at https://github.com/joncrain/munk
 
 There is also a FileMaker Pro template to gather and display info via the munkireport API available at https://www.precursor.ca/mrq/ .
 This was part of a presentation at MacTech Conference 2019 with slides available at: https://pics.mactech.com/PresentationFiles/MTC-2019/191016-MTC-Alex-Narvey-Going-API-With-FileMaker.zip
+
+## MunkiReport 6
+
+You can still call the old API in version 6 (at least at the time of this writing) but it is now a three stage rather than a two stage process.
+
+### Stage 1: cURL to get a CSRF Token and write it to a Cookie-Jar
+
+```
+curl -v 'https://mr6.example.com/login' \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -c '/Path/To/cookie.txt'
+```
+
+A CSRF Token will be supplied in two places in the resulting HTML result:
+
+ in the header it appears in a meta tag
+e.g. 
+```
+<meta name="csrf-token" content="Mb372xvNwBKxZ7jprstigDcnoEKbw6QLKfawse3r">
+```
+
+ and in the body it appears as a hidden form item:
+e.g.
+```
+<input type="hidden" name="_token" value="Mb372xvNwBKxZ7jprstigDcnoEKbw6QLKfawse3r">
+```
+
+### Stage 2: cURL to authenticate using your email address, password, CSRF token (from Stage 1) and Session cookie (from your Cookie-Jar, also Stage 1):
+
+```
+curl -v 'https://mr6.example.com/login' \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  --data-raw '_token=Mb372xvNwBKxZ7jprstigDcnoEKbw6QLKfawse3r&email=yourname@example.com&password=YourPassword' \
+  -b '/Path/To/cookie.txt'
+```
+
+This will return a Session ID in the returned **HEADER** (not the HTML) which you will use to get data.
+
+The Session ID you need is under the **Set-Cookie** (not Cookie) tag :
+
+```
+< Set-Cookie: munkireport_session=eyJpdiI6IkUzMzhvSHpPZjVsMFpMQnQ1M1R6dHc9PSIsInZhbHVlIjoibVA1WFNXNVQ2WG9vZERCWm5UbUo5aVRsOVBQVDZpazFNeFFWeUFxZXFGMnE1UzhWVDArcG9hVGFxMUZBMlVTWUlUSTVtTEZNQm1TSTNiY1o5SGtHV28zY3NpbXl3Wk92YnAvdktSa09vVURRNkMweWtXSlJaWHo3OVFMOTBkTWoiLCJtYWMiOiJmNjkwNTA4NWJlZDM2YWZlOTQ4ZGVkZGI0MWZjMjcyMTFhNTBhNzMyODk2ZjIzMjM4NDk4MWY1YjUxZjkyNWYzIiwidGFnIjoiIn0%3D
+```
+
+### Stage 3:  cURL to get data
+
+You now use the CSRF Token from step 1 with the munkireport_session you got from the Header in step 2.
+Lets say you are getting data from the function module/reportdata/getUptimeStats
+
+```
+curl 'https://mr6.example.com/module/reportdata/getUptimeStats' \
+  -H 'Accept: application/json' \
+  -H 'Cookie: munkireport_session=eyJpdiI6IkUzMzhvSHpPZjVsMFpMQnQ1M1R6dHc9PSIsInZhbHVlIjoibVA1WFNXNVQ2WG9vZERCWm5UbUo5aVRsOVBQVDZpazFNeFFWeUFxZXFGMnE1UzhWVDArcG9hVGFxMUZBMlVTWUlUSTVtTEZNQm1TSTNiY1o5SGtHV28zY3NpbXl3Wk92YnAvdktSa09vVURRNkMweWtXSlJaWHo3OVFMOTBkTWoiLCJtYWMiOiJmNjkwNTA4NWJlZDM2YWZlOTQ4ZGVkZGI0MWZjMjcyMTFhNTBhNzMyODk2ZjIzMjM4NDk4MWY1YjUxZjkyNWYzIiwidGFnIjoiIn0%3D' \
+  -H 'X-CSRF-TOKEN: Mb372xvNwBKxZ7jprstigDcnoEKbw6QLKfawse3r'
+```
+
+The result will be some json resembling:
+
+```
+{"total":2,"oneday":1,"oneweek":1,"oneweekplus":null}
+```
