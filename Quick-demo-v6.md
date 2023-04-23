@@ -73,6 +73,9 @@ munkireport v.6 requires Python 3. The recommended version is from Per Oloffson 
 
 https://github.com/MagerValp/MunkiReport-Python/releases
 
+## Python3
+
+API is still available and instructions for version 6 are on the Wiki API page.
 
 ## Configure the client
 
