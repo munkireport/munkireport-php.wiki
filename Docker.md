@@ -4,6 +4,14 @@ First, check out [Docker's documentation](https://docs.docker.com/get-started/) 
 
 It's important to note that you can create Docker containers using both the `docker run` and `docker compose` commands. The `docker run` command is great for getting started and learning the concepts, but `docker compose` is much better for running a container long-term.
 
+## Synology NAS note
+
+Please note, MunkiReport's Docker image requires a kernel version higher than 3.16. To check this system requirement, [enable SSH in DSM](https://kb.synology.com/en-id/DSM/help/DSM/AdminCenter/system_terminal?version=7), log in to your NAS via SSH, and run this command:
+
+`uname -r`
+
+If supported, you'll see a number higher than 3.16.
+
 ## Test Setup with Docker Run
 
 If you're testing Docker or just trying to get comfortable with the concepts, `docker run` is a great way to learn how to use Docker. As mentioned below, the best way to run Docker is by installing [Docker Engine on Linux](https://docs.docker.com/engine/install/), but if you don't want to invest the time in installing Linux, [Docker Desktop](https://www.docker.com/products/docker-desktop/) on macOS should do fine.
