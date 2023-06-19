@@ -43,6 +43,7 @@
 
 * [[Client Configuration]]
 * [[Client Runs]]
+* [[Client Flags]]
 * [[Archiving Clients]]
 
 ### Upgrade
