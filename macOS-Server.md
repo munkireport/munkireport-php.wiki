@@ -1,5 +1,3 @@
-# macOS Server
-
 Using macOS Server as a MunkiReport server is not a recommended server setup. Support for macOS Server is best effort. Docker, Linux, or cloud based is the recommended server setup. 
 
 * [macOS Server](#macos-server)
