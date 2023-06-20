@@ -2,7 +2,7 @@ MunkiReport is a PHP web application, it needs a server that can execute PHP scr
 
 ## Requirements
 
-* Use a [supported version of PHP 7](http://php.net/supported-versions.php). PHP 8 is not compatible with MunkiReport at this time. Ensure PHP 7 has the following modules - they are not always bundled:
+* Use a [supported version of PHP 8](http://php.net/supported-versions.php). Ensure PHP 8 has the following modules - they are not always bundled:
   * php-mysql
   * php-ldap
   * php-mbstring
