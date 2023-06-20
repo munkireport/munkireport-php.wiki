@@ -1,6 +1,6 @@
 ### OS Support
 
-MunkiReport 2.X supports Mac Clients from OS X 10.6 and up
+MunkiReport 5.x supports macOS clients from OS X 10.9 and up. Note: Some report datapoints of MunkiReport require newer versions of macOS. Clients older than 10.9 may work, but are unsupported and untested. 
 
 ### OS X Server Hanging and not-closing http-connections
 
