@@ -14,7 +14,7 @@
   * [[Docker]]
     * [[Reverse Proxies and Load Balancers]]
     * [[Further customizing Docker]]
-    * [[Building-an-ARM-docker-image]]
+    * [[Building an ARM docker image]]
 * [[.env Settings]]
 * [[Client Setup]]
   * [[AutoPkg]]
