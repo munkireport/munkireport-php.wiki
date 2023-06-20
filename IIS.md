@@ -1,4 +1,6 @@
-MunkiReport is running fine from IIS. Put the MunkiReport sources outside the web tree and configure the webserver to serve the `public` directory.
+Using IIS as a MunkiReport server is not a recommended server setup. Support for IIS is best effort. Docker, Linux, or cloud based is the recommended server setup. 
+
+Put the MunkiReport sources outside the web tree and configure the webserver to serve the `public` directory.
 
 ## Creating the .env file
 
