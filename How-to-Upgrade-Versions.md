@@ -1,10 +1,26 @@
 _This guide is meant to inform you of the changes that have occurred for each major version change. If you are upgrading from 2.x or 3.x, it is best to read through this document so that you are aware of what configuration settings will need to be updated. **For instructions on performing the upgrade**, please see the [[General Upgrade Procedures]]._
 
+## Version x.x -> 5.8.x
+
+Mac Admins Python version 3.10 is required to be installed on each client computer.
+
+Version 3.10 of Mac Admins Python can be found on this page: [https://github.com/macadmins/python/releases/tag/v3.10.9.80716](https://github.com/macadmins/python/releases/tag/v3.10.9.80716)
+
+**Minimum version of PHP is now 8.1, PHP 7.4 may work but is unsupported**
+
+## Version x.x -> 5.7.x
+
+MunkiReport Python2 is required to be installed on each client computer.
+
+The latest release of MunkiReport Python2 can be found on this page: https://github.com/munkireport/MunkiReport-Python/releases
+
+**Minimum version of PHP is now 7.3**
+
 ## Version x.x -> 5.6.x
 
 The `database/migrate.php` command has been replaced in favor of `./please migrate`
 
-Minimum version of PHP is now 7.2.5
+**Minimum version of PHP is now 7.2.5**
 
 ## Version x.x -> 5.5.x
 
