@@ -2,7 +2,7 @@ Hacking instructions for munkireport-php (at the moment just a braindump)
 
 ## Add more data
 
-To add new data to munkireport2 you can set up a module. A module is a directory that contains 
+To add new data to MunkiReport you can set up a module. A module is a directory that contains 
 * an install script for the client (which will gather the appropriate data and point munkireport to it)
 * a model (which describes how the data is represented in the database)
 * optionally a controller (which you can use to download additional files)
@@ -11,7 +11,7 @@ If you want to understand how modules work, take a look at some modules in the m
 
 ## Graphs
 
-Munkireport comes with a bundled graphing library: NVD3 graphing library, based on D3.js.
+MunkiReport comes with a bundled graphing library: NVD3 graphing library, based on D3.js.
 
 ### Network pie graph
 
