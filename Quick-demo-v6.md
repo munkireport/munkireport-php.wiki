@@ -69,11 +69,9 @@ You're done! If you don't see any errors, you should be able to visit your demo 
 
 ## Python3
 
-munkireport v.6 requires Python 3. The recommended version is from Per Oloffson at:
+munkireport v.6 requires Python 3. The recommended version 3.10 of Mac Admins Python can be found on this page: https://github.com/macadmins/python/releases/tag/v3.10.9.80716
 
-https://github.com/MagerValp/MunkiReport-Python/releases
-
-## Python3
+## API
 
 API is still available and instructions for version 6 are on the Wiki API page.
 
