@@ -1,5 +1,7 @@
 # macOS Server
 
+Using macOS Server as a MunkiReport server is not a recommended server setup. Support for macOS Server is best effort. Docker, Linux, or cloud based is the recommended server setup. 
+
 * [macOS Server](#macos-server)
     * [Download and setup macOS Server](#download-and-setup-macos-server)
         * [Upgrading PHP for Server.app on macOS](#upgrading-php-for-serverapp-on-macos)
@@ -34,7 +36,7 @@ Now check if the server is running ok:
 
 ### Upgrading PHP for Server.app on macOS
 
-MunkReport v3 requires PHP 7.0.27 or newer. To make existing installations of MunkReport hosted by Server.app's web server compatible requires upgrading the version of PHP used by Server.app's web server.
+MunkReport v5.8 requires PHP 8.1 or newer. To make existing installations of MunkReport hosted by Server.app's web server compatible requires upgrading the version of PHP used by Server.app's web server.
 
 First, check out [https://php-osx.liip.ch](https://php-osx.liip.ch) for information on upgrading PHP to evaluate if this method is right for your environment. 
 
@@ -43,7 +45,7 @@ First, check out [https://php-osx.liip.ch](https://php-osx.liip.ch) for informat
 1. Install the latest stable version of PHP found at [https://php-osx.liip.ch](https://php-osx.liip.ch)
 
 ```sh
-sudo curl -s https://php-osx.liip.ch/install.sh | bash -s 7.1
+sudo curl -s https://php-osx.liip.ch/install.sh | bash -s 8.1
 ```
 
 2. Edit `/Library/Server/Web/Config/apache2/httpd_server_app.conf`
@@ -54,7 +56,7 @@ sudo curl -s https://php-osx.liip.ch/install.sh | bash -s 7.1
 #LoadModule php5_module libexec/apache2/libphp5.so
 ```
 
-* Add a path to include a custom import for PHP 7
+* Add a path to include a custom import for PHP 8
 
 ```sh
 # Updated php module settings
@@ -64,9 +66,9 @@ Include /private/etc/apache2/custom/php7-include.conf
 3. Create the file (and directory if necessary) `/etc/apache2/custom/php7-include.conf` with the contents
 
 ```sh
-LoadModule php7_module /usr/local/php5/libphp7.so
+LoadModule php8_module /usr/local/php5/libphp7.so
 
-<IfModule php7_module>
+<IfModule php8_module>
     AddType application/x-httpd-php .php
     AddType application/x-httpd-php-source .phps
     <IfModule dir_module>
@@ -96,7 +98,7 @@ e.g. PATH=/usr/local/php5/bin:$PATH
 ## Download MunkiReport and move source files
 
 * Follow the instructions on [[Server-Setup#installing-munkireport]]
-* Move the resulting munkireport-3 directory to `/Users/Shared`
+* Move the resulting munkireport-5 directory to `/Users/Shared`
 
 ## Setup MunkiReport
 
@@ -105,7 +107,7 @@ e.g. PATH=/usr/local/php5/bin:$PATH
 Make sure the MunkiReport source files are readable for the webserver.
 
 ```
-sudo chmod a+rx /Users/Shared/munkireport-3
+sudo chmod a+rx /Users/Shared/munkireport-5
 ```
 
 ### Create symlink
@@ -114,7 +116,7 @@ The source files are not in the web directory of the server for security reasons
 
 
 ```
-sudo ln -s /Users/Shared/munkireport-3/public /Library/Server/Web/Data/Sites/Default/munkireport
+sudo ln -s /Users/Shared/munkireport-5/public /Library/Server/Web/Data/Sites/Default/munkireport
 ```
 
 ### Create the Config files
