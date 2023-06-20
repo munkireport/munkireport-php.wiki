@@ -186,7 +186,7 @@ Some notes:
 * MySQL permissions are set up for user 1000. You can check your UID by running `id`.
 * As you can see, only Adminer and MunkiReport have ports exposed. Because all three containers are on the `munki` network, they can all talk to each other. However, it's not possible to reach the MySQL container from anything other than Adminer or MunkiReport (which is fine).
 * If you want to keep Adminer and MySQL 5.7 up to date, just set cron to run `/data/scripts/update_docker_containers.sh` regularly, like overnight.
-* If you want to update MunkiReport, just change `v5.7.1` to a new number, save the yaml file, and run `/data/scripts/update_docker_containers.sh`. That's it!
+* If you want to update MunkiReport, just change `v5.8.0` to a new number, save the yaml file, and run `/data/scripts/update_docker_containers.sh`. That's it!
 
 ## MunkiReport in Microsoft Azure
 
