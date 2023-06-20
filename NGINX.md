@@ -1,4 +1,4 @@
-Be sure to install these packages: `apt-get install nginx php7.4 php7.4-fpm php7.4-xml php7.4-ldap php7.4-mbstring php7.4-zip unzip zip php-sqlite3 libcurl3-dev`
+Be sure to install these packages: `apt-get install nginx php8.2 php8.2-fpm php8.2-xml php8.2-ldap php8.2-mbstringphp8.2-zip unzip zip php-sqlite3 libcurl3-dev`
 
 ## Example NGINX location
 
@@ -20,7 +20,7 @@ ln -s /path/to/munkireport/public /var/www/html/munkireport
 
         location ~ \.php$ {
                 include snippets/fastcgi-php.conf;
-                fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+                fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
         }
 ```
 
@@ -41,7 +41,7 @@ location /report {
     autoindex on;
     location ~* \.php$ {
         include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/var/run/php/php7.0-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
         fastcgi_param SCRIPT_FILENAME  /media/Data/$fastcgi_script_name;
     }
 }
