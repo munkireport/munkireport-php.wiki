@@ -32,7 +32,7 @@ docker run -d --name="munkireport" \
   -e "MODULES=applications, ard, bluetooth, certificate, disk_report, displays_info, extensions, filevault_status, fonts, ibridge, installhistory, inventory, localadmin, managedinstalls, munkireport, network, power, printer, profile, security, usb, user_sessions, warranty" \
   -v /Users/Shared/munkireport-db:/var/munkireport/app/db \
   -p 8181:80 \
-  ghcr.io/munkireport/munkireport-php:v5.7.1
+  ghcr.io/munkireport/munkireport-php:v5.8.0
 ```
 
 This will download the Docker image for MunkiReport to your computer, then create a container with the customizations you've specified above. Once it's finished, you can open a web browser and go to `http://127.0.0.1:8181` and view your MunkiReport installation. It'll also be available at your Mac's IP address (for example: `http://192.168.1.101:8181`) if you want to visit it from another device.
@@ -81,7 +81,7 @@ services:
 
     munkireport:
         container_name: munkireport
-        image: ghcr.io/munkireport/munkireport-php:v5.7.1
+        image: ghcr.io/munkireport/munkireport-php:v5.8.0
         # https://github.com/munkireport/munkireport-php/pkgs/container/munkireport-php
         env_file: /data/docker/munkireport.env
         volumes:
