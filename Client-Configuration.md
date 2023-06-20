@@ -9,10 +9,13 @@
 
 MunkiReport reads its configuration info from the "MunkiReport" preferences domain. By default, this info is stored in `/Library/Preferences/MunkiReport.plist`, but you can also use MCX, configuration profiles, or `/private/var/root/Library/Preferences/MunkiReport.plist`, or a combination of these locations with the normal defaults precedence:
 
-* MCX/Configuration profiles
+## MCX/Configuration profiles
 * `/private/var/root/Library/Preferences/ByHost/MunkiReport.XXXXXX.plist`
 * `/private/var/root/Library/Preferences/MunkiReport.plist`
 * `/Library/Preferences/MunkiReport.plist`
+
+## Check client configuration
+Starting with MunkiReport v5.8, running `sudo munkireport-runner --show-config` will return the current client configuration and where that config item is set.
 
 Below are the supported configuration items:
 
