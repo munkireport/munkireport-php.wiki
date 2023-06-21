@@ -32,4 +32,4 @@ Below is a list of emoji that have been used and the releases they corresponded 
 | 11/25/20 | 5.6.4   |  🅱️  |
 | 3/27/20  | 5.6.5   |  🍖  |
 | 2/9/22   | 5.7.0   |  🐍  |
-| 6/20/23   | 5.8.0   |  🌋   |
+| 6/20/23   | 5.8.0   |  🐝  |
