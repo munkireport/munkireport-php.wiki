@@ -1,4 +1,4 @@
-Be sure to install these packages: `apt-get install nginx php8.2 php8.2-fpm php8.2-xml php8.2-ldap php8.2-mbstringphp8.2-zip unzip zip php-sqlite3 libcurl3-dev`
+Be sure to install these packages: `apt-get install nginx php8.2 php8.2-fpm php8.2-xml php8.2-ldap php8.2-mbstring php8.2-zip unzip zip php-sqlite3 libcurl3-dev`
 
 ## Example NGINX location
 
