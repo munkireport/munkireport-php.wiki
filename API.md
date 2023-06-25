@@ -4,7 +4,7 @@ To help you get started use the shell script and python script examples below.
 - [Retrieve Data](#retrieve)
   * [Shell Version](#shellretrieve)
   * [Python Version](#pythonretrieve)
-  * [Specific Endpoint] (#specific)
+  * [Specific Endpoint](#specific)
 - [Detele Data](#delete)
   * [Python Version](#deletepython)
 - [Convert Output to CSV](#convert)
