@@ -4,6 +4,7 @@ To help you get started use the shell script and python script examples below.
 - [Retrieve Data](#retrieve)
   * [Shell Version](#shellretrieve)
   * [Python Version](#pythonretrieve)
+  * [Specific Endpoint] (#specific)
 - [Detele Data](#delete)
   * [Python Version](#deletepython)
 - [Convert Output to CSV](#convert)
@@ -119,6 +120,15 @@ def generate_query():
 query_data = session.post(query_url, data=generate_query(), headers=headers)
 print(query_data.json())
 ```
+<a name="specific"/>
+
+#### Specific Endpoint
+
+s_groening reports that you can get data for a specific endpoint by appending the serial number:
+
+`https://munkireport.example.com/index.php?/module/reportdata/report/<serialnumber>`
+
+
 
 <a name="delete"/>
 
