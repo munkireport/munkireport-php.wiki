@@ -28,7 +28,7 @@ Next, run this command:
 
 ```
 docker run -d --name="munkireport" \
-  -e "SITENAME=I :heart: MunkiReport" \
+  -e "SITENAME=I Love MunkiReport" \
   -e "MODULES=applications, ard, bluetooth, certificate, disk_report, displays_info, extensions, filevault_status, fonts, ibridge, installhistory, inventory, localadmin, managedinstalls, munkireport, network, power, printer, profile, security, usb, user_sessions, warranty" \
   -v /Users/Shared/munkireport-db:/var/munkireport/app/db \
   -p 8181:80 \
@@ -120,6 +120,8 @@ Edit your MunkiReport config to include your MySQL root password, as well as [an
 `sudo nano /data/docker/munkireport.env`
 
 ```
+SITENAME=I Love MunkiReport
+
 CONNECTION_DRIVER=mysql
 CONNECTION_HOST=mysql-munkireport
 CONNECTION_PORT=3306
