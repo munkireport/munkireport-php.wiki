@@ -1,4 +1,4 @@
-We should probably build cross platform docker images. But for now:
+We should probably build cross platform Docker images. But for now:
 
 * Get yourself an Apple Silicon Mac
 * Make sure you have Docker Desktop and git installed
@@ -12,6 +12,8 @@ Replace
 with
 
 `RUN docker-php-ext-configure ldap && \`
+
+## Docker Run instructions
 
 * Open Terminal.app
 * `cd path/to/munkireport-php`
@@ -28,4 +30,30 @@ docker run -d --name="munkireport" \
   -v /Users/Shared/munkireport-db:/var/munkireport/app/db \
   -p 8181:80 \
   munkireport:local
+```
+
+## Docker Compose instructions
+
+If you're following the [Docker Compose instructions](https://github.com/munkireport/munkireport-php/wiki/Docker#production-setup-with-docker-compose), use this in your `docker-compose.yml` file:
+
+```
+networks:
+  munki:
+    name: munki
+    driver: bridge
+
+services:
+
+    munkireport:
+        container_name: munkireport
+        build: /Users/yourusername/Downloads/munkireport-php
+        env_file: /Users/Shared/munkireport.env
+        volumes:
+            - /Users/Shared/munkireport/local:/var/munkireport/local:rw
+            - /Users/Shared/munkireport/app/db:/var/munkireport/app/db:rw
+        networks:
+            - munki
+        ports:
+            - "8181:80"
+        restart: always
 ```
