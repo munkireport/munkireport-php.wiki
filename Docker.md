@@ -190,6 +190,41 @@ Some notes:
 * If you want to keep Adminer and MariaDB up to date, just set cron to run `/data/scripts/update_docker_containers.sh` regularly, like overnight.
 * If you want to update MunkiReport, just change `v5.8.0` to a new number, save the yaml file, and run `/data/scripts/update_docker_containers.sh`. That's it!
 
+## Creating your own Docker Image with Custom Modules
+
+This is one method of maintaining your docker image with custom modules. Some may prefer to maintain and update modules via composer instead of tracking down git branches and cloning. We can create our very own docker image of MunkiReport containing third-party modules as well as updating any core modules.
+
+In this example, we will just be building an image on our test server and then running it. It will be up to the reader to further scale this via docker hub or other docker image platform.
+
+On your dev/test server, create a empty directory. We will just call this `/var/docker/mr` in this case.
+
+Inside this directory create a file called `Dockerfile` and lets put in the following. This has a couple modules as an example.
+
+```
+FROM ghcr.io/munkireport/munkireport-php:v5.8.0
+
+RUN composer require joncrain/manifests:^3.0 tuxudo/kernel_panics:^3.0 tuxudo/launchdaemons:^3.0 tuxudo/ms_office:^3.0 tuxudo/nudge:^2.0 tuxudo/browser_extensions:^3.0 tuxudo/icloud:^3.0 && \
+    composer update --no-dev
+```
+
+The file above is referencing the official MunkiReport docker image (version 5.8 currently) and then running commands to require and update composer with the third-party modules we want.  We will build our image by running the following from within that directory:
+
+```
+docker build -t munkireport --progress plain --no-cache .
+```
+
+We now have a docker image called `munkireport` on this local dev/testing machine. You may now simply update your `docker run` or `docker-compose.yml` to reference this image. Mapping a volume to `/var/munkireport/custom-modules` if you had been doing so before is no longer needed and can be removed.
+
+Just like running docker with the official image we must make sure we include the module vendors in our environment variables. (env file or docker-compose.yml):
+
+```
+MODULE_SEARCH_PATHS=/var/munkireport/vendor/tuxudo,/var/munkireport/vendor/joncrain
+```
+
+When you run this new image please be sure to check for any database migrations that may be needed. You will also want to pull a new client to distribute.
+
+If you want to add new modules or get updated core modules put into your image, simply edit the `Dockerfile` if needed and run the `docker build` command from above again. You will then want to recreate your docker container. Simple as that!
+
 ## MunkiReport in Microsoft Azure
 
 If you want to run MunkiReport in Azure, [this script](https://github.com/flammable/munkireport_in_azure) will help you set up all of the above stuff (plus HTTPS and a custom URL) automatically.
