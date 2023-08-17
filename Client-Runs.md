@@ -6,4 +6,4 @@ By default, this file is created by a Munki [postflight](https://github.com/munk
 
 An admin who wishes more control over when the runner runs will need to either setup their own LaunchDaemon (or other recurring task) that will either `touch /Users/Shared/.com.github.munkireport.run` _or_ setup a new LaunchDaemon to simply run the runner. 
 
-The article [[Using MunkiReport with Jamf]] gives an example of how to trigger the run with Jamf Pro.
+The article [[Using MunkiReport with Jamf]] gives an example of how to trigger the run with Jamf Pro. If you'd prefer to build your own LaunchDaemon, please see [this GitHub repo](https://github.com/flammable/munkireport_scheduled).
