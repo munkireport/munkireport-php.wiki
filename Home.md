@@ -21,8 +21,8 @@ See the [Quick Demo](Quick-Demo) for a walk-through of setting up a functional M
 ### Getting Help
 
 * to search this wiki use the "Search" field in the GitHub navigation bar above. Then on the search results page select the "Wiki" option.
-* [discussion group](http://groups.google.com/group/munkireport)
 * [#munkireport](https://macadmins.slack.com/archives/munkireport) channel on the [MacAdmins Slack](http://macadmins.org)
+* [discussion group archive](http://groups.google.com/group/munkireport)
 
 ### Screenshots
 
