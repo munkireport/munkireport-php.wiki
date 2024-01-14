@@ -4,7 +4,7 @@ The demo uses the built-in web server of php, which is not very secure or robust
 ## Get MunkiReport
 
 - Download the v6 (beta) from the github site
-- Or if you are brave download the latest WIP from Mosen's Github https://github.com/mosen/munkireport-php/tree/wip
+- Or, if you are brave download the latest WIP from Mosen's Github https://github.com/mosen/munkireport-php/tree/wip
 
 ## Jump into the Terminal
 
@@ -20,6 +20,8 @@ cd ~/Downloads/munkireport-php-v6
 ```shell
 ./build/setup_composer.sh
 ```
+Note: This script can be found in the Main repository and not the WIP one.
+
 - Using composer, you can install all dependencies:
 ```
 composer install
