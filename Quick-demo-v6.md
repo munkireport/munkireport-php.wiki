@@ -6,6 +6,11 @@ The demo uses the built-in web server of php, which is not very secure or robust
 - Download the v6 (beta) from the github site
 - Or, if you are brave download the latest WIP from Mosen's Github https://github.com/mosen/munkireport-php/tree/wip
 
+## Get PHP
+
+- If you are using macOS 12 or higher then you need to install and sign your own PHP
+- a recipe for doing so is here: https://github.com/precursorca/php-recipe
+
 ## Jump into the Terminal
 
 - Open Terminal.app
