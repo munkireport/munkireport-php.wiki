@@ -16,11 +16,10 @@ cd ~/Downloads/munkireport-php-v6
 ## Install the dependencies
 
 ```
-- If you don't have composer installed on your mac run
+- If you don't have composer installed on your mac run (Note: This script can be found in the Main repository and not the WIP one.)
 ```shell
 ./build/setup_composer.sh
 ```
-Note: This script can be found in the Main repository and not the WIP one.
 
 - Using composer, you can install all dependencies:
 ```
