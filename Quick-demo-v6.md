@@ -4,6 +4,7 @@ The demo uses the built-in web server of php, which is not very secure or robust
 ## Get MunkiReport
 
 - Download the v6 (beta) from the github site
+- Or if you are brave download the latest WIP from Mosen's Github https://github.com/mosen/munkireport-php/tree/wip
 
 ## Jump into the Terminal
 
