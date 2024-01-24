@@ -51,3 +51,9 @@ Run `/data/scripts/update_docker_containers.sh` to rebuild the container (since 
 Once your MunkiReport container has been recreated, you'll need to run the migrations for the module to create the database tables specific to this module. Click Admin > Upgrade Database, then click the Update button.
 
 Finally, you'll probably need to create a new client package (since the module you installed probably contains a client script). You can find instructions on how to do that [here](https://github.com/munkireport/munkireport-php/wiki/Client-setup). Be sure to specify a higher version than the one you're already deploying, so Munki installs it on your fleet!
+
+## Updating included modules
+
+Some modules are included in the Docker image, which helps when you're just getting started. However, the Docker image isn't updated frequently, and the modules are!
+
+If you want to run a newer version of a module that's included in the immutable Docker image, just follow the same process as outlined in the "Adding custom modules" section above. Your custom modules path will override the one included in the Docker image. Be sure to run migrations and build a new client pkg.
