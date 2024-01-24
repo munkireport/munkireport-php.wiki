@@ -67,7 +67,7 @@ CREATE EVENT archive_machines
 ON SCHEDULE EVERY 1 DAY
 STARTS '2020-04-30 00:00:00'
 DO
-update reportdata set archive_status = 1 where timestamp < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL 30 DAY));
+update reportdata set archive_status = 1 where timestamp < UNIX_TIMESTAMP(DATE_SUB(NOW(), INTERVAL 30 DAY)) and archive_status != 1;
 ```
 
 See the scheduled event:
