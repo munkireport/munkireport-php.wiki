@@ -54,6 +54,6 @@ Finally, you'll probably need to create a new client package (since the module y
 
 ## Updating included modules
 
-Some modules are included in the Docker image, which helps when you're just getting started. However, the Docker image isn't updated frequently, and the modules are!
+Some modules are included in the Docker image, which helps when you're just getting started. However, the Docker image isn't updated frequently, but the modules are!
 
 If you want to run a newer version of a module that's included in the immutable Docker image, just follow the same process as outlined in the "Adding custom modules" section above. Your custom modules path will override the one included in the Docker image. Be sure to run migrations and build a new client pkg.
