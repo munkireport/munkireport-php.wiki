@@ -52,7 +52,7 @@ Now you can visit <http://localhost:8888>
 
 We're going to use your machine as the client.
 
-First download and install version 3.10 of Mac Admins Python that can be found on this page: https://github.com/macadmins/python/releases/tag/v3.10.9.80716 For details see the Client Setup page: https://github.com/munkireport/munkireport-php/wiki/Client-setup
+First download and install version 3.10 of Mac Admins Python that can be found on this page: https://github.com/macadmins/python/releases/tag/v3.10.11.80742 For details see the Client Setup page: https://github.com/munkireport/munkireport-php/wiki/Client-setup
 
 In Terminal run:
 
