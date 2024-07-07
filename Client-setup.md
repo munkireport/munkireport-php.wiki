@@ -3,7 +3,7 @@ MunkiReport is versatile in how you are able to add client machines to the repor
 # Python 3
 **NOTE:** As of MunkiReport version 5.8.0, released June 19, 2023, Mac Admins Python 3.10 is required to be installed on each client computer for MunkiReport to function properly. For Munki users, this is most easily accomplished by setting your MunkiReport installer package to REQUIRE the Mac Admins Python 3.10 package. This will ensure Mac Admins Python 3.10 gets installed before MunkiReport.
 
-The version 3.10 of Mac Admins Python can be found on this page: [https://github.com/macadmins/python/releases/tag/v3.10.9.80716](https://github.com/macadmins/python/releases/tag/v3.10.9.80716)
+The version 3.10 of Mac Admins Python can be found on this page: [https://github.com/macadmins/python/releases/tag/v3.10.9.80716](https://github.com/macadmins/python/releases/tag/v3.10.11.80742)
 
 This change was necessitated by Apple's removal of the included `python2` in the macOS 12.3 update, in March 2022.
 
