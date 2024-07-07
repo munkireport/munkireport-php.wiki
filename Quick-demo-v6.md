@@ -76,7 +76,7 @@ You're done! If you don't see any errors, you should be able to visit your demo 
 
 ## Python3
 
-munkireport v.6 requires Python 3. The recommended version 3.10 of Mac Admins Python can be found on this page: https://github.com/macadmins/python/releases/tag/v3.10.9.80716
+munkireport v.6 requires Python 3. The recommended version 3.10 of Mac Admins Python can be found on this page: https://github.com/macadmins/python/releases/tag/v3.10.11.80742
 
 ## API
 
