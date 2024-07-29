@@ -4,7 +4,7 @@ _This guide is meant to inform you of the changes that have occurred for each ma
 
 Mac Admins Python version 3.10 is required to be installed on each client computer.
 
-Version 3.10 of Mac Admins Python can be found on this page: [https://github.com/macadmins/python/releases/tag/v3.10.9.80716](https://github.com/macadmins/python/releases/tag/v3.10.9.80716)
+Version 3.10 of Mac Admins Python can be found on this page: [https://github.com/macadmins/python/releases/tag/v3.10.11.80742](https://github.com/macadmins/python/releases/tag/v3.10.11.80742)
 
 **Minimum version of PHP is now 8**
 
