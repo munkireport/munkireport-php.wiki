@@ -35,6 +35,7 @@ AUTH_SAML_IDP_ENTITY_ID=<Your Identity Provider Issuer>
 AUTH_SAML_IDP_SSO_URL=<Your Identity Provider Single Sign-On URL>
 AUTH_SAML_IDP_X509CERT=<YOUR CERTIFICATE>
 AUTH_SAML_USER_ATTR=email
+INDEX_PAGE=""
 ```
 
 For `AUTH_SAML_IDP_X509CERT`, add it like so:
