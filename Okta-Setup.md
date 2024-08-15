@@ -6,7 +6,7 @@
 * Select **SAML 2.0** and click **Next**
 * Under General Settings:
   * Enter an app name, e.g. MunkiReport
-  * (Optional) Add an app logo
+  * (Optional) Add an app logo (maybe [this one](https://avatars3.githubusercontent.com/u/5647483?s=400&v=4))
   * Click **Next**
 * Under Configure SAML:
   * Single sign on (ACS) URL: `https://your-munkireport-server/index.php?/auth/saml/acs`
