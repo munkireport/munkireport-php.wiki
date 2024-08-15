@@ -63,4 +63,4 @@ For debugging add the following line to `.env`:<br />
 
 Additionally, you can use the SAML-tracer browser plugin to see where SAML is failing.
 
-If you are still having issues, open a ticket on the [Google Groups](https://groups.google.com/forum/#!forum/munkireport) page and someone will try to assist you.
+If you are still having issues, see [these resources](https://github.com/munkireport/munkireport-php/wiki#getting-help) for getting support.
