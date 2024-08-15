@@ -52,7 +52,7 @@ certcontents=$(<certname.cert) && docker run -d --name="munkireport-php" -e AUTH
 ```
 
 **Service Provider (SP) SAML config:**<br />
-Next, visit `https://your-munkireport-server/index.php?/auth/saml/metadata` to retrieve information about your SP configuration. You should see a page like the following:
+Next, visit `https://your-munkireport-server/auth/saml/metadata` to retrieve information about your SP configuration. You should see a page like the following:
 ![](https://i.imgur.com/tRqh2v5.png)
 
 That's it! Once you have the application configured, you can do an IdP-initiated sign-in through your Okta web portal/browser plugin, or by using the `Identity Provider Single Sign-On URL` copied from the SAML Setup Instructions in Okta.
