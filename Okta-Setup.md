@@ -9,8 +9,8 @@
   * (Optional) Add an app logo (maybe [this one](https://avatars3.githubusercontent.com/u/5647483?s=400&v=4))
   * Click **Next**
 * Under Configure SAML:
-  * Single sign on (ACS) URL: `https://your-munkireport-server/index.php?/auth/saml/acs`
-  * Audience URI (SP Entity ID): `https://your-munkireport-server/index.php?/auth/saml/metadata`
+  * Single sign on (ACS) URL: `https://your-munkireport-server/auth/saml/acs`
+  * Audience URI (SP Entity ID): `https://your-munkireport-server/auth/saml/metadata`
   * Name ID format: `EmailAddress`
   * Application username: `Email`
   * Attribute Statements: Name:`email`, Name format: `Basic`, Value: `user.email`
