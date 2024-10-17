@@ -50,6 +50,27 @@ blahblah
 
 Finally, visit your MunkiReport URL and it should forward you directly to Microsoft. Enter your credentials (and maybe your MFA). That's it.
 
+### Modified Instructions for Nginx
+Nginx uses /index.php?/auth/saml/metadata by default, and Microsoft does not allow a `?` in the Identifier/Entity ID. The Identifier does not need to be a network address, it only needs to be unique within your organization.
+
+Modify the above instructions as follows:
+* Under “Basic SAML Configuration”
+    * Identifier (Entity ID): urn:munki:report
+
+In your MunkiReport config.env add 
+```
+AUTH_METHODS=SAML
+AUTH_SAML_SP_NAME_ID_FORMAT=urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress
+AUTH_SAML_SP_ENTITY_ID="urn:munki:report"
+AUTH_SAML_IDP_ENTITY_ID=<Azure AD Identifier from your Azure application>
+AUTH_SAML_IDP_SSO_URL=<Login URL from your Azure application>
+AUTH_SAML_IDP_SLO_URL= <Logout URL from your Azure application>
+AUTH_SAML_USER_ATTR=http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name #this was necessary, it didn’t work without, no clue why.
+```
+**Note**: Do not include `INDEX_PAGE=""` here for Nginx configurations.
+
+It may be possible to achieve similar results using URL rewrite rules in your Nginx configruation instead.
+
 ### Passwordless login
 
 If you use [passwordless login](https://www.microsoft.com/en-us/security/business/identity-access/azure-active-directory-passwordless-authentication), you'll need to add this to your .env file:
