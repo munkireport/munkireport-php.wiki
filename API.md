@@ -304,3 +304,108 @@ The result will be some json resembling:
 ```
 {"total":2,"oneday":1,"oneweek":1,"oneweekplus":null}
 ```
+
+
+Python code to delete a machine using a CSRF Token:
+
+```python
+#!/usr/bin/env python3
+
+import requests
+import subprocess
+import sys
+import logging
+
+# Configure logging
+logging.basicConfig(
+    filename='/var/log/munkireport_unenroll.log',
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+
+def munkireport_delete_machine(serial_number, MRadmin, MRpassword):
+    """
+    Deletes a machine from MunkiReport using provided credentials.
+
+    Args:
+        serial_number (str): The serial number of the machine to delete.
+        MRadmin (str): The username for MunkiReport LOCAL authentication.
+        MRpassword (str): The password for MunkiReport LOCAL authentication.
+
+    Returns:
+        int: HTTP status code of the DELETE request.
+    """
+    # Initialize a session to persist cookies
+    ses = requests.Session()
+
+    # Authentication URL
+    auth_url = 'https://munkireport.ecuad.ca/index.php?/auth/login'
+
+    try:
+        # Authenticate with MunkiReport using LOCAL credentials
+        auth_response = ses.post(auth_url, data={'login': MRadmin, 'password': MRpassword}, timeout=10)
+        auth_response.raise_for_status()
+        logging.info(f"Authenticated as {MRadmin}")
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Authentication failed: {e}")
+        print(f"Authentication failed: {e}")
+        sys.exit(1)
+
+    # Extract CSRF token from cookies
+    csrf_token = ses.cookies.get("CSRF-TOKEN")
+    if not csrf_token:
+        logging.error("CSRF token not found. Authentication may have failed.")
+        print("CSRF token not found. Authentication may have failed.")
+        sys.exit(1)
+
+    # Construct the DELETE URL
+    delete_url = f'https://munkireport.ecuad.ca/index.php?/manager/delete_machine/{serial_number}'
+
+    # Set headers with CSRF token
+    headers = {"X-CSRF-TOKEN": csrf_token}
+
+    try:
+        # Send DELETE request to MunkiReport API
+        delete_response = ses.delete(delete_url, headers=headers, timeout=10)
+        delete_response.raise_for_status()
+        logging.info(f"Successfully deleted machine {serial_number}. Status Code: {delete_response.status_code}")
+        print(f"Successfully deleted machine {serial_number}. Status Code: {delete_response.status_code}")
+        return delete_response.status_code
+    except requests.exceptions.HTTPError as http_err:
+        logging.error(f"HTTP error occurred while deleting machine {serial_number}: {http_err} - {delete_response.text}")
+        print(f"Failed to delete machine {serial_number}: {http_err} - {delete_response.text}")
+        sys.exit(1)
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Error occurred while deleting machine {serial_number}: {e}")
+        print(f"Failed to delete machine {serial_number}: {e}")
+        sys.exit(1)
+
+def main():
+    # Hardcoded credentials for testing purposes
+    MRadmin = "api_user"           # Replace with your LOCAL API username
+    MRpassword = "YourPassword123" # Replace with your LOCAL API password
+
+    try:
+        # Retrieve the serial number of the current machine
+        serial = subprocess.check_output(
+            'ioreg -d2 -c IOPlatformExpertDevice | grep IOPlatformSerialNumber | cut -d \'"\' -f4',
+            shell=True
+        )
+        serial_number = serial.decode().strip()
+    except subprocess.CalledProcessError as e:
+        logging.error(f"Failed to retrieve serial number: {e}")
+        print(f"Failed to retrieve serial number: {e}")
+        sys.exit(1)
+
+    if serial_number:
+        logging.info(f"Attempting to delete machine with Serial Number: {serial_number}")
+        print(f"Attempting to delete machine with Serial Number: {serial_number}")
+        munkireport_delete_machine(serial_number, MRadmin, MRpassword)
+    else:
+        logging.error("Invalid serial number provided.")
+        print("Invalid serial number provided.")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
+```
