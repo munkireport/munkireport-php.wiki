@@ -32,7 +32,7 @@
   * [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
   * [[SAML Authentication]]
     * [[Shibboleth, CAS, ADFS Setup]]
-    * [[Azure AD setup]]
+    * [[Microsoft Entra setup]]
     * [[Google Workspace setup]]
     * [[Okta setup]]
   * [[Network Authentication]]
