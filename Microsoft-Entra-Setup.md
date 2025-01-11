@@ -1,9 +1,9 @@
-## Azure AD - MunkiReport SAML config
+## Entra ID - MunkiReport SAML config
 
 (Visit https://your-munkireport-server/index.php?/auth/saml/metadata to get additional information for your config)
 
-### In Azure AD
-* Visit https://portal.azure.com
+### In Entra ID
+* Visit https://entra.microsoft.com/
 * Click “Enterprise applications”
 * Click “New Application”
 * Select “Non-gallery application”
@@ -35,7 +35,7 @@ AUTH_SAML_USER_ATTR=http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name #
 INDEX_PAGE=""
 ```
 
-For the certificate, you have two options: you can paste it into your .env file, or you can upload it to your server. In Azure, download the "Certificate (Base64)" in Azure AD > Enterprise Applications > (your application).
+For the certificate, you have two options: you can paste it into your .env file, or you can upload it to your server. In Azure, download the "Certificate (Base64)" in Entra ID > Enterprise Applications > (your application).
 
 The simplest way to add the certificate is to place it in webroot/munkireport/local/certs. Rename it to `idp.crt`.
 
@@ -81,6 +81,6 @@ If you use [passwordless login](https://www.microsoft.com/en-us/security/busines
 
 For debugging use: `AUTH_SAML_DEBUG=TRUE`
 
-Once you've configured Azure AD and your env file, be sure to click the blue 'Test' button at the bottom of the page, then click 'Sign in as current user'. If you encounter errors, try clicking in a different section within Azure AD, then clicking back on 'Single sign-on' to make sure the settings are still correct.
+Once you've configured Entra ID and your env file, be sure to click the blue 'Test' button at the bottom of the page, then click 'Sign in as current user'. If you encounter errors, try clicking in a different section within Azure AD, then clicking back on 'Single sign-on' to make sure the settings are still correct.
 
 You can also visit https://your-munkireport-server/index.php?/auth/set_session_props/show to show your user's current SAML attributes.
