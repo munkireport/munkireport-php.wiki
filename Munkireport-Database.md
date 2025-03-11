@@ -13,7 +13,7 @@ Available variables include the following:
 
 ```sh
 CONNECTION_DRIVER="sqlite"
-CONNECTION_DATABASE="db/db.sqlite"
+CONNECTION_DATABASE="database/db.sqlite"
 ```
 
 You should only need to change this value if you want to move your db to a non-standard location.
