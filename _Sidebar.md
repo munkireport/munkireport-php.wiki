@@ -12,6 +12,7 @@
   * [[IIS]]
   * [[macOS Server]]
   * [[Docker]]
+    * [[Terraform for Azure]]  
     * [[Reverse Proxies and Load Balancers]]
     * [[Further customizing Docker]]
     * [[Building an ARM docker image]]
