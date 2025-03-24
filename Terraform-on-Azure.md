@@ -1,4 +1,4 @@
-# Provision MunkiReport in Azure with Terraform running Docker image
+# Provision Docker image with Terraform in Azure
 
 [https://registry.terraform.io/modules/rodchristiansen/munkireport/azurerm/latest](https://registry.terraform.io/modules/rodchristiansen/munkireport/azurerm/latest)
 
