@@ -20,6 +20,8 @@ This page provides instructions for deploying MunkiReport infrastructure on Azur
 - **Azure Storage Account (munkireportstorage)** _(For persistent data and potentially file storage)_
 - **Azure Key Vault (reporting-creds)** _(Secure storage for sensitive configuration and credentials)_
 
+![Azure Infra](https://github.com/user-attachments/assets/20150ab8-0d70-43e6-b6b6-b208e6744736)
+
 ### Deployment Steps
 
 #### 1. Clone the Repository
