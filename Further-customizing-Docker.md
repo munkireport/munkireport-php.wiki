@@ -23,13 +23,15 @@ In the above, you'd provide your own `README.md` file, and that would replace th
 
 ### Please note: this is untested at the moment!
 (Instructions mostly lifted from [this Stack Overflow answer](https://stackoverflow.com/a/58337046))
+In a [Docker discussion] (https://forums.docker.com/t/how-can-i-edit-php-ini-file-in-docker-container-for-windows-docker/119257/3) it was suggested that the php.ini file be located next to the docker-compose.yml file. Volume location edited below.
 
 In other setups, you might be familiar with editing the `php.ini` file to increase the upload size, etc. With Docker, you can do that too, but it's slightly different. Instead of customizing your own `php.ini` file and overriding it (using the above instructions), it's recommended that you create a new file with your customizations, and link it as a volume:
 
 ```
         volumes:
             - /data/docker/munkireport/local:/var/munkireport/local:rw
-            - /data/docker/munkireport/php_custom.ini:/usr/local/etc/php/conf.d/php_custom.ini:ro
+           # - /data/docker/munkireport/php_custom.ini:/usr/local/etc/php/conf.d/php_custom.ini:ro
+            - /data/docker/php_custom.ini:/usr/local/etc/php/conf.d/php_custom.ini:ro
 ```
 
 You can use [PHP's official documentation](https://www.php.net/manual/en/ini.core.php) to determine what you can override. After creating and populating your file, restart your container:
