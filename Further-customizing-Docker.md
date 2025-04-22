@@ -23,7 +23,7 @@ In the above, you'd provide your own `README.md` file, and that would replace th
 
 ### Please note: this is untested at the moment!
 (Instructions mostly lifted from [this Stack Overflow answer](https://stackoverflow.com/a/58337046))
-In a [Docker discussion] (https://forums.docker.com/t/how-can-i-edit-php-ini-file-in-docker-container-for-windows-docker/119257/3) it was suggested that the php.ini file be located next to the docker-compose.yml file. Volume location edited below.
+In a ([Docker discussion] (https://forums.docker.com/t/how-can-i-edit-php-ini-file-in-docker-container-for-windows-docker/119257/3)) it was suggested that the php.ini file be located next to the docker-compose.yml file. Volume location edited below.
 
 In other setups, you might be familiar with editing the `php.ini` file to increase the upload size, etc. With Docker, you can do that too, but it's slightly different. Instead of customizing your own `php.ini` file and overriding it (using the above instructions), it's recommended that you create a new file with your customizations, and link it as a volume:
 
