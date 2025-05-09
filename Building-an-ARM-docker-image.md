@@ -1,3 +1,7 @@
+Update May 2025: This method may not work anymore - building the image exits unsuccessfully with up to date versions of macOS and Docker.
+
+***
+
 We should probably build cross platform Docker images. But for now:
 
 * Get yourself an Apple Silicon Mac
