@@ -29,6 +29,7 @@
 * [[Server Configuration]]
 * [Authentication](Server-Configuration#Authentication)
   * [[No Authentication]]
+  * [[Environment variable authentication]]
   * [[Local Authentication]]
   * [[LDAP-Authentication-(AD,-OpenLDAP,-FreeIPA)]]
   * [[SAML Authentication]]
