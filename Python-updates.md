@@ -13,16 +13,14 @@ public/assets/client_installer/payload/Library/LaunchDaemons/com.github.munkirep
 
 To include:
 
-```
-<key>EnvironmentVariables</key>
+```<key>EnvironmentVariables</key>
 <dict>
    <key>PYTHONHOME</key>
    <string>/Library/ManagedFrameworks/Python/Python3.framework/Versions/Current</string>
 </dict>
 ```
 
-i.e.
-
+## i.e.
 
 ```<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
