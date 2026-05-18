@@ -34,7 +34,7 @@ Now check if the server is running ok:
 
 ### Upgrading PHP for Server.app on macOS
 
-MunkReport v5.8 requires PHP 8.1 or newer. To make existing installations of MunkReport hosted by Server.app's web server compatible requires upgrading the version of PHP used by Server.app's web server.
+MunkiReport v5.8.1 requires PHP 8.2 or newer. To make existing installations of MunkiReport hosted by Server.app's web server compatible requires upgrading the version of PHP used by Server.app's web server.
 
 First, check out [https://php-osx.liip.ch](https://php-osx.liip.ch) for information on upgrading PHP to evaluate if this method is right for your environment. 
 
