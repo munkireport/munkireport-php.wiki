@@ -52,3 +52,5 @@ You can override the version (if you want to push a new package to your clients 
 ```sh
 autopkg run -v --key version=3.1.1.1 munkireport.munki.recipe
 ```
+## AutoPKG API
+You can also write your own AutoPKG recipe to use the AutoPKG API module's API endpoint. See that module's page for more details [https://github.com/tuxudo/autopkg_api](https://github.com/tuxudo/autopkg_api)
