@@ -1,12 +1,21 @@
 _This guide is meant to inform you of the changes that have occurred for each major version change. If you are upgrading from 2.x or 3.x, it is best to read through this document so that you are aware of what configuration settings will need to be updated. **For instructions on performing the upgrade**, please see the [[General Upgrade Procedures]]._
 
-## Version x.x -> 5.8.x
+
+## Version 5.8.0 -> 5.8.1
+
+Mac Admins Python version 3.10 is the minimum version of Mac Admins Python that is support, but any version of Python 3 will work.
+
+Version 3 of Mac Admins Python can be found on this page: [https://github.com/macadmins/python/releases/](https://github.com/macadmins/python/releases/)
+
+**Minimum version of PHP is now 8.2**
+
+## Version x.x -> 5.8.0
 
 Mac Admins Python version 3.10 is required to be installed on each client computer.
 
 Version 3.10 of Mac Admins Python can be found on this page: [https://github.com/macadmins/python/releases/tag/v3.10.11.80742](https://github.com/macadmins/python/releases/tag/v3.10.11.80742)
 
-**Minimum version of PHP is now 8**
+**Minimum version of PHP is now 8.1**
 
 ## Version x.x -> 5.7.x
 
