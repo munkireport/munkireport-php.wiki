@@ -60,3 +60,7 @@ Finally, you'll probably need to create a new client package (since the module y
 Some modules are included in the Docker image, which helps when you're just getting started. However, the Docker image isn't updated frequently, but the modules are!
 
 If you want to run a newer version of a module that's included in the immutable Docker image, just follow the same process as outlined in the "Adding custom modules" section above. Your custom modules path will override the one included in the Docker image. Be sure to run migrations and build a new client pkg.
+
+## Adding custom widgets
+
+Just like with custom modules above, create a directory `/data/docker/munkireport/local/views/widgets` and put your widgets in there, then also just like with custom modules above, run `/data/scripts/update_docker_containers.sh` and your custom widgets will be picked up.
