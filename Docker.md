@@ -163,6 +163,10 @@ Before running the script you need to set the permissions on the directory that'
 
 `sudo chown 1000:1000 /data/docker/mariadb-munkireport`
 
+You'll also want to make your script executable:
+
+`sudo chmod +x /data/scripts/update_docker_containers.sh`
+
 Now, run your script:
 
 `sudo /data/scripts/update_docker_containers.sh`
