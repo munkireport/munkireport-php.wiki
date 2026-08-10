@@ -49,6 +49,14 @@ COMPOSER=composer.local.json composer require joncrain/manifests:^1.4
 }
 ```
 
+Note, to have `composer update --no-dev` include the composer.local.json file you need to edit this line in the composer.json file so that the merge is "true":
+
+`"wikimedia/composer-merge-plugin": false`
+
+should be:
+
+`"wikimedia/composer-merge-plugin": true`
+
 After you run `composer update --no-dev` the module will automatically download into the vendor directory into a directory of the namespace of the module. In the case above, `joncrain` and `tuxudo` are the namespaces. Your vendor directory should now have these folders in them (among other MunkiReport dependencies):
 
 ```bash
