@@ -81,7 +81,7 @@ services:
 
     munkireport:
         container_name: munkireport
-        image: ghcr.io/munkireport/munkireport-php:v5.8.1
+        image: ghcr.io/munkireport/munkireport-php:v5.8.2
         # https://github.com/munkireport/munkireport-php/pkgs/container/munkireport-php
         env_file: /data/docker/munkireport.env
         volumes:
