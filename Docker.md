@@ -32,7 +32,7 @@ docker run -d --name="munkireport" \
   -e "MODULES=applications, ard, bluetooth, certificate, disk_report, displays_info, extensions, filevault_status, fonts, ibridge, installhistory, inventory, localadmin, managedinstalls, munkireport, network, power, printer, profile, security, usb, user_sessions, warranty" \
   -v /Users/Shared/munkireport-db:/var/munkireport/app/db \
   -p 8181:80 \
-  ghcr.io/munkireport/munkireport-php:v5.8.1
+  ghcr.io/munkireport/munkireport-php:v5.8.2
 ```
 
 This will download the Docker image for MunkiReport to your computer, then create a container with the customizations you've specified above. Once it's finished, you can open a web browser and go to `http://127.0.0.1:8181` and view your MunkiReport installation. It'll also be available at your Mac's IP address (for example: `http://192.168.1.101:8181`) if you want to visit it from another device.
@@ -192,7 +192,7 @@ Some notes:
 * MariaDB permissions are set up for user 1000. You can check your UID by running `id`.
 * As you can see, only Adminer and MunkiReport have ports exposed. Because all three containers are on the `munki` network, they can all talk to each other. However, it's not possible to reach the MariaDB container from anything other than Adminer or MunkiReport (which is fine).
 * If you want to keep Adminer and MariaDB up to date, just set cron to run `/data/scripts/update_docker_containers.sh` regularly, like overnight.
-* If you want to update MunkiReport, just change `v5.8.1` to a new version number, save the yaml file, and run `/data/scripts/update_docker_containers.sh`. That's it!
+* If you want to update MunkiReport, just change `v5.8.2` to a new version number, save the yaml file, and run `/data/scripts/update_docker_containers.sh`. That's it!
 
 ## Creating your own Docker Image with Custom Modules
 
@@ -205,7 +205,7 @@ On your dev/test server, create a empty directory. We will just call this `/var/
 Inside this directory create a file called `Dockerfile` and lets put in the following. This has a couple modules as an example.
 
 ```
-FROM ghcr.io/munkireport/munkireport-php:v5.8.1
+FROM ghcr.io/munkireport/munkireport-php:v5.8.2
 
 RUN composer require joncrain/manifests:^3.0 tuxudo/kernel_panics:^3.0 tuxudo/launchdaemons:^3.0 tuxudo/ms_office:^3.0 tuxudo/nudge:^2.0 tuxudo/browser_extensions:^3.0 tuxudo/icloud:^3.0 && \
     composer update --no-dev
