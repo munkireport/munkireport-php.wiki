@@ -43,3 +43,5 @@ Below is the content of `web.config`, make changes as necessary.
 </system.webServer>
 </configuration>
 ```
+
+If the client PKG is not building properly or is missing critical MunkiReport files within it, such as `munkireport-runner`, you may have to enable the `fileinfo` PHP extension on your IIS server. To do this, first locate which php.ini file is used by MunkiReport's PHP. Check the PHP Info in Show System Status to locate the php.ini file. Then uncomment `extension=php_fileinfo.dll` and restart PHP on the server.
