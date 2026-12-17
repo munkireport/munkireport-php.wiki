@@ -34,3 +34,5 @@ Below is a list of emoji that have been used and the releases they corresponded 
 | 2/9/22   | 5.7.0   |  🐍  |
 | 6/20/23   | 5.8.0   |  🐝  |
 | 5/18/26   | 5.8.1   |  🪁  |
+| 10/5/26   | 5.8.2   |  🎹  |
+| 12/17/26  | 5.8.3   |  🎭  |
